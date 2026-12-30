@@ -1,0 +1,62 @@
+[
+  {
+    "titulo": "Medir e escolher o motor",
+    "estado": "feito",
+    "resumo": "llama.cpp com o Qwen3.6-35B-A3B: 83% na prova de código (o 9B fez 47%), 23 a 31 tokens/s, pico de 5,7 GiB na placa."
+  },
+  {
+    "titulo": "Agente de código: Pi, Qwen Code e OpenCode",
+    "estado": "feito",
+    "resumo": "Prova difícil de 16/12 (45 execuções): Pi 15/15, com metade dos tokens; Qwen Code 13/15; OpenCode 13/15. Pi é o agente principal, sempre numa cópia isolada; Qwen Code para trabalhar direto numa pasta de verdade. Busca na web pelo MCP (abrir.ps1 -Web): em 19/12 Qwen Code (33 s) e OpenCode (26 s) pesquisaram e responderam com versão e link; o Pi passou pelo critério, mas não usou a busca. Pi na caixa de areia (contêiner sem internet, 19/12): passou nas 5 tarefas da prova difícil, com mediana de 253 s por tarefa contra 131 s fora da caixa (uma rodada só)."
+  },
+  {
+    "titulo": "Chat local com histórico",
+    "estado": "feito",
+    "resumo": "Conversas guardadas no PC, busca no histórico, lixeira, exportar em Markdown; modelo e especialista por conversa, chave Web, anexos e fontes. Provado de ponta a ponta em 19/12 com o 35B: pesquisou na web, leu a página e citou a fonte (7 de 7 conferências); consultou um documento e tirou dele o código certo, sem confundir com os outros (9 de 9)."
+  },
+  {
+    "titulo": "Busca na web local",
+    "estado": "feito",
+    "resumo": "SearXNG no Docker (só 127.0.0.1:8888), leitor de páginas que não roda nada e recusa endereços internos, serviço para os agentes na 4410, MCP e linha de comando; 112 testes. Medido em 19/12: buscas em 0,4 a 1,3 s, páginas em 0,1 a 0,35 s, URL que não apareceu na busca recusada. Provado com o modelo de verdade em 19/12: o chat e dois agentes pesquisaram e citaram a fonte."
+  },
+  {
+    "titulo": "Especialistas por assunto",
+    "estado": "feito",
+    "resumo": "Perfis sobre o mesmo modelo com documentos locais (código e DevOps, pessoal, produção musical), PDF incluído; prova de recuperação 25/25; 48 testes. Em 19/12 o 35B respondeu pelo documento enviado ao perfil, citando o arquivo (9 de 9 conferências)."
+  },
+  {
+    "titulo": "Melhoria contínua provada por prova fixa",
+    "estado": "feito",
+    "resumo": "Portão: build ou modelo novo só vira padrão se medir igual ou melhor aqui (velocidade num agente e prova rápida); nada é promovido sozinho. Em 19 e 20/12: a build b13368 (llama.cpp estável v1.2.0) empatou (+0,1%) e não foi promovida; o Qwen4-35B-A3B foi reprovado nos três arranjos testados (30% a 57,5% mais lento num agente, porque lê o prompt bem mais devagar); o Ornith-1.5-35B-A3B foi reprovado na prova de código (8 de 12 contra 11). A opção --moe-cache-cpu-share 0,66 foi ligada: +5,6% de geração e cerca de 5,5% menos tempo de modelo com um agente."
+  },
+  {
+    "titulo": "Servidor 24 h com modo jogo e roteador local/API",
+    "estado": "andamento",
+    "resumo": "Rodou pelo Agendador do Windows de 18/12 a 30/12 (porta 8080): carrega o modelo no primeiro pedido, descarrega depois de 30 min parado, volta sozinho em cerca de 1 min se cair, cede a placa a jogo, ao Estúdio e ao modelo de outro programa, limites de tempo por pedido e cota diária dos agentes. Provado com o modelo de verdade em 19/12: estabilidade 13 de 13 e ceder a placa ao Ollama. Não feito: o roteador para uma API paga. Não testado: o modo jogo da plataforma durante uma partida inteira."
+  },
+  {
+    "titulo": "Acesso pelo celular, restrito a uma conta",
+    "estado": "feito",
+    "resumo": "Tailscale (17/12): o chat publicado só numa rede privada entre aparelhos, com HTTPS, e aceito só para uma conta. Conferido também de fora da rede local. O segundo fator vem do provedor de login do Tailscale."
+  },
+  {
+    "titulo": "Estúdio: imagem, vídeo, edição e música",
+    "estado": "feito",
+    "resumo": "Aba Estúdio do chat (17/12): ComfyUI 0.49.0 local com 17 receitas (Z-Image, Qwen Image 2.1, Krea 2, MOSS, Wan 2.2, SeedVR2, RelayVSR, ACE Music), edição com FFmpeg 9.1, legendas e cortes automáticos. Medido aqui: imagem realista de 1 megapixel em 14–17 s, edição por instrução em 46–78 s, vídeo de 5 s em 480p em ~6 min, música de 30 s em 36 s. A fila reveza a placa com o modelo de texto. Não feito: narração em português e os modelos que pedem conta e aceite de licença no Hugging Face (FLUX 3 Klein, LTX-2.5)."
+  },
+  {
+    "titulo": "Estudos: plano diário de engenharia de IA",
+    "estado": "feito",
+    "resumo": "Tela Estudos do chat (17/12): 15 semanas de 5 aulas, em cinco módulos (fundamentos e RAG, APIs em produção, agentes e MCP, operação e segurança, carreira). Cada aula tem uma prática contra o modelo local, uma entrega para o portfólio e um caso real deste projeto. O tutor é uma conversa do chat com o roteiro da aula como instrução; o progresso e as anotações ficam em disco local."
+  },
+  {
+    "titulo": "Inglês: conversa por voz com correção e pontuação",
+    "estado": "feito",
+    "resumo": "Tela Inglês do chat: 60 cenas de conversa em 5 estágios, do básico à negociação de oferta. A primeira versão é de 18/12; a de 20/12 repete a cena em três níveis, com um baralho dos próprios erros e conversa livre. A fala é transcrita em 0,2 s (Parakeet), o modelo local responde no papel da cena e a primeira voz da resposta sai 1,15 s depois que a fala chega ao servidor (mediana, voz sintética). Não testado com voz humana."
+  },
+  {
+    "titulo": "Central: tudo o que roda no PC num lugar só",
+    "estado": "feito",
+    "resumo": "Tela Central do chat (18/12): saúde das peças a cada minuto, com registro de quedas e voltas; filas; uso do modelo por cliente; gasto com IA paga, com o teto aplicado no assistente; operações de lista fechada com registro; limites; rotinas que só ligam depois de um teste (cópia diária do chat, testes sem placa e a prova rápida semanal)."
+  }
+]

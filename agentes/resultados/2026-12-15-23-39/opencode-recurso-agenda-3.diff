@@ -1,0 +1,181 @@
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..2a9cf90 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -7,6 +7,8 @@ import { scoreTask, topPriorities, workloadOf } from '../src/calc/priority.ts'
+ import { restVerdict } from '../src/calc/rest.ts'
+ import { capitalize, guessBoard, guessDue, parseAmount } from '../src/textrules.ts'
+ import { addDays, diffDays, isDay, nextAnniversary } from '../src/time.ts'
++import { upcomingEvents } from '../src/calc/calendar.ts'
++import type { CalendarEvent } from '../src/calc/calendar.ts'
+ 
+ const TODAY = '2026-12-10' // quinta-feira
+ 
+@@ -176,3 +178,166 @@ test('regras de texto: prazo, board e dinheiro', () => {
+   assert.equal(parseAmount('sem valor'), null)
+   assert.equal(capitalize('  enviar  '), 'Enviar')
+ })
++
++// ── Calendar ─────────────────────────────────────────────────
++
++const today = '2026-12-10'
++
++function fin(partial: Partial<FinanceItem> & Pick<FinanceItem, 'kind' | 'amount'>): FinanceItem {
++  return { id: 1, title: 'x', due_day: null, monthly_rate: 0, min_payment: 0, active: 1, ...partial }
++}
++
++test('agenda: conta vencendo na janela aparece com amount', () => {
++  const ev = upcomingEvents(
++    [fin({ kind: 'expense', title: 'Aluguel', amount: 1200, due_day: 15 })],
++    [], [], today, 10,
++  )
++  assert.equal(ev.length, 1)
++  assert.deepEqual(ev[0], { day: '2026-12-15', daysLeft: 5, kind: 'conta', title: 'Aluguel', amount: 1200 })
++})
++
++test('agenda: conta vencida fora da janela é excluída', () => {
++  const ev = upcomingEvents(
++    [fin({ kind: 'expense', title: 'Internet', amount: 100, due_day: 5 })],
++    [], [], today, 10,
++  )
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: conta sem due_day não aparece', () => {
++  const ev = upcomingEvents([fin({ kind: 'expense', title: 'Sem prazo', amount: 50 })], [], [], today, 10)
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: dívida ativa aparece com min_payment', () => {
++  const ev = upcomingEvents(
++    [fin({ kind: 'debt', title: 'Cartão', amount: 5000, monthly_rate: 14, min_payment: 200, due_day: 12 })],
++    [], [], today, 10,
++  )
++  assert.equal(ev.length, 1)
++  assert.deepEqual(ev[0], { day: '2026-12-12', daysLeft: 2, kind: 'conta', title: 'Cartão', amount: 200 })
++})
++
++test('agenda: conta inativa é excluída', () => {
++  const ev = upcomingEvents(
++    [fin({ kind: 'expense', title: 'Luz', amount: 200, due_day: 15, active: 0 })],
++    [], [], today, 10,
++  )
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: conta com amount zero não aparece', () => {
++  const ev = upcomingEvents([fin({ kind: 'expense', title: 'Zerado', amount: 0, due_day: 15 })], [], [], today, 10)
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: tarefa aberta kanban aparece quando prazo dentro da janela', () => {
++  const base = { board: 'Trabalho', boardKind: 'kanban' as const, status: 'todo' as const, importance: 2, goalTitle: null, goalWeight: null }
++  const ev = upcomingEvents([], [{ ...base, id: 1, title: 'Deploy', due_date: '2026-12-15' }], [], today, 10)
++  assert.equal(ev.length, 1)
++  assert.deepEqual(ev[0], { day: '2026-12-15', daysLeft: 5, kind: 'tarefa', title: 'Deploy', amount: null })
++})
++
++test('agenda: tarefa feita é excluída', () => {
++  const base = { board: 'Trabalho', boardKind: 'kanban' as const, status: 'done' as const, importance: 2, goalTitle: null, goalWeight: null }
++  const ev = upcomingEvents([], [{ ...base, id: 1, title: 'Feito', due_date: '2026-12-15' }], [], today, 10)
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: tarefa atrasada é excluída', () => {
++  const base = { board: 'Trabalho', boardKind: 'kanban' as const, status: 'todo' as const, importance: 2, goalTitle: null, goalWeight: null }
++  const ev = upcomingEvents([], [{ ...base, id: 1, title: 'Atrasada', due_date: '2026-12-08' }], [], today, 10)
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: tarefa checklist não aparece', () => {
++  const ev = upcomingEvents([], [{ id: 1, title: 'Check', board: 'X', boardKind: 'checklist' as const, status: 'todo' as const, due_date: '2026-12-15', importance: 1, goalTitle: null, goalWeight: null }], [], today, 10)
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: tarefa sem due_date não aparece', () => {
++  const base = { board: 'Trabalho', boardKind: 'kanban' as const, status: 'todo' as const, importance: 2, goalTitle: null, goalWeight: null }
++  const ev = upcomingEvents([], [{ ...base, id: 1, title: 'Sem prazo', due_date: null }], [], today, 10)
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: aniversário dentro da janela aparece', () => {
++  const ev = upcomingEvents([], [], [{ name: 'Ana', monthDay: '12-15' }], today, 10)
++  assert.equal(ev.length, 1)
++  assert.deepEqual(ev[0], { day: '2026-12-15', daysLeft: 5, kind: 'aniversario', title: 'Ana', amount: null })
++})
++
++test('agenda: aniversário futuro no próximo ano aparece', () => {
++  const ev = upcomingEvents([], [], [{ name: 'Beto', monthDay: '01-05' }], today, 30)
++  assert.equal(ev.length, 1)
++  assert.deepEqual(ev[0], { day: '2027-01-05', daysLeft: 26, kind: 'aniversario', title: 'Beto', amount: null })
++})
++
++test('agenda: 29/02 em ano não bissexto vira 28/02', () => {
++  const ev = upcomingEvents([], [], [{ name: 'Bissexto', monthDay: '02-29' }], today, 100)
++  assert.equal(ev.length, 1)
++  assert.deepEqual(ev[0], { day: '2027-02-28', daysLeft: 80, kind: 'aniversario', title: 'Bissexto', amount: null })
++})
++
++test('agenda: aniversário com data inválida não aparece', () => {
++  const ev = upcomingEvents([], [], [{ name: 'Inválido', monthDay: '02-30' }], today, 60)
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: aniversário fora da janela não aparece', () => {
++  const ev = upcomingEvents([], [], [{ name: 'Longe', monthDay: '01-05' }], today, 3)
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: ordenação por dia, depois tipo, depois título', () => {
++  const ev = upcomingEvents(
++    [
++      fin({ kind: 'expense', title: 'Zebra', amount: 10, due_day: 12 }),
++      fin({ kind: 'expense', title: 'Alpha', amount: 20, due_day: 12 }),
++    ],
++    [{ id: 1, title: 'Beta', board: 'B', boardKind: 'kanban' as const, status: 'todo' as const, due_date: '2026-12-12', importance: 1, goalTitle: null, goalWeight: null }],
++    [{ name: 'G', monthDay: '12-12' }],
++    today, 10,
++  )
++  // mesmo dia: conta (Alpha), conta (Zebra), tarefa (Beta), aniversário (G)
++  assert.equal(ev.length, 4)
++  assert.equal(ev[0]!.title, 'Alpha')
++  assert.equal(ev[1]!.title, 'Zebra')
++  assert.equal(ev[2]!.title, 'Beta')
++  assert.equal(ev[3]!.title, 'G')
++  assert.ok(ev.every((e) => e.daysLeft === 2))
++})
++
++test('agenda: diasLeft = 0 para eventos do próprio hoje', () => {
++  const ev = upcomingEvents(
++    [fin({ kind: 'expense', title: 'Hoje', amount: 100, due_day: 10 })],
++    [{ id: 1, title: 'Hoje', board: 'B', boardKind: 'kanban' as const, status: 'todo' as const, due_date: '2026-12-10', importance: 1, goalTitle: null, goalWeight: null }],
++    [],
++    today, 10,
++  )
++  assert.equal(ev.length, 2)
++  assert.equal(ev[0]!.daysLeft, 0)
++  assert.equal(ev[1]!.daysLeft, 0)
++})
++
++test('agenda: default days = 7', () => {
++  const ev = upcomingEvents(
++    [fin({ kind: 'expense', title: 'Fora', amount: 10, due_day: 20 })],
++    [], [], today,
++  )
++  assert.equal(ev.length, 0)
++})
++
++test('agenda: horizon incluso — conta no último dia aparece', () => {
++  const ev = upcomingEvents(
++    [fin({ kind: 'expense', title: 'Limite', amount: 10, due_day: 17 })],
++    [], [], today, 7,
++  )
++  assert.equal(ev.length, 1)
++  assert.deepEqual(ev[0], { day: '2026-12-17', daysLeft: 7, kind: 'conta', title: 'Limite', amount: 10 })
++})
++
++test('agenda: tipo do evento é o esperado', () => {
++  const ev = upcomingEvents([], [], [{ name: 'X', monthDay: '12-15' }], today, 10)
++  assert.ok((ev[0] as CalendarEvent).kind === 'aniversario')
++})
+src/calc/calendar.ts

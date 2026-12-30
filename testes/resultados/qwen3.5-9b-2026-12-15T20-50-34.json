@@ -1,0 +1,130 @@
+{
+  "rotulo": "qwen3.5-9b",
+  "modelo": "qwen-local-9b",
+  "url": "http://127.0.0.1:8080/v1",
+  "pensar": false,
+  "inicio": "2026-12-15T20:50:34.915Z",
+  "codigo": [
+    {
+      "tarefa": "parseDuration",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Unexpected end of input",
+      "ms": 53880,
+      "tokens": 2048,
+      "codigo": "```js\nfunction parseDuration(s) {\n  if (typeof s !== 'string') {\n    throw new TypeError('Input must be a string');\n  }\n\n  const trimmed = s.trim();\n  if (trimmed.length === 0) {\n    throw new Error('Invalid duration: empty string');\n  }\n\n  const regex = /^(\\d+)?h(\\d+)?m(\\d+)?s$/;\n  const match = trimmed.match(regex);\n\n  if (!match) {\n    throw new Error('Invalid duration format');\n  }\n\n  const hours = match[1] ? parseInt(match[1], 10) : 0;\n  const minutes = match[2] ? parseInt(match[2], 10) : 0;\n  const seconds = match[3] ? parseInt(match[3], 10) : 0;\n\n  // Validate that no part was omitted if a later part exists (e.g., \"1h30m\" is ok, but \"1h30\" is invalid because 'm' is missing)\n  // Actually, the requirement says \"each appears at most once\" and \"always in order h, m, s\".\n  // It implies that if 'm' is present, 'h' must precede it if 'h' is present? \n  // Re-reading: \"As partes aparecem sempre na ordem h, m, s\". This usually means the string follows the pattern [h][m][s] or subsets like [m][s] or [s].\n  // However, standard interpretation for \"1h30m15s\" implies optional units. \n  // Let's check the constraint \"Texto vazio ou inválido (como \"1x\", \"m5\", \"1h1h\") deve lançar um erro\".\n  // \"m5\" is invalid because the number comes after the unit? Or is it \"5m\"? The prompt says \"1h30m15s\".\n  // So the format is Number + Unit.\n  // \"m5\" implies unit then number, which is wrong. \"1h1h\" implies duplicate units.\n  // My regex /^(\\d+)?h(\\d+)?m(\\d+)?s$/ handles:\n  // - \"1h30m15s\" -> match\n  // - \"45m\" -> match (h and s are optional)\n  // - \"2h\" -> match (m and s are optional)\n  // - \"90s\" -> match (h and m are optional)\n  // - \"1h1h\" -> no match (greedy quantifiers won't match duplicate 'h' without digits in between if the pattern expects digits)\n  // Wait, /^(\\d+)?h(\\d+)?m(\\d+)?s$/ matches \"1h1h\"? \n  // Group 1: \"1\", then 'h'. Group 2: \"1\", then 'h'. Group 3: undefined.\n  // Yes, it matches \"1h1h\". This is invalid per prompt (\"1h1h\" must throw error).\n  // So I need to ensure that if a unit appears, the next unit is not the same.\n  \n  // Better regex to enforce distinct units:\n  // We need to parse the string into tokens like \"1h\", \"30m\", \"15s\".\n  // Or simply check for duplicates.\n  \n  // Let's try a different approach: Split by the units and validate.\n  // But the units are attached to numbers.\n  // Let's use a regex that allows optional parts but ensures no duplicates.\n  // Actually, the regex /^(\\d+)?h(\\d+)?m(\\d+)?s$/ allows \"1h1h\" because the digits are optional.\n  // We need to enforce that if 'h' is present, 'm' can only follow if 'h' is present? \n  // No, \"1h1h\" means two 'h' units.\n  // The regex should be: ^(\\d+)?h(\\d+)?m(\\d+)?s$ BUT with the constraint that we cannot have two 'h's.\n  // The current regex allows: \"1h\" + \"1h\" -> matches.\n  // To prevent \"1h1h\", we can check the result manually or use a more specific regex.\n  // Since the order is fixed h, m, s, we can just check if the string contains 'h' more than once, 'm' more than once, etc.\n  \n  // Actually, let's just parse the string by finding the units.\n  // If the string ends with 's', remove 's' and parse the rest.\n  // If the string ends with 'm', remove 'm' and parse the rest.\n  // If the string ends with 'h', remove 'h' and parse the rest.\n  // If the string is empty after removing, it's valid (0s, 0m, or 0h).\n  \n  // Let's refine the logic:\n  // 1. Check if string has multiple 'h', 'm', or 's'.\n  // 2. Check if string has 'h' after 'm' or 's' (order violation).\n  \n  // Let's stick to the regex but ensure it doesn't match duplicates.\n  // Since the input format is strictly Number+Unit, we can just check for the presence of units.\n  \n  // Regex to match valid patterns where units are optional and in order:\n  // ^h?m?s$ -> No, numbers are required.\n  // ^(\\d+)?h(\\d+)?m(\\d+)?s$ matches \"1h1h\".\n  // To fix this, we can check the matched groups.\n  // If match[1] exists and match[2] exists and match[2] is empty? No.\n  \n  // Let's just use a simpler validation:\n  // Split the string by 'h', 'm', 's'.\n  // But they are suffixes.\n  \n  // Approach:\n  // 1. Check if the string contains 'h', 'm', 's' in that relative order.\n  // 2. Check if any unit appears more than once.\n  \n  // Let's try:\n  // const parts = s.split(/(h|m|s)/);\n  // This splits \"1h30m15s\" into [\"1\", \"h\", \"30\", \"m\", \"15\", \"s\"].\n  // \"1h1h\" -> [\"1\", \"h\", \"1\", \"h\"].\n  // \"m5\" -> [\"\", \"m\", \"5\"].\n  \n  // Algorithm:\n  // 1. Check if s contains any character not in [0-9], 'h', 'm', 's'.\n  // 2. Check if s is empty.\n  // 3. Check if units are in order h -> m -> s.\n  // 4. Check if any unit appears more than once.\n  \n  // Implementation:\n  const units = ['h', 'm', 's'];\n  let lastUnitIndex = -1;\n  const unitCount = {};\n  \n  // Check for invalid characters\n  if (!/^[0-9hms]+$/.test(s)) {\n    throw new Error('Invalid duration format');\n  }\n\n  // Check for duplicate units\n  for (const char of s) {\n    if (['h', 'm', 's'].includes(char)) {\n      unitCount[char] = (unitCount[char] || 0) + 1;\n    }\n  }\n\n  for (const unit of units) {\n    if (unitCount[unit] > 1) {\n      throw new Error('Invalid duration format: duplicate unit');\n    }\n  }\n\n  // Check order: h must come before m, m before s.\n  // Find indices of units\n  let hIndex = -1;\n  let mIndex = -1;\n  let sIndex = -1;\n\n  for (let i = 0; i < s.length; i++) {\n    if (s[i] === 'h') hIndex = i;\n    if (s[i] === 'm') mIndex = i;\n    if (s[i] === 's') sIndex = i;\n  }\n\n  if (hIndex > 0 && /[^0-9hms]/.test(s.substring(0, hIndex))) {\n     // This check is redundant given the char check above.\n  }\n\n  // Check if m comes before h\n  if (mIndex !== -1 && hIndex !== -1 && mIndex < hIndex) {\n    throw new Error('Invalid duration format: units not in order');\n  }\n\n  // Check if s comes before m\n  if (sIndex !== -1 && mIndex !== -1 && sIndex < mIndex) {\n    throw new Error('Invalid duration format: units not in order');\n  }\n\n  // Parse numbers\n  // We need to extract the number before each unit.\n  // If a unit is present, the number must be immediately preceding it.\n  // Since we validated duplicates and order, we can"
+    },
+    {
+      "tarefa": "romanToInt",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 5128,
+      "tokens": 197,
+      "codigo": "function romanToInt(s) {\n  const romanMap = new Map([\n    ['I', 1],\n    ['V', 5],\n    ['X', 10],\n    ['L', 50],\n    ['C', 100],\n    ['D', 500],\n    ['M', 1000]\n  ]);\n\n  let total = 0;\n  for (let i = 0; i < s.length; i++) {\n    const currentVal = romanMap.get(s[i]);\n    const nextVal = i + 1 < s.length ? romanMap.get(s[i + 1]) : 0;\n\n    if (currentVal < nextVal) {\n      total -= currentVal;\n    } else {\n      total += currentVal;\n    }\n  }\n\n  return total;\n}\n"
+    },
+    {
+      "tarefa": "LRUCache",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 4896,
+      "tokens": 191,
+      "codigo": "class LRUCache {\n  constructor(capacidade) {\n    this.capacidade = capacidade;\n    this.cache = new Map();\n  }\n\n  get(chave) {\n    if (!this.cache.has(chave)) {\n      return -1;\n    }\n\n    const valor = this.cache.get(chave);\n    this.cache.delete(chave);\n    this.cache.set(chave, valor);\n\n    return valor;\n  }\n\n  put(chave, valor) {\n    if (this.cache.has(chave)) {\n      this.cache.delete(chave);\n    } else if (this.cache.size >= this.capacidade) {\n      const chaveMenosUsada = this.cache.keys().next().value;\n      this.cache.delete(chaveMenosUsada);\n    }\n\n    this.cache.set(chave, valor);\n  }\n}\n"
+    },
+    {
+      "tarefa": "flatten",
+      "passou": false,
+      "acertos": 2,
+      "total": 3,
+      "alvo": "function",
+      "ms": 4883,
+      "tokens": 194,
+      "codigo": "function flatten(obj) {\n  const result = {};\n\n  function traverse(current, prefix = '') {\n    if (current === null || current === undefined) {\n      return;\n    }\n\n    if (Array.isArray(current)) {\n      current.forEach((item, index) => {\n        const key = `${prefix}.${index}`;\n        traverse(item, key);\n      });\n    } else if (typeof current === 'object') {\n      for (const key in current) {\n        if (Object.prototype.hasOwnProperty.call(current, key)) {\n          const value = current[key];\n          const newKey = prefix ? `${prefix}.${key}` : key;\n          traverse(value, newKey);\n        }\n      }\n    } else {\n      result[prefix] = current;\n    }\n  }\n\n  traverse(obj);\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "validaCPF",
+      "passou": false,
+      "acertos": 3,
+      "total": 6,
+      "alvo": "function",
+      "ms": 6878,
+      "tokens": 267,
+      "codigo": "function validaCPF(cpf) {\n  const cleanCPF = cpf.replace(/\\D/g, '');\n  \n  if (cleanCPF.length !== 11) return false;\n  if (/(\\d)\\1{10}/.test(cleanCPF)) return false;\n  if (/(\\d)\\1{11}/.test(cleanCPF)) return false;\n\n  let sum = 0;\n  let i;\n  \n  for (i = 0; i < 9; i++) {\n    sum += parseInt(cleanCPF.charAt(i)) * (10 - i);\n  }\n  let remainder = sum % 11;\n  if (remainder < 2) remainder = 0;\n  if (remainder !== parseInt(cleanCPF.charAt(9))) return false;\n\n  sum = 0;\n  for (i = 0; i < 10; i++) {\n    sum += parseInt(cleanCPF.charAt(i)) * (11 - i);\n  }\n  remainder = sum % 11;\n  if (remainder < 2) remainder = 0;\n  if (remainder !== parseInt(cleanCPF.charAt(10))) return false;\n\n  return true;\n}\n"
+    },
+    {
+      "tarefa": "mergeIntervals",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 7452,
+      "tokens": 279,
+      "codigo": "/**\n * @param {number[][]} intervals - Lista de intervalos [inicio, fim].\n * @returns {number[][]} - Lista de intervalos fundidos e ordenados.\n */\nfunction mergeIntervals(intervals) {\n  if (intervals.length === 0) return [];\n\n  // Ordena os intervalos pelo início\n  intervals.sort((a, b) => a[0] - b[0]);\n\n  const result = [];\n  let [currentStart, currentEnd] = intervals[0];\n\n  for (let i = 1; i < intervals.length; i++) {\n    const [nextStart, nextEnd] = intervals[i];\n\n    // Se o próximo intervalo começar antes ou exatamente quando o atual termina, funde-os\n    if (nextStart <= currentEnd) {\n      currentEnd = Math.max(currentEnd, nextEnd);\n    } else {\n      // Se não há sobreposição, adiciona o atual ao resultado e inicia um novo\n      result.push([currentStart, currentEnd]);\n      [currentStart, currentEnd] = [nextStart, nextEnd];\n    }\n  }\n\n  // Adiciona o último intervalo\n  result.push([currentStart, currentEnd]);\n\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "compareSemver",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Unexpected end of input",
+      "ms": 54828,
+      "tokens": 2048,
+      "codigo": "```js\nfunction compareSemver(a, b) {\n  const parse = (str) => {\n    const match = str.match(/^((\\d+)|(\\d+\\.?(\\d+)?))((\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?(\\d+\\.?(\\d+)?))*((\\.?"
+    },
+    {
+      "tarefa": "toposort",
+      "passou": false,
+      "acertos": 4,
+      "total": 5,
+      "alvo": "function",
+      "ms": 13756,
+      "tokens": 513,
+      "codigo": "function toposort(deps) {\n  const tasks = new Set();\n  const adjList = new Map();\n\n  // Coleta todas as tarefas (nós) e constrói o grafo de adjacência\n  // A dependência é: 'task' depende de 'dependency', então 'dependency' -> 'task'\n  for (const [task, dependencies] of Object.entries(deps)) {\n    tasks.add(task);\n    adjList.set(task, []);\n    for (const dep of dependencies) {\n      tasks.add(dep);\n      if (!adjList.has(dep)) adjList.set(dep, []);\n      adjList.get(dep).push(task);\n    }\n  }\n\n  // Array para armazenar a ordem topológica final\n  const result = [];\n  // Array para rastrear o estado de visitação: 0 = não visitado, 1 = em processamento, 2 = visitado\n  const visited = new Map();\n  for (const task of tasks) {\n    visited.set(task, 0);\n  }\n\n  const hasCycle = new Set();\n\n  function dfs(node) {\n    if (visited.get(node) === 2) return false; // Já visitado, sem ciclo\n    if (visited.get(node) === 1) return true; // Em processamento, ciclo detectado\n\n    visited.set(node, 1); // Marca como em processamento\n\n    const neighbors = adjList.get(node) || [];\n    for (const neighbor of neighbors) {\n      if (dfs(neighbor)) {\n        return true; // Ciclo encontrado\n      }\n    }\n\n    visited.set(node, 2); // Marca como visitado\n    result.push(node);\n    return false;\n  }\n\n  // Executa DFS a partir de todos os nós não visitados para garantir grafos desconexos\n  for (const task of tasks) {\n    if (visited.get(task) !== 2) {\n      if (dfs(task)) {\n        throw new Error('Ciclo detectado no grafo de dependências.');\n      }\n    }\n  }\n\n  // O array 'result' está preenchido na ordem inversa de finalização (pos-order)\n  // Precisamos inverter para obter a ordem correta: dependências antes das tarefas\n  return result.reverse();\n}\n"
+    },
+    {
+      "tarefa": "parseCSVLine",
+      "passou": false,
+      "acertos": 3,
+      "total": 5,
+      "alvo": "function",
+      "ms": 8412,
+      "tokens": 322,
+      "codigo": "function parseCSVLine(linha) {\n  const campos = [];\n  let buffer = '';\n  let i = 0;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (char === '\"') {\n      // Campo entre aspas duplas\n      i++; // Pula a primeira aspa\n      buffer = '';\n\n      while (i < linha.length) {\n        const current = linha[i];\n\n        if (current === '\"') {\n          // Verifica se é uma aspa escapada (\"\"), se sim, adiciona uma aspa ao buffer e pula a próxima\n          if (linha[i + 1] === '\"') {\n            buffer += '\"';\n            i += 2;\n            continue;\n          }\n          // Se não for aspa escapada, é o fim do campo\n          i++; // Pula a última aspa do par\n          break;\n        } else {\n          buffer += current;\n          i++;\n        }\n      }\n\n      campos.push(buffer);\n    } else if (char === ',') {\n      // Fim de um campo simples ou entre aspas\n      campos.push(buffer);\n      buffer = '';\n      i++;\n    } else {\n      buffer += char;\n      i++;\n    }\n  }\n\n  // Adiciona o último campo (se houver)\n  campos.push(buffer);\n\n  return campos;\n}\n"
+    },
+    {
+      "tarefa": "formatBRL",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Missing } in template expression",
+      "ms": 4775,
+      "tokens": 173,
+      "codigo": "function formatBRL(valor) {\n  const abs = Math.abs(valor);\n  const arredondado = Math.round(abs * 100) / 100;\n  const inteiro = Math.floor(arredondado);\n  const centavos = Math.round((arredondado - inteiro) * 100);\n  const partesInteiro = inteiro.toString().split('').join('');\n  const partesCento = centavos.toString().padStart(2, '0');\n  const sinal = valor < 0 ? '-' : '';\n  const pontosMilhar = partesInteiro.match(/.{1,3}/g)?.join('.') || '';\n  return `R${sinal$${pontosMilhar},${partesCento}`;\n}\n"
+    },
+    {
+      "tarefa": "wordWrap",
+      "passou": false,
+      "acertos": 3,
+      "total": 4,
+      "alvo": "function",
+      "ms": 5427,
+      "tokens": 198,
+      "codigo": "function wordWrap(texto, largura) {\n  const palavras = texto.trim().split(/\\s+/).filter(Boolean);\n  const linhas = [];\n  let linhaAtual = '';\n\n  for (const palavra of palavras) {\n    if (palavra.length > largura) {\n      if (linhaAtual) {\n        linhas.push(linhaAtual);\n        linhaAtual = '';\n      }\n      linhas.push(palavra);\n    } else {\n      if (linhaAtual.length + linhaAtual.length + palavra.length + 1 <= largura) {\n        linhaAtual += (linhaAtual ? ' ' : '') + palavra;\n      } else {\n        linhas.push(linhaAtual);\n        linhaAtual = palavra;\n      }\n    }\n  }\n\n  if (linhaAtual) {\n    linhas.push(linhaAtual);\n  }\n\n  return linhas;\n}\n"
+    },
+    {
+      "tarefa": "groupAnagrams",
+      "passou": true,
+      "acertos": 2,
+      "total": 2,
+      "alvo": "function",
+      "ms": 3789,
+      "tokens": 141,
+      "codigo": "function groupAnagrams(palavras) {\n  const mapa = new Map();\n\n  for (const palavra of palavras) {\n    const chave = palavra.split('').sort().join('');\n    if (!mapa.has(chave)) {\n      mapa.set(chave, []);\n    }\n    mapa.get(chave).push(palavra);\n  }\n\n  const grupos = [];\n  for (const [_, lista] of mapa.entries()) {\n    lista.sort();\n    grupos.push(lista);\n  }\n\n  return grupos.sort((a, b) => a[0].localeCompare(b[0]));\n}\n"
+    }
+  ],
+  "fim": "2026-12-15T20:53:29.036Z"
+}

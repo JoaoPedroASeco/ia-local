@@ -1,0 +1,8 @@
+# Registros grandes das provas e do llama-server (os resultados .json e .diff ficam versionados)
+*.log
+# Arquivos temporários de troca atômica
+*.novo
+node_modules/
+
+# Cópia de trabalho da interface (teste/servir-copia.mjs)
+chat/web-copia/

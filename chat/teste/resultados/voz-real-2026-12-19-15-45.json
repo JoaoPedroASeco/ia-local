@@ -1,0 +1,2140 @@
+{
+ "quando": "2026-12-19T15:45:05.041Z",
+ "cpu": "AMD Ryzen 5 7600X 6-Core Processor             ",
+ "fios": 12,
+ "falar": {
+  "kokoro": {
+   "cargaMs": 1812,
+   "frase": "That's great to hear! How long have you been working with React, and what do you like most about it?",
+   "segundosDeAudio": 4.54,
+   "msMediana": 1401,
+   "primeiroPedacoMs": 395,
+   "vezesMaisRapidoQueTempoReal": 3.2,
+   "memoriaMiB": 816
+  },
+  "kokoro-int8": {
+   "cargaMs": 2419,
+   "frase": "That's great to hear! How long have you been working with React, and what do you like most about it?",
+   "segundosDeAudio": 4.49,
+   "msMediana": 3838,
+   "primeiroPedacoMs": 1116,
+   "vezesMaisRapidoQueTempoReal": 1.2,
+   "memoriaMiB": 621
+  }
+ },
+ "ouvir": {
+  "parakeet-0.6b": {
+   "cargaMs": 1603,
+   "memoriaMiB": 773,
+   "msMediana": 154,
+   "msMaximo": 246,
+   "werMedio": 0.016,
+   "werComRuido": 0.034,
+   "errosPreservados": "28 de 28",
+   "exemplos": [
+    "Hi my name is Tiago and I have 30 years.",
+    "I am working in this company since 2020.",
+    "Yesterday I go to the office and talk with my manager about the project.",
+    "She don't like to work on weekends, but she need to finish the deploy.",
+    "I'm developer and I work with React and Node.",
+    "Can you explain me how this API works?",
+    "I have more than five years of experience with back-end development.",
+    "What do you think about remote work for software teams?",
+    "In my last job, I was responsible for the payment service and the database migrations.",
+    "I am agree with you. The meeting was very productive."
+   ],
+   "linhas": [
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi my name is Tiago and I have 30 years.",
+     "ms": 143,
+     "segundos": 2.559125,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 142,
+     "segundos": 2.7428125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 194,
+     "segundos": 4.0560625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 155,
+     "segundos": 3.229,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm Developer and I work with React and Node.",
+     "ms": 151,
+     "segundos": 2.598125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 131,
+     "segundos": 2.212125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 161,
+     "segundos": 3.561625,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 139,
+     "segundos": 2.728,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 209,
+     "segundos": 4.788625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you, the meeting was very productive.",
+     "ms": 128,
+     "segundos": 2.662875,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi my name is Tiago and I have 30 years.",
+     "ms": 144,
+     "segundos": 2.8605,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 148,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 196,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 182,
+     "segundos": 3.5935625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 160,
+     "segundos": 2.892625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 144,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 208,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 166,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 246,
+     "segundos": 5.29625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 144,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi my name is Tiago and I have 30 years.",
+     "ms": 139,
+     "segundos": 2.820625,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 147,
+     "segundos": 2.7625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 191,
+     "segundos": 4.114125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends but she need to finish the deploy.",
+     "ms": 169,
+     "segundos": 3.339125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 130,
+     "segundos": 2.6673125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 129,
+     "segundos": 2.342,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 172,
+     "segundos": 3.64575,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 138,
+     "segundos": 2.731875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 234,
+     "segundos": 4.91575,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you, the meeting was very productive.",
+     "ms": 138,
+     "segundos": 2.8269375,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 146,
+     "segundos": 2.8605,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 154,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 200,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 190,
+     "segundos": 3.5935625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and No.",
+     "ms": 161,
+     "segundos": 2.892625,
+     "wer": 0.1111111111111111,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 151,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 232,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 145,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migration.",
+     "ms": 238,
+     "segundos": 5.29625,
+     "wer": 0.13333333333333333,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 169,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    }
+   ]
+  },
+  "parakeet-110m": {
+   "cargaMs": 782,
+   "memoriaMiB": 257,
+   "msMediana": 53,
+   "msMaximo": 82,
+   "werMedio": 0.016,
+   "werComRuido": 0.034,
+   "errosPreservados": "28 de 28",
+   "exemplos": [
+    "Hi, my name is Tiago and I have thirty years.",
+    "I am working in this company since twenty twenty.",
+    "Yesterday I go to the office and talk with my manager about the project.",
+    "She don't like to work on weekends, but she need to finish the deploy.",
+    "I'm Developer and I work with React and Node.",
+    "Can you explain me how this API works?",
+    "I have more than five years of experience with back end development.",
+    "What do you think about remote work for software teams?",
+    "In my last job, I was responsible for the payment service and the database migrations.",
+    "I am agree with you. The meeting was very productive."
+   ],
+   "linhas": [
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have thirty years.",
+     "ms": 49,
+     "segundos": 2.559125,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since twenty twenty.",
+     "ms": 50,
+     "segundos": 2.7428125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 61,
+     "segundos": 4.0560625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 55,
+     "segundos": 3.229,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm Developer and I work with React and Node.",
+     "ms": 49,
+     "segundos": 2.598125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 43,
+     "segundos": 2.212125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back end development.",
+     "ms": 56,
+     "segundos": 3.561625,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 53,
+     "segundos": 2.728,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 74,
+     "segundos": 4.788625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 45,
+     "segundos": 2.662875,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have thirty years.",
+     "ms": 53,
+     "segundos": 2.8605,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since twenty twenty.",
+     "ms": 59,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 68,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 58,
+     "segundos": 3.5935625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm Developer and I work with React and Node.",
+     "ms": 49,
+     "segundos": 2.892625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 43,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back end development.",
+     "ms": 59,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 51,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 80,
+     "segundos": 5.29625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 51,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have thirty years.",
+     "ms": 48,
+     "segundos": 2.820625,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since twenty twenty.",
+     "ms": 51,
+     "segundos": 2.7625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 69,
+     "segundos": 4.114125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 57,
+     "segundos": 3.339125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm Developer and I work with React and Node.",
+     "ms": 46,
+     "segundos": 2.6673125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 44,
+     "segundos": 2.342,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back end development.",
+     "ms": 58,
+     "segundos": 3.64575,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 52,
+     "segundos": 2.731875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 79,
+     "segundos": 4.91575,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you, the meeting was very productive.",
+     "ms": 50,
+     "segundos": 2.8269375,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have thirty years.",
+     "ms": 51,
+     "segundos": 2.8605,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 1,
+     "texto": "I am working in this company since twenty twenty.",
+     "ms": 53,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 77,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 55,
+     "segundos": 3.5935625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and No.",
+     "ms": 47,
+     "segundos": 2.892625,
+     "wer": 0.1111111111111111,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 45,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back end development.",
+     "ms": 66,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 52,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migration.",
+     "ms": 82,
+     "segundos": 5.29625,
+     "wer": 0.13333333333333333,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 58,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    }
+   ]
+  },
+  "moonshine-base": {
+   "cargaMs": 655,
+   "memoriaMiB": 254,
+   "msMediana": 62,
+   "msMaximo": 88,
+   "werMedio": 0.014,
+   "werComRuido": 0.032,
+   "errosPreservados": "28 de 28",
+   "exemplos": [
+    "Hi, my name is Tiago and I have 30 years.",
+    "I am working in this company since 2020.",
+    "Yesterday I go to the office and talk with my manager about the project.",
+    "She don't like to work on weekends, but she needs to finish the deploy.",
+    "I'm developer and I work with React and Node.",
+    "Can you explain me how this api works?",
+    "I have more than five years of experience with back-end development.",
+    "What do you think about remote work for software teams?",
+    "In my last job, I was responsible for the payment service and the database migrations.",
+    "I am agree with you. The meeting was very productive."
+   ],
+   "linhas": [
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 63,
+     "segundos": 2.559125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 58,
+     "segundos": 2.7428125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 72,
+     "segundos": 4.0560625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she needs to finish the deploy.",
+     "ms": 74,
+     "segundos": 3.229,
+     "wer": 0.07142857142857142,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 51,
+     "segundos": 2.598125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this api works?",
+     "ms": 49,
+     "segundos": 2.212125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 72,
+     "segundos": 3.561625,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 52,
+     "segundos": 2.728,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 85,
+     "segundos": 4.788625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you, the meeting was very productive.",
+     "ms": 59,
+     "segundos": 2.662875,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 64,
+     "segundos": 2.8605,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 61,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 77,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she needs to finish the deploy.",
+     "ms": 75,
+     "segundos": 3.5935625,
+     "wer": 0.07142857142857142,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 60,
+     "segundos": 2.892625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this api works?",
+     "ms": 43,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 76,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 56,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 80,
+     "segundos": 5.29625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 63,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 64,
+     "segundos": 2.820625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 60,
+     "segundos": 2.7625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 76,
+     "segundos": 4.114125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she needs to finish the deploy.",
+     "ms": 76,
+     "segundos": 3.339125,
+     "wer": 0.07142857142857142,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 52,
+     "segundos": 2.6673125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this api works?",
+     "ms": 43,
+     "segundos": 2.342,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 71,
+     "segundos": 3.64575,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 46,
+     "segundos": 2.731875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 88,
+     "segundos": 4.91575,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you, the meeting was very productive.",
+     "ms": 62,
+     "segundos": 2.8269375,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 58,
+     "segundos": 2.8605,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 61,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 2,
+     "texto": "Yesterday, I go to the office and talk with my manager about the project.",
+     "ms": 83,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she needs to finish the deploy.",
+     "ms": 71,
+     "segundos": 3.5935625,
+     "wer": 0.07142857142857142,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and know.",
+     "ms": 61,
+     "segundos": 2.892625,
+     "wer": 0.1111111111111111,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 5,
+     "texto": "Can you explain me how this api works?",
+     "ms": 47,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 68,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 49,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migration.",
+     "ms": 80,
+     "segundos": 5.29625,
+     "wer": 0.13333333333333333,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 56,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    }
+   ]
+  },
+  "whisper-base.en": {
+   "observacao": "FFmpeg com o filtro Whisper, processo novo a cada frase (é como o curso funcionava)",
+   "msMediana": 859,
+   "msMaximo": 1042,
+   "werMedio": 0.007,
+   "werComRuido": 0.042,
+   "errosPreservados": "27 de 28",
+   "exemplos": [
+    "Hi, my name is Tiago and I have 30 years.",
+    "I am working in this company since 2020.",
+    "Yesterday, I go to the office and talk with my manager about the project.",
+    "She don't like to work on weekends, but she need to finish the deploy.",
+    "I'm developer and I work with React and Node.",
+    "Can you explain me how this API works?",
+    "I have more than five years of experience with back-end development.",
+    "What do you think about remote work for software teams?",
+    "In my last job, I was responsible for the payment service and the database migrations.",
+    "I am agree with you. The meeting was very productive."
+   ],
+   "linhas": [
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 872,
+     "segundos": 2.559125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 786,
+     "segundos": 2.7428125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday, I go to the office and talk with my manager about the project.",
+     "ms": 941,
+     "segundos": 4.0560625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 987,
+     "segundos": 3.229,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 821,
+     "segundos": 2.598125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 794,
+     "segundos": 2.212125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 969,
+     "segundos": 3.561625,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 838,
+     "segundos": 2.728,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 1042,
+     "segundos": 4.788625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you, the meeting was very productive.",
+     "ms": 844,
+     "segundos": 2.662875,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 859,
+     "segundos": 2.8605,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 796,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday, I go to the office and talk with my manager about the project.",
+     "ms": 973,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 997,
+     "segundos": 3.5935625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 851,
+     "segundos": 2.892625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 794,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 879,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 824,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 1015,
+     "segundos": 5.29625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 845,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi my name is Tiago and I have 30 years.",
+     "ms": 849,
+     "segundos": 2.820625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 836,
+     "segundos": 2.7625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 916,
+     "segundos": 4.114125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 943,
+     "segundos": 3.339125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 912,
+     "segundos": 2.6673125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 785,
+     "segundos": 2.342,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 901,
+     "segundos": 3.64575,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 854,
+     "segundos": 2.731875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 987,
+     "segundos": 4.91575,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you, the meeting was very productive.",
+     "ms": 891,
+     "segundos": 2.8269375,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 899,
+     "segundos": 2.8605,
+     "wer": 0.09090909090909091,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 799,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 2,
+     "texto": "Yesterday, I go to the office and talk with my manager about the project.",
+     "ms": 943,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she needs to finish the deploy.",
+     "ms": 980,
+     "segundos": 3.5935625,
+     "wer": 0.07142857142857142,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 840,
+     "segundos": 2.892625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 5,
+     "texto": "Can you explain how this API works?",
+     "ms": 784,
+     "segundos": 2.4388125,
+     "wer": 0.125,
+     "errosPreservados": false
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 900,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 857,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migration.",
+     "ms": 968,
+     "segundos": 5.29625,
+     "wer": 0.13333333333333333,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 846,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    }
+   ]
+  },
+  "whisper-small.en": {
+   "observacao": "FFmpeg com o filtro Whisper, processo novo a cada frase (é como o curso funcionava)",
+   "msMediana": 2106,
+   "msMaximo": 2389,
+   "werMedio": 0.007,
+   "werComRuido": 0.02,
+   "errosPreservados": "28 de 28",
+   "exemplos": [
+    "Hi, my name is Tiago and I have 30 years.",
+    "I am working in this company since 2020.",
+    "Yesterday, I go to the office and talk with my manager about the project.",
+    "She don't like to work on weekends, but she need to finish the deploy.",
+    "I'm developer and I work with React and Node.",
+    "Can you explain me how this API works?",
+    "I have more than five years of experience with back-end development.",
+    "What do you think about remote work for software teams?",
+    "In my last job, I was responsible for the payment service and the database migrations.",
+    "I am agree with you. The meeting was very productive."
+   ],
+   "linhas": [
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 2255,
+     "segundos": 2.559125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 2052,
+     "segundos": 2.7428125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 2172,
+     "segundos": 4.0560625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 2271,
+     "segundos": 3.229,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm Developer and I work with React and Node.",
+     "ms": 2039,
+     "segundos": 2.598125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 1999,
+     "segundos": 2.212125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 2137,
+     "segundos": 3.561625,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 2048,
+     "segundos": 2.728,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 2389,
+     "segundos": 4.788625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "af_heart",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 2049,
+     "segundos": 2.662875,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 2071,
+     "segundos": 2.8605,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 1942,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday, I go to the office and talk with my manager about the project.",
+     "ms": 2272,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 2286,
+     "segundos": 3.5935625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 2069,
+     "segundos": 2.892625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 1974,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 2208,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 2073,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 2269,
+     "segundos": 5.29625,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 2145,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 0,
+     "texto": "Hi my name is Tiago and I have 30 years.",
+     "ms": 2076,
+     "segundos": 2.820625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 1958,
+     "segundos": 2.7625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 2315,
+     "segundos": 4.114125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she need to finish the deploy.",
+     "ms": 2342,
+     "segundos": 3.339125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 1993,
+     "segundos": 2.6673125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 1957,
+     "segundos": 2.342,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 2214,
+     "segundos": 3.64575,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 2106,
+     "segundos": 2.731875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migrations.",
+     "ms": 2329,
+     "segundos": 4.91575,
+     "wer": 0.06666666666666667,
+     "errosPreservados": null
+    },
+    {
+     "voz": "bf_emma",
+     "ruido": false,
+     "frase": 9,
+     "texto": "I am agree with you, the meeting was very productive.",
+     "ms": 2176,
+     "segundos": 2.8269375,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 0,
+     "texto": "Hi, my name is Tiago and I have 30 years.",
+     "ms": 2181,
+     "segundos": 2.8605,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 1,
+     "texto": "I am working in this company since 2020.",
+     "ms": 2051,
+     "segundos": 3.0248125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 2,
+     "texto": "Yesterday I go to the office and talk with my manager about the project.",
+     "ms": 2233,
+     "segundos": 4.516125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 3,
+     "texto": "She don't like to work on weekends, but she needs to finish the deploy.",
+     "ms": 2271,
+     "segundos": 3.5935625,
+     "wer": 0.07142857142857142,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 4,
+     "texto": "I'm developer and I work with React and Node.",
+     "ms": 2015,
+     "segundos": 2.892625,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 5,
+     "texto": "Can you explain me how this API works?",
+     "ms": 1960,
+     "segundos": 2.4388125,
+     "wer": 0,
+     "errosPreservados": true
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 6,
+     "texto": "I have more than five years of experience with back-end development.",
+     "ms": 2167,
+     "segundos": 3.9391875,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 7,
+     "texto": "What do you think about remote work for software teams?",
+     "ms": 2038,
+     "segundos": 2.9765,
+     "wer": 0,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 8,
+     "texto": "In my last job, I was responsible for the payment service and the database migration.",
+     "ms": 2318,
+     "segundos": 5.29625,
+     "wer": 0.13333333333333333,
+     "errosPreservados": null
+    },
+    {
+     "voz": "am_michael",
+     "ruido": true,
+     "frase": 9,
+     "texto": "I am agree with you. The meeting was very productive.",
+     "ms": 2054,
+     "segundos": 2.963125,
+     "wer": 0,
+     "errosPreservados": true
+    }
+   ]
+  }
+ }
+}

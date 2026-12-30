@@ -1,0 +1,19 @@
+# Git dentro da caixa (configuração de sistema, só para leitura).
+#
+# A pasta de trabalho é do Windows: lá dentro os arquivos aparecem como do root e com permissão 777.
+# Sem o safe.directory o git recusa o repositório ("dubious ownership"). Como só /trabalho vem de
+# fora, liberar tudo aqui não abre nada.
+[safe]
+	directory = *
+# core.filemode e core.autocrlf também chegam por variável de ambiente (GIT_CONFIG_*), que vale por
+# cima da configuração do repositório. Estes são só o padrão para quem rodar a imagem à mão.
+[core]
+	filemode = false
+	autocrlf = false
+[init]
+	defaultBranch = main
+# Identidade padrão, para o commit não falhar quando o repositório não tem a dele. A configuração
+# global do Windows não entra na caixa.
+[user]
+	name = Agente na caixa
+	email = agente@caixa.local

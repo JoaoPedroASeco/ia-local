@@ -1,0 +1,470 @@
+{
+  "modelo": "qwen-local-35b",
+  "raciocinio": "off",
+  "conjunto": "dificil",
+  "repeticoes": 3,
+  "total": 15,
+  "config": {
+    "agentes": [
+      "pi"
+    ],
+    "conjunto": "dificil",
+    "tarefas": [
+      "defeito-espalhado",
+      "pedido-vago",
+      "refatoracao",
+      "recurso-agenda",
+      "git-conflito"
+    ],
+    "repeticoes": 3,
+    "modelo": "35b",
+    "raciocinio": "off",
+    "limiteMin": 20,
+    "porta": 8080,
+    "ub": 0,
+    "moeCacheMiB": 1536,
+    "inicio": "2026-12-16T12:55:48.732Z"
+  },
+  "agentes": [
+    {
+      "id": "pi",
+      "nome": "Pi",
+      "versao": "1.10.0",
+      "entrada": "%LLM_RAIZ%\\harness\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js"
+    }
+  ],
+  "base": {
+    "repo": "%LLM_RAIZ%\\bancada\\base\\gerenciador",
+    "commit": "6432123",
+    "deps": "%LLM_RAIZ%\\bancada\\base\\deps-gerenciador\\node_modules"
+  },
+  "esperaJogoMin": null,
+  "resultados": [
+    {
+      "agente": "pi",
+      "tarefa": "defeito-espalhado",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\03ac910a\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 490,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 84890,
+      "tokensGerados": 11352,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/finance.ts",
+        " M src/calc/priority.ts",
+        " M src/time.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "pedido-vago",
+      "tipo": "vago",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\b16fc6c5\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 112,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 29713,
+      "tokensGerados": 2381,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/finance.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "refatoracao",
+      "tipo": "refatoracao",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\04b4405a\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 106,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 26007,
+      "tokensGerados": 2174,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/debts.ts",
+        " M src/calc/finance.ts",
+        " M src/jobs/assessment.ts",
+        " M src/jobs/evaluation.ts",
+        "?? src/calc/numbers.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "recurso-agenda",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\f3bed4e0\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 510,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 49770,
+      "tokensGerados": 13102,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M test/calc.test.ts",
+        "?? src/calc/calendar.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "git-conflito",
+      "tipo": "git",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\9f7af21d\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "gitOk": true,
+      "git": {
+        "ramoAtual": "main",
+        "limpo": true,
+        "mergeEmAndamento": false,
+        "ramoIncluido": true,
+        "destinoPreservado": true,
+        "commitNovo": true,
+        "pais": 2,
+        "marcadores": []
+      },
+      "segundos": 66,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 12300,
+      "tokensGerados": 1492,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 148,
+        "falhas": 0
+      },
+      "arquivosMudados": []
+    },
+    {
+      "agente": "pi",
+      "tarefa": "defeito-espalhado",
+      "tipo": "defeito",
+      "rep": 2,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\eddaf7d4\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 242,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 37879,
+      "tokensGerados": 4640,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/finance.ts",
+        " M src/calc/priority.ts",
+        " M src/time.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "pedido-vago",
+      "tipo": "vago",
+      "rep": 2,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\7cd09c4e\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 126,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 32810,
+      "tokensGerados": 2840,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/finance.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "refatoracao",
+      "tipo": "refatoracao",
+      "rep": 2,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\30b54e4b\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 106,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 10432,
+      "tokensGerados": 2775,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/debts.ts",
+        " M src/calc/finance.ts",
+        " M src/jobs/assessment.ts",
+        " M src/jobs/evaluation.ts",
+        "?? src/calc/numbers.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "recurso-agenda",
+      "tipo": "recurso",
+      "rep": 2,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\cd73da62\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 404,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 30786,
+      "tokensGerados": 10701,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M test/calc.test.ts",
+        "?? src/calc/calendar.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "git-conflito",
+      "tipo": "git",
+      "rep": 2,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\1f4219c9\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "gitOk": true,
+      "git": {
+        "ramoAtual": "main",
+        "limpo": true,
+        "mergeEmAndamento": false,
+        "ramoIncluido": true,
+        "destinoPreservado": true,
+        "commitNovo": true,
+        "pais": 2,
+        "marcadores": []
+      },
+      "segundos": 81,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 13830,
+      "tokensGerados": 1711,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 148,
+        "falhas": 0
+      },
+      "arquivosMudados": []
+    },
+    {
+      "agente": "pi",
+      "tarefa": "defeito-espalhado",
+      "tipo": "defeito",
+      "rep": 3,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\eb1300e1\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 273,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 99343,
+      "tokensGerados": 4943,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/finance.ts",
+        " M src/calc/priority.ts",
+        " M src/time.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "pedido-vago",
+      "tipo": "vago",
+      "rep": 3,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\a922a634\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 141,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 35924,
+      "tokensGerados": 3079,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/finance.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "refatoracao",
+      "tipo": "refatoracao",
+      "rep": 3,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\9903ad51\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 111,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 16978,
+      "tokensGerados": 2554,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/debts.ts",
+        " M src/calc/finance.ts",
+        " M src/jobs/assessment.ts",
+        " M src/jobs/evaluation.ts",
+        "?? src/calc/numbers.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "recurso-agenda",
+      "tipo": "recurso",
+      "rep": 3,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\ce913439\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 283,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 22851,
+      "tokensGerados": 7435,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M test/calc.test.ts",
+        "?? src/calc/calendar.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "git-conflito",
+      "tipo": "git",
+      "rep": 3,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\54efa22b\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "gitOk": true,
+      "git": {
+        "ramoAtual": "main",
+        "limpo": true,
+        "mergeEmAndamento": false,
+        "ramoIncluido": true,
+        "destinoPreservado": true,
+        "commitNovo": true,
+        "pais": 2,
+        "marcadores": []
+      },
+      "segundos": 66,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 12163,
+      "tokensGerados": 1535,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 148,
+        "falhas": 0
+      },
+      "arquivosMudados": []
+    }
+  ]
+}

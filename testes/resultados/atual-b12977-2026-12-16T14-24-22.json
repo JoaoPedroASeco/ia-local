@@ -1,0 +1,300 @@
+{
+  "rotulo": "atual-b12977",
+  "modelo": "qwen-35b",
+  "url": "http://127.0.0.1:8098/v1",
+  "pensar": false,
+  "inicio": "2026-12-16T14:24:22.762Z",
+  "ferramentas": [
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 4566
+    },
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 881
+    },
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 826
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 1101
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 803
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 793
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"Node.js latest LTS version\"})",
+      "ms": 1215
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"Node.js LTS latest version\"})",
+      "ms": 860
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"Node.js LTS latest version\"})",
+      "ms": 838
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 1464
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 1161
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 1153
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 1017
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 804
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 802
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 1568
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 1254
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 1233
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 986
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 788
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 790
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 952
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 748
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 744
+    }
+  ],
+  "codigo": [
+    {
+      "tarefa": "parseDuration",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Invalid duration format",
+      "ms": 21276,
+      "tokens": 755,
+      "codigo": "function parseDuration(s) {\n  if (typeof s !== 'string' || s.length === 0) {\n    throw new Error(\"Invalid duration string\");\n  }\n\n  const regex = /^(\\d+)h?(\\d+)m?(\\d+)s?$/;\n  const match = s.match(regex);\n\n  if (!match) {\n    throw new Error(\"Invalid duration format\");\n  }\n\n  // Check for invalid patterns like \"1h1h\" or \"m5\"\n  // The regex above ensures the order h, m, s and digits, but we need to ensure\n  // that if a part is present, it's valid and not duplicated.\n  // Actually, the regex ^(\\d+)h?(\\d+)m?(\\d+)s?$ allows \"1h\" -> match[1]=\"1\", match[2]=undefined, match[3]=undefined\n  // But it also allows \"1h2h\" ? No, because after h? it expects \\d+ for m or end.\n  // Let's trace \"1h1h\":\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) expects digits, but string ends? No, the string is \"1h1h\".\n  // After matching \"1h1h\", the regex expects end of string.\n  // Wait, let's look at \"1h1h\".\n  // (\\d+) -> \"1\"\n  // h? -> \"h\"\n  // (\\d+) -> \"1\"\n  // m? -> \"\" (optional)\n  // (\\d+) -> \"\" (optional)\n  // s? -> \"\" (optional)\n  // End of regex. But there is still \"h\" left in the string?\n  // No, the regex is anchored with ^ and $.\n  // So \"1h1h\" will fail to match because after consuming \"1h1\", the next char is 'h', \n  // but the regex expects end of string ($) or optional m/s parts which don't start with h.\n  // Actually, let's verify \"1h1h\" against /^(\\d+)h?(\\d+)m?(\\d+)s?$/\n  // Group 1: 1\n  // h?: h\n  // Group 2: 1\n  // m?: empty\n  // Group 3: empty\n  // s?: empty\n  // Remaining string: \"h\". Does not match $. So it fails. Correct.\n  \n  // What about \"m5\"?\n  // Group 1: \\d+ requires at least one digit at start. \"m\" is not digit. Fails. Correct.\n  \n  // What about \"1x\"?\n  // Group 1: 1\n  // h?: empty\n  // Group 2: \\d+ requires digit. \"x\" is not digit. Fails. Correct.\n\n  const hours = match[1] ? parseInt(match[1], 10) : 0;\n  const minutes = match[2] ? parseInt(match[2], 10) : 0;\n  const seconds = match[3] ? parseInt(match[3], 10) : 0;\n\n  return hours * 3600 + minutes * 60 + seconds;\n}\n"
+    },
+    {
+      "tarefa": "romanToInt",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 5242,
+      "tokens": 178,
+      "codigo": "function romanToInt(s) {\n  const romanMap = {\n    I: 1,\n    V: 5,\n    X: 10,\n    L: 50,\n    C: 100,\n    D: 500,\n    M: 1000\n  };\n\n  let total = 0;\n  let prevValue = 0;\n\n  for (let i = s.length - 1; i >= 0; i--) {\n    const currentValue = romanMap[s[i]];\n    \n    if (currentValue < prevValue) {\n      total -= currentValue;\n    } else {\n      total += currentValue;\n    }\n    \n    prevValue = currentValue;\n  }\n  \n  return total;\n}\n"
+    },
+    {
+      "tarefa": "LRUCache",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 6414,
+      "tokens": 221,
+      "codigo": "class LRUCache {\n  constructor(capacidade) {\n    this.capacidade = capacidade;\n    this.mapa = new Map();\n  }\n\n  get(chave) {\n    if (!this.mapa.has(chave)) {\n      return -1;\n    }\n    // Move para o final (mais recente)\n    const valor = this.mapa.get(chave);\n    this.mapa.delete(chave);\n    this.mapa.set(chave, valor);\n    return valor;\n  }\n\n  put(chave, valor) {\n    if (this.mapa.has(chave)) {\n      // Atualiza e move para o final\n      this.mapa.delete(chave);\n    } else if (this.mapa.size >= this.capacidade) {\n      // Remove o menos recente (primeiro do Map)\n      this.mapa.delete(this.mapa.keys().next().value);\n    }\n    this.mapa.set(chave, valor);\n  }\n}\n"
+    },
+    {
+      "tarefa": "flatten",
+      "passou": true,
+      "acertos": 3,
+      "total": 3,
+      "alvo": "function",
+      "ms": 7481,
+      "tokens": 270,
+      "codigo": "function flatten(obj) {\n  const result = {};\n\n  function flattenRecursive(current, prefix = '') {\n    if (current === null) {\n      if (prefix !== '') {\n        result[prefix] = null;\n      }\n      return;\n    }\n\n    if (current === undefined) {\n      return;\n    }\n\n    if (Array.isArray(current)) {\n      if (current.length === 0) {\n        return;\n      }\n      current.forEach((item, index) => {\n        const key = prefix === '' ? `${index}` : `${prefix}.${index}`;\n        flattenRecursive(item, key);\n      });\n    } else if (typeof current === 'object') {\n      const keys = Object.keys(current);\n      if (keys.length === 0) {\n        return;\n      }\n      keys.forEach(key => {\n        const newPrefix = prefix === '' ? key : `${prefix}.${key}`;\n        flattenRecursive(current[key], newPrefix);\n      });\n    } else {\n      if (prefix !== '') {\n        result[prefix] = current;\n      }\n    }\n  }\n\n  flattenRecursive(obj);\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "validaCPF",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 9709,
+      "tokens": 344,
+      "codigo": "function validaCPF(cpf) {\n    if (typeof cpf !== 'string') return false;\n\n    // Remove caracteres não numéricos\n    const cleanCPF = cpf.replace(/\\D/g, '');\n\n    // Verifica se tem 11 dígitos\n    if (cleanCPF.length !== 11) return false;\n\n    // Verifica sequências repetidas (ex: 111.111.111-11)\n    if (/^(\\d)\\1{10}$/.test(cleanCPF)) return false;\n\n    // Calcula o primeiro dígito verificador\n    let sum = 0;\n    for (let i = 0; i < 9; i++) {\n        sum += parseInt(cleanCPF.charAt(i)) * (10 - i);\n    }\n    let remainder = (sum * 10) % 11;\n    if (remainder === 10) remainder = 0;\n    if (remainder !== parseInt(cleanCPF.charAt(9))) return false;\n\n    // Calcula o segundo dígito verificador\n    sum = 0;\n    for (let i = 0; i < 10; i++) {\n        sum += parseInt(cleanCPF.charAt(i)) * (11 - i);\n    }\n    remainder = (sum * 10) % 11;\n    if (remainder === 10) remainder = 0;\n    if (remainder !== parseInt(cleanCPF.charAt(10))) return false;\n\n    return true;\n}\n"
+    },
+    {
+      "tarefa": "mergeIntervals",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 6560,
+      "tokens": 230,
+      "codigo": "function mergeIntervals(lista) {\n  if (!lista || lista.length <= 1) {\n    return lista ? lista.slice() : [];\n  }\n\n  // Ordena os intervalos pelo início\n  const sorted = lista.sort((a, b) => a[0] - b[0]);\n  const merged = [sorted[0].slice()];\n\n  for (let i = 1; i < sorted.length; i++) {\n    const last = merged[merged.length - 1];\n    const current = sorted[i];\n\n    // Se o intervalo atual se sobrepõe ou toca o último intervalo adicionado\n    if (current[0] <= last[1]) {\n      // Funde os intervalos, atualizando o fim para o máximo dos dois\n      last[1] = Math.max(last[1], current[1]);\n    } else {\n      // Caso contrário, adiciona o intervalo atual como um novo intervalo\n      merged.push(current.slice());\n    }\n  }\n\n  return merged;\n}\n"
+    },
+    {
+      "tarefa": "compareSemver",
+      "passou": false,
+      "acertos": 5,
+      "total": 6,
+      "alvo": "function",
+      "ms": 27080,
+      "tokens": 970,
+      "codigo": "function compareSemver(a, b) {\n  // Split out build metadata (ignore it per SemVer)\n  const aParts = a.split('+')[0];\n  const bParts = b.split('+')[0];\n\n  // Split into major, minor, patch, and pre-release\n  const [aMajor, aMinor, aPatch, ...aPre] = aParts.split('.');\n  const [bMajor, bMinor, bPatch, ...bPre] = bParts.split('.');\n\n  // Helper to convert version part to number if possible, else keep as string\n  // For numeric comparison, we need to handle leading zeros? \n  // SemVer says numeric identifiers MUST NOT include leading zeroes.\n  // We assume valid SemVer input.\n  \n  const parseNum = (s) => {\n    if (s === undefined || s === null) return 0;\n    // If it's purely numeric, parse as int. Otherwise it's a string identifier.\n    // However, in SemVer, mixed identifiers like \"1.2.3-alpha.1.beta\" are split by dot.\n    // The pre-release part is an array of identifiers.\n    return s; \n  };\n\n  // Compare major, minor, patch\n  const compareNumericPart = (v1, v2) => {\n    const n1 = parseInt(v1, 10);\n    const n2 = parseInt(v2, 10);\n    if (n1 < n2) return -1;\n    if (n1 > n2) return 1;\n    return 0;\n  };\n\n  let cmp = compareNumericPart(aMajor, bMajor);\n  if (cmp !== 0) return cmp;\n\n  cmp = compareNumericPart(aMinor, bMinor);\n  if (cmp !== 0) return cmp;\n\n  cmp = compareNumericPart(aPatch, bPatch);\n  if (cmp !== 0) return cmp;\n\n  // If major.minor.patch are equal, compare pre-release\n  // A pre-release version is always less than the release version (no pre-release)\n  \n  const hasAPre = aPre.length > 0;\n  const hasBPre = bPre.length > 0;\n\n  if (!hasAPre && !hasBPre) return 0; // Both are release versions, equal\n  if (!hasAPre && hasBPre) return 1;  // A is release, B is pre-release -> A > B\n  if (hasAPre && !hasBPre) return -1; // A is pre-release, B is release -> A < B\n\n  // Both have pre-release identifiers\n  const aPreIdentifiers = aPre; // Array of strings\n  const bPreIdentifiers = bPre; // Array of strings\n\n  const len = Math.max(aPreIdentifiers.length, bPreIdentifiers.length);\n\n  for (let i = 0; i < len; i++) {\n    const aId = aPreIdentifiers[i];\n    const bId = bPreIdentifiers[i];\n\n    // If one array ends, the shorter one is smaller? \n    // SemVer: \"A larger set of pre-release fields has a higher precedence than a smaller set, if all preceding identifiers are equal.\"\n    if (aId === undefined) return -1; // A is shorter, so A < B\n    if (bId === undefined) return 1;  // B is shorter, so B < A\n\n    // Compare identifiers\n    const aIsNum = /^\\d+$/.test(aId);\n    const bIsNum = /^\\d+$/.test(bId);\n\n    if (aIsNum && bIsNum) {\n      // Both numeric\n      const n1 = Number(aId);\n      const n2 = Number(bId);\n      if (n1 < n2) return -1;\n      if (n1 > n2) return 1;\n    } else if (aIsNum && !bIsNum) {\n      // Numeric identifiers have lower precedence than alphanumeric\n      return -1;\n    } else if (!aIsNum && bIsNum) {\n      return 1;\n    } else {\n      // Both string\n      if (aId < bId) return -1;\n      if (aId > bId) return 1;\n    }\n  }\n\n  return 0;\n}\n"
+    },
+    {
+      "tarefa": "toposort",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 10925,
+      "tokens": 396,
+      "codigo": "function toposort(deps) {\n    const tasks = new Set();\n    const adj = new Map();\n    const inDegree = new Map();\n\n    // Coletar todos os nós e construir o grafo\n    for (const task of Object.keys(deps)) {\n        tasks.add(task);\n        if (!adj.has(task)) adj.set(task, []);\n        if (!inDegree.has(task)) inDegree.set(task, 0);\n\n        const dependencies = deps[task];\n        for (const dep of dependencies) {\n            tasks.add(dep);\n            if (!adj.has(dep)) adj.set(dep, []);\n            if (!inDegree.has(dep)) inDegree.set(dep, 0);\n\n            // Aresta de dep -> task (dep deve vir antes de task)\n            adj.get(dep).push(task);\n            inDegree.set(task, inDegree.get(task) + 1);\n        }\n    }\n\n    // Algoritmo de Kahn\n    const queue = [];\n    for (const task of tasks) {\n        if (inDegree.get(task) === 0) {\n            queue.push(task);\n        }\n    }\n\n    const result = [];\n    while (queue.length > 0) {\n        const current = queue.shift();\n        result.push(current);\n\n        const neighbors = adj.get(current) || [];\n        for (const neighbor of neighbors) {\n            inDegree.set(neighbor, inDegree.get(neighbor) - 1);\n            if (inDegree.get(neighbor) === 0) {\n                queue.push(neighbor);\n            }\n        }\n    }\n\n    if (result.length !== tasks.size) {\n        throw new Error('Ciclo detectado no grafo de dependências.');\n    }\n\n    return result;\n}\n"
+    },
+    {
+      "tarefa": "parseCSVLine",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 7526,
+      "tokens": 266,
+      "codigo": "function parseCSVLine(linha) {\n  const result = [];\n  let current = '';\n  let inQuotes = false;\n  let i = 0;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (inQuotes) {\n      if (char === '\"') {\n        // Check if next char is also a quote (escaped quote)\n        if (i + 1 < linha.length && linha[i + 1] === '\"') {\n          current += '\"';\n          i += 2;\n        } else {\n          // End of quoted field\n          inQuotes = false;\n          i++;\n        }\n      } else {\n        current += char;\n        i++;\n      }\n    } else {\n      if (char === '\"') {\n        inQuotes = true;\n        i++;\n      } else if (char === ',') {\n        result.push(current);\n        current = '';\n        i++;\n      } else {\n        current += char;\n        i++;\n      }\n    }\n  }\n\n  // Push the last field\n  result.push(current);\n\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "formatBRL",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 7497,
+      "tokens": 276,
+      "codigo": "function formatBRL(valor) {\n  // Arredonda para o centavo mais próximo para evitar erros de ponto flutuante\n  const roundedVal = Math.round(valor * 100) / 100;\n  \n  // Determina o sinal e o valor absoluto\n  const isNegative = roundedVal < 0;\n  const absVal = Math.abs(roundedVal);\n  \n  // Converte para string com 2 casas decimais fixas\n  // Usamos split para separar parte inteira e decimal de forma segura\n  const parts = absVal.toFixed(2).split('.');\n  const integerPart = parts[0];\n  const decimalPart = parts[1];\n  \n  // Formata a parte inteira com pontos para milhares\n  // Usamos uma regex para substituir grupos de 3 dígitos do final para o início\n  const formattedInteger = integerPart.replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\n  \n  // Monta o resultado\n  const result = `R$ ${formattedInteger},${decimalPart}`;\n  \n  if (isNegative) {\n    return `-R$ ${formattedInteger},${decimalPart}`;\n  }\n  \n  return result;\n}\n"
+    },
+    {
+      "tarefa": "wordWrap",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 7018,
+      "tokens": 254,
+      "codigo": "function wordWrap(texto, largura) {\n  if (largura <= 0) {\n    return [];\n  }\n\n  // Divide o texto em palavras, removendo espaços extras\n  const palavras = texto.trim().split(/\\s+/);\n  \n  if (palavras.length === 0) {\n    return [];\n  }\n\n  const linhas = [];\n  let linhaAtual = palavras[0];\n\n  for (let i = 1; i < palavras.length; i++) {\n    const proximaPalavra = palavras[i];\n    const tamanhoComProxima = linhaAtual.length + 1 + proximaPalavra.length;\n\n    if (tamanhoComProxima <= largura) {\n      // Cabe na linha atual\n      linhaAtual += ' ' + proximaPalavra;\n    } else {\n      // Linha cheia, salva e começa nova\n      linhas.push(linhaAtual);\n      linhaAtual = proximaPalavra;\n    }\n  }\n\n  // Adiciona a última linha\n  if (linhaAtual) {\n    linhas.push(linhaAtual);\n  }\n\n  return linhas;\n}\n"
+    },
+    {
+      "tarefa": "groupAnagrams",
+      "passou": true,
+      "acertos": 2,
+      "total": 2,
+      "alvo": "function",
+      "ms": 5017,
+      "tokens": 177,
+      "codigo": "function groupAnagrams(palavras) {\n  if (!palavras || palavras.length === 0) return [];\n\n  const anagramMap = new Map();\n\n  for (const word of palavras) {\n    const sortedWord = word.split('').sort().join('');\n    if (!anagramMap.has(sortedWord)) {\n      anagramMap.set(sortedWord, []);\n    }\n    anagramMap.get(sortedWord).push(word);\n  }\n\n  const groups = Array.from(anagramMap.values());\n\n  // Ordenar cada grupo alfabeticamente\n  groups.forEach(group => group.sort());\n\n  // Ordenar os grupos pela primeira palavra de cada grupo\n  groups.sort((a, b) => a[0].localeCompare(b[0]));\n\n  return groups;\n}\n"
+    }
+  ],
+  "fim": "2026-12-16T14:26:51.874Z"
+}

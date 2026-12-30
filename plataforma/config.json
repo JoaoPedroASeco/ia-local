@@ -1,0 +1,68 @@
+{
+  "_leia": "Configuração da plataforma. Caminhos, portas e reservas. O resto (onde fica cada peso, lote, contexto) sai do planejador e do ajuste medido, por hardware.",
+  "llama": {
+    "pasta": "%LLM_RAIZ%\\llama.cpp",
+    "build": "b13361"
+  },
+  "estado": "%LLM_RAIZ%\\plataforma",
+  "porta": 8080,
+  "portaRoteador": 8081,
+  "memoria": {
+    "_leia": "reservaDesktopMiB: o que o Windows, o navegador e o resto ocupam na placa sem modelo nenhum (medido: 500 a 2.000 MiB). margemMiB: folga para não encostar no limite. reservaRamMiB: RAM deixada para o sistema e os programas.",
+    "reservaDesktopMiB": 2048,
+    "margemMiB": 512,
+    "reservaRamMiB": 8192
+  },
+  "objetivo": {
+    "_leia": "Peso da leitura no tempo de um agente: tokens lidos por token gerado. Na prova difícil de 16/12 (45 execuções) deu 8,5 a 8,9 no Pi e 11,6 na média dos três agentes. A profundidade é o contexto já ocupado em que o ajuste mede a leitura.",
+    "lidosPorGerado": 10,
+    "profundidade": 32768
+  },
+  "ocioso": {
+    "_leia": "Depois de tanto tempo sem pedido, o modelo sai da placa e da RAM; o próximo pedido carrega de novo (uns 20 a 40 s).",
+    "dormirSegundos": 1800,
+    "_leve": "Se só os clientes leves (o assistente pessoal) usaram o modelo na última meia hora, ele sai depois de dormirLeveSegundos.",
+    "dormirLeveSegundos": 300,
+    "clientesLeves": ["assistente"]
+  },
+  "jogos": {
+    "processos": [
+      "League of Legends",
+      "VALORANT-Win64-Shipping",
+      "cs2",
+      "dota2",
+      "RocketLeague",
+      "FortniteClient-Win64-Shipping"
+    ],
+    "pastas": [
+      "steamapps\\common"
+    ],
+    "intervaloSegundos": 15
+  },
+  "ollama": {
+    "_leia": "Um Ollama aberto por outro programa usa a mesma placa. ceder: quando o modelo dele entra na placa, a plataforma termina o que está fazendo, tira o modelo dela e segura os pedidos novos até ele sair; com pedido esperando e o Ollama quieto há quietoSegundos, pede a ele que solte o modelo ao terminar (keep_alive 0). ignorar: não olha o Ollama.",
+    "politica": "ceder",
+    "url": "http://127.0.0.1:11434",
+    "intervaloSegundos": 5,
+    "quietoSegundos": 45
+  },
+  "esperaMaxSegundos": 600,
+  "guardarLogsDias": 30,
+  "ciclo": {
+    "_leia": "Ciclo de melhoria (ciclo.mjs): procura a versão estável nova do llama.cpp, baixa do repositório oficial conferindo o sha256, mede contra a atual e deixa pronta para promover. canal: estavel ou ultimo. janela: horas em que pode medir. ociosoMinutos: tempo sem uso do modelo antes de medir. promover: true promove sozinho quando o portão passa. automatico: true faz o serviço rodar o ciclo todo dia na hora indicada; false, só quando você roda node ciclo.mjs.",
+    "canal": "estavel",
+    "janela": [
+      2,
+      7
+    ],
+    "ociosoMinutos": 20,
+    "promover": false,
+    "automatico": false,
+    "hora": 3
+  },
+  "seguranca": {
+    "_leia": "chaveArquivo: arquivo com a chave exigida dos clientes (uma por linha). Sem ele, só programas deste PC conseguem chamar, e páginas da web são recusadas pelo cabeçalho Origin.",
+    "chaveArquivo": null
+  },
+  "modeloPadrao": "qwen-35b"
+}

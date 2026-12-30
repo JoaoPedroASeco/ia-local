@@ -1,0 +1,78 @@
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index a02c8fd..785b8ec 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -173,7 +173,7 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+ 
+   const horizon = addDays(today, 10)
+   const billsNext10Days: Bill[] = active
+-    .filter((i) => i.kind === 'expense' && i.due_day !== null)
++    .filter((i) => (i.kind === 'expense' || i.kind === 'debt') && i.due_day !== null)
+     .map((i) => {
+       const dueOn = nextDueDate(i.due_day ?? 1, today)
+       const amount = i.kind === 'debt' ? i.min_payment : i.amount
+@@ -182,10 +182,20 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+     .filter((b) => b.dueOn <= horizon && b.amount > 0)
+     .sort((a, b) => a.dueOn.localeCompare(b.dueOn))
+   const billsNext10Total = billsNext10Days.reduce((total, b) => total + b.amount, 0)
+-  // Renda com dia de recebimento dentro da janela ajuda a pagar as contas da janela.
+-  const incomeNext10 = active
+-    .filter((i) => i.kind === 'income' && i.due_day !== null && nextDueDate(i.due_day, today) <= horizon)
+-    .reduce((total, i) => total + i.amount, 0)
++  // Renda com dia de recebimento dentro da janela ajuda a pagar as contas da janela,
++  // mas só se o dinheiro cair antes ou no mesmo dia da conta. Dinheiro que vem depois
++  // não cobre o que vence antes.
++  const incomeAvailableForBills = billsNext10Days.length > 0
++    ? billsNext10Days.reduce((sum, bill) => {
++        const cutoff = bill.dueOn
++        return sum + active
++          .filter((i) => i.kind === 'income' && i.due_day !== null)
++          .reduce((total, i) => {
++            const incomeOn = nextDueDate(i.due_day, today)
++            return incomeOn <= cutoff ? total + i.amount : total
++          }, 0)
++      }, 0)
++    : 0
+ 
+   let debtPlan: FinanceSnapshot['debtPlan'] = null
+   if (debts.length > 0) {
+@@ -203,7 +213,7 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+   if (active.length === 0) {
+     status = 'sem_dados'
+     reasons.push(txns.length === 0 ? 'Ainda não há dados financeiros cadastrados.' : 'Há gastos lançados, mas falta cadastrar caixa e renda para dizer como você está.')
+-  } else if (hasCash && cash + incomeNext10 < billsNext10Total) {
++  } else if (hasCash && cash + incomeAvailableForBills < billsNext10Total) {
+     status = 'aperto'
+     reasons.push('O caixa não cobre as contas que vencem nos próximos 10 dias.')
+   } else if (runwayMonths !== null && runwayMonths < 1) {
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..f11c36d 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -66,6 +66,26 @@ test('finanças: gasto variável entra na conta e o caixa ganha prazo', () => {
+   assert.equal(snap.status, 'atencao')
+ })
+ 
++test('finanças: dívida com parcela vencendo e caixa insuficiente detecta aperto', () => {
++  // Cenário: empréstimo de R$ 800 vence hoje; caixa = R$ 300; salário só cai dia 25.
++  const today = '2026-12-16'
++  const snap = financeSnapshot(
++    [
++      item({ kind: 'cash', amount: 300 }),
++      item({ kind: 'income', amount: 5_000, title: 'Salário', due_day: 25 }),
++      item({ id: 2, kind: 'debt', title: 'Empréstimo', amount: 12_000, monthly_rate: 3.5, min_payment: 800, due_day: 16 }),
++    ],
++    [],
++    today,
++  )
++  assert.equal(snap.status, 'aperto')
++  assert.equal(snap.billsNext10Days.length, 1)
++  assert.equal(snap.billsNext10Days[0]?.title, 'Empréstimo')
++  assert.equal(snap.billsNext10Days[0]?.amount, 800)
++  assert.equal(snap.billsNext10Days[0]?.daysLeft, 0)
++  assert.ok(snap.reasons.some((r) => r.toLowerCase().includes('caixa') && r.toLowerCase().includes('conta')))
++})
++
+ test('finanças: plano de dívidas, avalanche paga menos juros que bola de neve', () => {
+   const snap = financeSnapshot(
+     [

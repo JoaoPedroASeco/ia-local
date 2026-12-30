@@ -1,0 +1,220 @@
+{
+  "prova": "real-busca-docs",
+  "quando": "2026-12-19T05:08:42.326Z",
+  "modo": "verdade",
+  "servidorDoModelo": "http://127.0.0.1:8080",
+  "plataforma": true,
+  "modeloPedido": "qwen-35b",
+  "modeloNoServidor": "qwen-35b",
+  "catalogo": [
+    "qwen-35b",
+    "qwen-9b"
+  ],
+  "carregadosNoInicio": [
+    "qwen-35b:pronto"
+  ],
+  "raciocinio": false,
+  "limitePorCasoMin": 10,
+  "processos": {
+    "jogo": null,
+    "provaRodando": false
+  },
+  "chat": {
+    "porta": 65093,
+    "msParaSubir": 221
+  },
+  "avisos": [],
+  "ok": true,
+  "msTotal": 11869,
+  "casos": [
+    {
+      "caso": "busca",
+      "ok": true,
+      "pergunta": "Qual é a versão LTS mais recente do Node.js? Pesquise e cite a fonte.",
+      "modeloPedido": "qwen-35b",
+      "modeloUsado": "qwen-35b",
+      "raciocinio": false,
+      "ferramentasOferecidas": [
+        "buscar_na_web",
+        "ler_pagina"
+      ],
+      "carregouModelo": false,
+      "avisosDoChat": [],
+      "status": 200,
+      "estado": "ok",
+      "erro": null,
+      "msPrimeiroPedaco": 5631,
+      "msTotal": 6732,
+      "passos": [
+        {
+          "tipo": "busca",
+          "consulta": "Node.js latest LTS version",
+          "ok": true,
+          "msInicio": 1898,
+          "msFim": 2705
+        },
+        {
+          "tipo": "pagina",
+          "consulta": "https://nodejs.org/en/download",
+          "ok": true,
+          "msInicio": 4400,
+          "msFim": 4570
+        }
+      ],
+      "fontes": [
+        {
+          "titulo": "Node.js — Download Node.js®",
+          "url": "https://nodejs.org/en/download"
+        },
+        {
+          "titulo": "Node.js — Run JavaScript Everywhere",
+          "url": "https://nodejs.org/"
+        }
+      ],
+      "resposta": "A versão LTS mais recente do Node.js é a **v26.15.1**, lançada em dezembro de 2026.\n\nFonte: [Node.js Download](https://nodejs.org/en/download)",
+      "caracteresDaResposta": 142,
+      "tokens": {
+        "lidos": 2236,
+        "gerados": 113,
+        "msLeitura": 3106.309,
+        "msGeracao": 2587.959
+      },
+      "conferencias": [
+        {
+          "oQue": "a busca na web está no ar para o chat",
+          "ok": true,
+          "detalhe": "SearXNG em 127.0.0.1:8888"
+        },
+        {
+          "oQue": "a conversa foi criada com o modelo pedido",
+          "ok": true,
+          "detalhe": "status 201, modelo qwen-35b"
+        },
+        {
+          "oQue": "o chat respondeu até o fim, sem erro nem corte",
+          "ok": true
+        },
+        {
+          "oQue": "o modelo recebeu a ferramenta buscar_na_web",
+          "ok": true,
+          "detalhe": "buscar_na_web, ler_pagina"
+        },
+        {
+          "oQue": "o modelo chamou buscar_na_web e a ferramenta respondeu sem erro",
+          "ok": true,
+          "detalhe": "1 busca(s), 1 sem erro: \"Node.js latest LTS version\""
+        },
+        {
+          "oQue": "a resposta não está vazia",
+          "ok": true,
+          "detalhe": "142 caracteres"
+        },
+        {
+          "oQue": "há ao menos uma fonte com URL guardada na mensagem",
+          "ok": true,
+          "detalhe": "2 fonte(s)"
+        }
+      ],
+      "leuPagina": true,
+      "linkNoTexto": true
+    },
+    {
+      "caso": "documentos",
+      "ok": true,
+      "pergunta": "Consulte os documentos: qual é o código do armário 17? Diga de qual arquivo tirou a resposta.",
+      "modeloPedido": "qwen-35b",
+      "modeloUsado": "qwen-35b",
+      "raciocinio": false,
+      "ferramentasOferecidas": [
+        "consultar_documentos"
+      ],
+      "carregouModelo": false,
+      "avisosDoChat": [],
+      "status": 200,
+      "estado": "ok",
+      "erro": null,
+      "msPrimeiroPedaco": 2856,
+      "msTotal": 4020,
+      "passos": [
+        {
+          "tipo": "documentos",
+          "consulta": "armário 17 código",
+          "ok": true,
+          "msInicio": 2121,
+          "msFim": 2121
+        }
+      ],
+      "fontes": [
+        {
+          "titulo": "armarios-deposito-alfa.md — Armários do depósito da rua Alfa › Armário 12 … Armário 23",
+          "arquivo": "armarios-deposito-alfa.md"
+        }
+      ],
+      "resposta": "O código do armário 17 é **ZEBRA-7015**.  \n\nA resposta foi extraída do arquivo **armarios-deposito-alfa.md**, na seção sobre os armários do depósito da rua Alfa.",
+      "caracteresDaResposta": 161,
+      "tokens": {
+        "lidos": 989,
+        "gerados": 83,
+        "msLeitura": 2013.122,
+        "msGeracao": 1965.353
+      },
+      "conferencias": [
+        {
+          "oQue": "o documento foi aceito pela rota de envio",
+          "ok": true,
+          "detalhe": "status 200"
+        },
+        {
+          "oQue": "a reindexação do perfil deu certo",
+          "ok": true
+        },
+        {
+          "oQue": "o documento está no índice do especialista",
+          "ok": true,
+          "detalhe": "2 pedaço(s)"
+        },
+        {
+          "oQue": "a conversa foi criada com o especialista e o modelo pedidos",
+          "ok": true,
+          "detalhe": "status 201, especialista pessoal, modelo qwen-35b"
+        },
+        {
+          "oQue": "o chat respondeu até o fim, sem erro nem corte",
+          "ok": true
+        },
+        {
+          "oQue": "o modelo recebeu a ferramenta consultar_documentos",
+          "ok": true,
+          "detalhe": "consultar_documentos"
+        },
+        {
+          "oQue": "o modelo chamou consultar_documentos e a ferramenta respondeu sem erro",
+          "ok": true,
+          "detalhe": "1 consulta(s): \"armário 17 código\""
+        },
+        {
+          "oQue": "o documento aparece nas fontes da mensagem",
+          "ok": true,
+          "detalhe": "armarios-deposito-alfa.md — Armários do depósito da rua Alfa › Armário 12 … Armário 23"
+        },
+        {
+          "oQue": "a resposta traz o código do armário 17",
+          "ok": true,
+          "detalhe": "esperado ZEBRA-7015"
+        }
+      ],
+      "documento": {
+        "arquivo": "armarios-deposito-alfa.md",
+        "perfil": "pessoal",
+        "codigoPedido": "ZEBRA-7015"
+      },
+      "indice": {
+        "msEnviarEIndexar": 9,
+        "arquivosNoPerfil": 1,
+        "pedacosDoDocumento": 2
+      },
+      "arquivoNoTexto": true,
+      "citouCodigoDeOutroArmario": false
+    }
+  ]
+}

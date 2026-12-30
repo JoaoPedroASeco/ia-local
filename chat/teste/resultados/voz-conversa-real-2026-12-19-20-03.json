@@ -1,0 +1,99 @@
+{
+  "quando": "2026-12-19T20:03:49.465Z",
+  "missao": "e1u1m1",
+  "resumo": {
+    "ouviMs": 211,
+    "primeiroTextoMs": 574,
+    "primeiraVozMs": 1145,
+    "respostaMs": 1021,
+    "fimMs": 2022,
+    "corrigirMs": 5322,
+    "palavras": 15
+  },
+  "linhas": [
+    {
+      "texto": 19330,
+      "segundos": 5.1130625,
+      "ouvi": 580,
+      "resposta": 20028,
+      "audio": 20120,
+      "fim": 21061,
+      "corrigirMs": 3518,
+      "palavras": 15,
+      "audioSegundos": 4.61,
+      "ouviCerto": "Hi nice to meet you. My name is Tiago and I'm from Recife in the northeast of Brazil.",
+      "adiado": false,
+      "erros": 0
+    },
+    {
+      "texto": 581,
+      "segundos": 4.880625,
+      "ouvi": 233,
+      "resposta": 1021,
+      "audio": 1054,
+      "fim": 2022,
+      "corrigirMs": 5322,
+      "palavras": 15,
+      "audioSegundos": 4.52,
+      "ouviCerto": "I have 30 years and I work as a software developer since 6 years.",
+      "adiado": false,
+      "erros": 2
+    },
+    {
+      "texto": 556,
+      "segundos": 4.4974375,
+      "ouvi": 208,
+      "resposta": 1026,
+      "audio": 1145,
+      "fim": 2295,
+      "corrigirMs": 5687,
+      "palavras": 17,
+      "audioSegundos": 5.45,
+      "ouviCerto": "I work with React and Node in a company of logistics. It is very interesting.",
+      "adiado": false,
+      "erros": 2
+    },
+    {
+      "texto": 574,
+      "segundos": 4.82325,
+      "ouvi": 211,
+      "resposta": 857,
+      "audio": 1118,
+      "fim": 1595,
+      "corrigirMs": 5388,
+      "palavras": 9,
+      "audioSegundos": 2.85,
+      "ouviCerto": "In the weekends, I like to play video games and go to the park with my friends.",
+      "adiado": false,
+      "erros": 1
+    },
+    {
+      "texto": 766,
+      "segundos": 5.434625,
+      "ouvi": 333,
+      "resposta": 1145,
+      "audio": 1380,
+      "fim": 1954,
+      "corrigirMs": 5265,
+      "palavras": 13,
+      "audioSegundos": 3.8,
+      "ouviCerto": "I want to visit Canada because the people is very friendly and the parks are more better.",
+      "adiado": false,
+      "erros": 2
+    },
+    {
+      "texto": 449,
+      "segundos": 2.62775,
+      "ouvi": 144,
+      "resposta": 1014,
+      "audio": 1151,
+      "fim": 2268,
+      "corrigirMs": 2015,
+      "palavras": 21,
+      "audioSegundos": 6,
+      "ouviCerto": "What about you? What do you do in the company?",
+      "adiado": false,
+      "erros": 0
+    }
+  ]
+}

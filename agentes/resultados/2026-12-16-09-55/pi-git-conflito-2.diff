@@ -1,0 +1,33 @@
+diff --git a/src/textrules.ts b/src/textrules.ts
+index 9c5fc48..191b7ef 100644
+--- a/src/textrules.ts
++++ b/src/textrules.ts
+@@ -17,7 +17,7 @@ const AREA_WORDS: Record<string, RegExp> = {
+     /\b(pagar|pagamento|boleto|fatura|imposto|banco|pix|cobrar|cobranca|nota fiscal|nf|contador|das|mei|emprestimo|cartao|aluguel|parcela|financiamento|divida|salario|folha|caixa)\b/,
+   trabalho:
+     /\b(cliente|reuniao|deploy|pr|pull request|codigo|proposta|relatorio|email|e-mail|entregar|entrega|bug|sprint|release|contrato|orcamento|investidor|pitch|demo|api|servidor|apresentacao|fornecedor|pedido|estoque|funcionario|vaga|entrevista|roadmap|backlog|producao|deck|rodada|onboarding)\b/,
+-  casa: /\b(lavar|limpar|arrumar|consertar|louca|roupa|lixo|cozinhar|faxina|varrer|geladeira|encanador|eletricista|chuveiro|lampada|quintal|jardim|pia|cama|condominio|cortina|piso|vazamento|desentupir)\b/,
++  casa: /\b(lavar|limpar|arrumar|consertar|louca|roupa|lixo|cozinhar|faxina|varrer|geladeira|encanador|eletricista|chuveiro|lampada|quintal|jardim|pia|cama|condominio|cortina|piso|vazamento|desentupir|tapete|sofa|janela|telhado)\b/,
+   hobbies:
+     /\b(violao|guitarra|jogar|jogo|ler|livro|correr|corrida|pedalar|bike|desenhar|pescar|filme|serie|tocar|pintar|game|trilha|surf|fotografia|xadrez|cozinhar por prazer)\b/,
+   pessoal:
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 25bcb7a..8de6f3f 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -177,10 +177,14 @@ test('regras de texto: prazo, board e dinheiro', () => {
+   assert.equal(capitalize('  enviar  '), 'Enviar')
+ })
+ 
+-test('quadros: consertos de casa', () => {
++test('quadros: consertos e móveis de casa', () => {
+   const boards = ['Trabalho', 'Casa']
+   assert.equal(guessBoard('instalar a cortina', boards), 'Casa')
+   assert.equal(guessBoard('piso solto na cozinha', boards), 'Casa')
+   assert.equal(guessBoard('vazamento no banheiro', boards), 'Casa')
+   assert.equal(guessBoard('desentupir o ralo', boards), 'Casa')
++  assert.equal(guessBoard('trocar o tapete da sala', boards), 'Casa')
++  assert.equal(guessBoard('sofá novo', boards), 'Casa')
++  assert.equal(guessBoard('janela emperrada', boards), 'Casa')
++  assert.equal(guessBoard('telhado com goteira', boards), 'Casa')
+ })

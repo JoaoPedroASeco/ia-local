@@ -1,0 +1,59 @@
+diff --git a/src/calc/debts.ts b/src/calc/debts.ts
+index 37dbf3b..78ce78e 100644
+--- a/src/calc/debts.ts
++++ b/src/calc/debts.ts
+@@ -60,9 +60,9 @@ export interface DebtStrategy {
+   notes: string[]
+ }
+ 
++import { round1, round2 } from './numbers.ts'
++
+ const HIGH_RATE = 5
+-const round2 = (n: number): number => Math.round(n * 100) / 100
+-const round1 = (n: number): number => Math.round(n * 10) / 10
+ const percent = (n: number): string => `${String(round1(n)).replace('.', ',')}%`
+ 
+ /** "2026-12-11" + 3 meses -> "2027-03". */
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index 57eb18f..9bb1b06 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -63,7 +63,7 @@ export interface FinanceSnapshot {
+   reasons: string[]
+ }
+ 
+-const round2 = (n: number): number => Math.round(n * 100) / 100
++import { round2 } from './numbers.ts'
+ 
+ function clampDay(year: number, month: number, day: number): string {
+   const last = new Date(Date.UTC(year, month, 0)).getUTCDate()
+diff --git a/src/jobs/assessment.ts b/src/jobs/assessment.ts
+index 6280ac2..33756f8 100644
+--- a/src/jobs/assessment.ts
++++ b/src/jobs/assessment.ts
+@@ -115,9 +115,7 @@ export function unverifiedDayCounts(text: string, data: AreaData): string[] {
+   return out.slice(0, 5)
+ }
+ 
+-function round1(value: number): number {
+-  return Math.round(value * 10) / 10
+-}
++import { round1 } from '../calc/numbers.ts'
+ 
+ function dataFor(db: Db, scope: AssessScope, facts: BriefingFacts, state: OnboardingState): AreaData {
+   const today = facts.hoje
+diff --git a/src/jobs/evaluation.ts b/src/jobs/evaluation.ts
+index 896a931..a0fc476 100644
+--- a/src/jobs/evaluation.ts
++++ b/src/jobs/evaluation.ts
+@@ -123,7 +123,8 @@ export interface Evaluation {
+   content: EvalContent
+ }
+ 
+-const round1 = (n: number): number => Math.round(n * 10) / 10
++import { round1 } from '../calc/numbers.ts'
++
+ const score = (n: unknown): number => Math.min(5, Math.max(1, Math.round(Number(n) || 1)))
+ 
+ /** Tudo o que dá para contar sem IA, entre o começo do primeiro dia e o fim do último. */
+src/calc/numbers.ts

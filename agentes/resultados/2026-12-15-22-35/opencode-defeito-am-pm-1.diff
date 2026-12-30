@@ -1,0 +1,13 @@
+diff --git a/src/whatsapp-export.ts b/src/whatsapp-export.ts
+index 6727b71..25fdf38 100644
+--- a/src/whatsapp-export.ts
++++ b/src/whatsapp-export.ts
+@@ -54,7 +54,7 @@ function header(line: string): Header | null {
+   if (ampm) {
+     const pm = ampm.toLowerCase() === 'p'
+     if (pm && hour < 12) hour += 12
+-    if (!pm && hour === 12) hour = 12
++    if (!pm && hour === 12) hour = 0
+   }
+   let year = Number(y)
+   if (year < 100) year += 2000

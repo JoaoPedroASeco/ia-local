@@ -1,0 +1,130 @@
+{
+  "rotulo": "qwen3.6-35b-a3b",
+  "modelo": "qwen-local-35b",
+  "url": "http://127.0.0.1:8080/v1",
+  "pensar": false,
+  "inicio": "2026-12-15T21:10:22.434Z",
+  "codigo": [
+    {
+      "tarefa": "parseDuration",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Invalid duration string",
+      "ms": 24197,
+      "tokens": 728,
+      "codigo": "function parseDuration(s) {\n  if (typeof s !== 'string' || s.length === 0) {\n    throw new Error('Invalid duration string');\n  }\n\n  const regex = /^(\\d+)h?(\\d+)m?(\\d+)s?$/;\n  const match = s.match(regex);\n\n  if (!match) {\n    throw new Error('Invalid duration string');\n  }\n\n  const hours = match[1] !== undefined ? parseInt(match[1], 10) : 0;\n  const minutes = match[2] !== undefined ? parseInt(match[2], 10) : 0;\n  const seconds = match[3] !== undefined ? parseInt(match[3], 10) : 0;\n\n  // Check for invalid patterns like \"1h1h\" or \"m5\" by verifying structure\n  // The regex already enforces order, but we need to ensure at least one unit is present and no duplicates\n  // However, the regex ^(\\d+)h?(\\d+)m?(\\d+)s?$ allows empty parts if not careful.\n  // Let's refine: We need to ensure that if a unit is present, it follows the correct order and isn't duplicated.\n  // The regex above actually allows \"1h1h\" to fail because after 'h', it expects optional 'm' then optional 's'. \n  // But wait, \"1h1h\" would match (\\d+)h then (\\d+)m? -> \"1\" for minutes? No, because after 'h', the next char is '1', which would be start of (\\d+). \n  // Then 'h' remains. The regex ends with s?. So \"1h1h\" -> match[1]=\"1\", match[2]=\"1\", match[3]=undefined. Remaining string \"h\" is not consumed. \n  // So it won't match. Good.\n  \n  // Check for empty parts like \"h\", \"m\", \"s\" or \"1h\" where h is present but no number? \n  // The regex requires \\d+ before h, m, s. So \"h\" won't match. \"1h\" matches with minutes=0, seconds=0.\n  // What about \"1h1m\"? Matches. \"1h1m1s\"? Matches.\n  // What about \"1h1h\"? As analyzed, fails.\n  // What about \"m5\"? Fails because it doesn't start with digit.\n  // What about \"1x\"? Fails.\n  \n  // One edge case: Is \"0\" valid? The regex requires at least one digit. \"0\" -> match[1]=\"0\", match[2]=undefined, match[3]=undefined.\n  // It parses to 0 hours. Is that valid? The problem says \"1h30m15s\" etc. \n  // Usually, a duration must have at least one unit specified. \n  // Let's check if the string actually contains at least one of h, m, s.\n  \n  if (!s.includes('h') && !s.includes('m') && !s.includes('s')) {\n    throw new Error('Invalid duration string');\n  }\n\n  return hours * 3600 + minutes * 60 + seconds;\n}\n"
+    },
+    {
+      "tarefa": "romanToInt",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 5818,
+      "tokens": 175,
+      "codigo": "function romanToInt(s) {\n  const romanMap = {\n    I: 1,\n    V: 5,\n    X: 10,\n    L: 50,\n    C: 100,\n    D: 500,\n    M: 1000\n  };\n\n  let total = 0;\n  let prevValue = 0;\n\n  for (let i = s.length - 1; i >= 0; i--) {\n    const currentValue = romanMap[s[i]];\n    if (currentValue < prevValue) {\n      total -= currentValue;\n    } else {\n      total += currentValue;\n    }\n    prevValue = currentValue;\n  }\n\n  return total;\n}\n"
+    },
+    {
+      "tarefa": "LRUCache",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 6121,
+      "tokens": 184,
+      "codigo": "class LRUCache {\n  constructor(capacidade) {\n    this.capacidade = capacidade;\n    this.map = new Map();\n  }\n\n  get(chave) {\n    if (!this.map.has(chave)) {\n      return -1;\n    }\n    const valor = this.map.get(chave);\n    this.map.delete(chave);\n    this.map.set(chave, valor);\n    return valor;\n  }\n\n  put(chave, valor) {\n    if (this.map.has(chave)) {\n      this.map.delete(chave);\n    } else if (this.map.size >= this.capacidade) {\n      const primeiro = this.map.keys().next().value;\n      this.map.delete(primeiro);\n    }\n    this.map.set(chave, valor);\n  }\n}\n"
+    },
+    {
+      "tarefa": "flatten",
+      "passou": true,
+      "acertos": 3,
+      "total": 3,
+      "alvo": "function",
+      "ms": 9774,
+      "tokens": 295,
+      "codigo": "function flatten(obj, prefix = '', result = {}) {\n  if (obj === null || obj === undefined) {\n    return result;\n  }\n\n  if (Array.isArray(obj)) {\n    if (obj.length === 0) {\n      return result;\n    }\n    for (let i = 0; i < obj.length; i++) {\n      const key = prefix ? `${prefix}.${i}` : i.toString();\n      const val = obj[i];\n      if (val !== null && typeof val === 'object') {\n        flatten(val, key, result);\n      } else {\n        result[key] = val;\n      }\n    }\n  } else if (typeof obj === 'object') {\n    const keys = Object.keys(obj);\n    if (keys.length === 0) {\n      return result;\n    }\n    for (const key of keys) {\n      const newKey = prefix ? `${prefix}.${key}` : key;\n      const val = obj[key];\n      if (val !== null && typeof val === 'object') {\n        flatten(val, newKey, result);\n      } else {\n        result[newKey] = val;\n      }\n    }\n  } else {\n    result[prefix] = obj;\n  }\n\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "validaCPF",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 12315,
+      "tokens": 371,
+      "codigo": "function validaCPF(cpf) {\n  // Remove caracteres não numéricos\n  const cleanedCPF = cpf.replace(/\\D/g, '');\n\n  // Verifica se o CPF tem 11 dígitos\n  if (cleanedCPF.length !== 11) {\n    return false;\n  }\n\n  // Verifica se todos os dígitos são iguais (sequências repetidas são inválidas)\n  if (/^(\\d)\\1{10}$/.test(cleanedCPF)) {\n    return false;\n  }\n\n  // Calcula o primeiro dígito verificador\n  let sum = 0;\n  for (let i = 0; i < 9; i++) {\n    sum += parseInt(cleanedCPF.charAt(i)) * (10 - i);\n  }\n  let remainder = (sum * 10) % 11;\n  const firstVerifier = (remainder === 10) ? 0 : remainder;\n\n  if (parseInt(cleanedCPF.charAt(9)) !== firstVerifier) {\n    return false;\n  }\n\n  // Calcula o segundo dígito verificador\n  sum = 0;\n  for (let i = 0; i < 10; i++) {\n    sum += parseInt(cleanedCPF.charAt(i)) * (11 - i);\n  }\n  remainder = (sum * 10) % 11;\n  const secondVerifier = (remainder === 10) ? 0 : remainder;\n\n  if (parseInt(cleanedCPF.charAt(10)) !== secondVerifier) {\n    return false;\n  }\n\n  return true;\n}\n"
+    },
+    {
+      "tarefa": "mergeIntervals",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 7802,
+      "tokens": 238,
+      "codigo": "function mergeIntervals(lista) {\n  if (!lista || lista.length === 0) {\n    return [];\n  }\n\n  // Ordena os intervalos pelo início\n  const sorted = lista.slice().sort((a, b) => a[0] - b[0]);\n  const merged = [sorted[0]];\n\n  for (let i = 1; i < sorted.length; i++) {\n    const last = merged[merged.length - 1];\n    const current = sorted[i];\n\n    // Se o início do intervalo atual for menor ou igual ao fim do último intervalo adicionado,\n    // significa que há sobreposição ou eles se tocam.\n    if (current[0] <= last[1]) {\n      // Funde os intervalos, atualizando o fim para o máximo dos dois fins\n      last[1] = Math.max(last[1], current[1]);\n    } else {\n      // Não há sobreposição, adiciona o novo intervalo\n      merged.push(current);\n    }\n  }\n\n  return merged;\n}\n"
+    },
+    {
+      "tarefa": "compareSemver",
+      "passou": false,
+      "acertos": 5,
+      "total": 6,
+      "alvo": "function",
+      "ms": 24265,
+      "tokens": 724,
+      "codigo": "function compareSemver(a, b) {\n  // Split version strings into main version and build metadata\n  const splitA = a.split('+');\n  const splitB = b.split('+');\n  const mainA = splitA[0];\n  const mainB = splitB[0];\n\n  // Split main version into parts (major, minor, patch, pre-release)\n  const partsA = mainA.split('.');\n  const partsB = mainB.split('.');\n\n  // Extract pre-release identifiers\n  const preA = partsA.length > 3 ? partsA[3].split('.') : null;\n  const preB = partsB.length > 3 ? partsB[3].split('.') : null;\n\n  // Compare major, minor, patch numerically\n  for (let i = 0; i < 3; i++) {\n    const numA = parseInt(partsA[i], 10);\n    const numB = parseInt(partsB[i], 10);\n\n    if (numA < numB) return -1;\n    if (numA > numB) return 1;\n  }\n\n  // If major.minor.patch are equal, compare pre-release identifiers\n  // A version without pre-release (no preA) has higher precedence than one with pre-release\n  if (preA === null && preB === null) return 0;\n  if (preA === null) return 1; // a has no pre-release, b has, so a > b\n  if (preB === null) return -1; // b has no pre-release, a has, so a < b\n\n  // Compare pre-release identifiers\n  const lenA = preA.length;\n  const lenB = preB.length;\n  const len = Math.max(lenA, lenB);\n\n  for (let i = 0; i < len; i++) {\n    const idA = preA[i];\n    const idB = preB[i];\n\n    // If one side runs out of identifiers, the one with fewer identifiers has lower precedence\n    if (idA === undefined) return -1;\n    if (idB === undefined) return 1;\n\n    // Check if identifiers are numeric\n    const isNumA = /^\\d+$/.test(idA);\n    const isNumB = /^\\d+$/.test(idB);\n\n    if (isNumA && isNumB) {\n      // Both numeric: compare as numbers\n      const numA = parseInt(idA, 10);\n      const numB = parseInt(idB, 10);\n      if (numA < numB) return -1;\n      if (numA > numB) return 1;\n    } else if (isNumA && !isNumB) {\n      // Numeric identifiers have lower precedence than alphanumeric\n      return -1;\n    } else if (!isNumA && isNumB) {\n      // Alphanumeric has higher precedence than numeric\n      return 1;\n    } else {\n      // Both alphanumeric: compare as strings\n      if (idA < idB) return -1;\n      if (idA > idB) return 1;\n    }\n  }\n\n  // All identifiers are equal\n  return 0;\n}\n"
+    },
+    {
+      "tarefa": "toposort",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 17240,
+      "tokens": 519,
+      "codigo": "function toposort(deps) {\n  // Coletar todos os nós (tarefas)\n  const allNodes = new Set();\n  for (const task in deps) {\n    allNodes.add(task);\n    for (const dep of deps[task]) {\n      allNodes.add(dep);\n    }\n  }\n\n  // Construir o grafo e calcular graus de entrada\n  const graph = new Map(); // node -> Set of dependents (edges: dep -> node)\n  const inDegree = new Map(); // node -> number of incoming edges\n\n  for (const node of allNodes) {\n    graph.set(node, new Set());\n    inDegree.set(node, 0);\n  }\n\n  for (const task in deps) {\n    const dependencies = deps[task];\n    for (const dep of dependencies) {\n      // Edge from dep to task (dep must come before task)\n      if (!graph.has(dep)) {\n        graph.set(dep, new Set());\n        inDegree.set(dep, 0);\n      }\n      if (!graph.has(task)) {\n        graph.set(task, new Set());\n        inDegree.set(task, 0);\n      }\n      // Add edge: dep -> task\n      graph.get(dep).add(task);\n      inDegree.set(task, inDegree.get(task) + 1);\n    }\n  }\n\n  // Algoritmo de Kahn para ordenação topológica\n  const queue = [];\n  for (const node of allNodes) {\n    if (inDegree.get(node) === 0) {\n      queue.push(node);\n    }\n  }\n\n  const result = [];\n  while (queue.length > 0) {\n    const current = queue.shift();\n    result.push(current);\n\n    const dependents = graph.get(current);\n    for (const dependent of dependents) {\n      inDegree.set(dependent, inDegree.get(dependent) - 1);\n      if (inDegree.get(dependent) === 0) {\n        queue.push(dependent);\n      }\n    }\n  }\n\n  // Se o resultado não contém todos os nós, há um ciclo\n  if (result.length !== allNodes.size) {\n    throw new Error('Ciclo detectado no grafo de dependências');\n  }\n\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "parseCSVLine",
+      "passou": false,
+      "acertos": 3,
+      "total": 5,
+      "alvo": "function",
+      "ms": 14657,
+      "tokens": 443,
+      "codigo": "function parseCSVLine(linha) {\n  const campos = [];\n  let i = 0;\n  const len = linha.length;\n\n  while (i < len) {\n    let campo = '';\n    \n    if (linha[i] === '\"') {\n      // Campo entre aspas\n      i++; // Pular a aspa de abertura\n      while (i < len) {\n        if (linha[i] === '\"') {\n          if (i + 1 < len && linha[i + 1] === '\"') {\n            // Aspas escapadas\n            campo += '\"';\n            i += 2;\n          } else {\n            // Fim do campo entre aspas\n            i++; // Pular a aspa de fechamento\n            break;\n          }\n        } else {\n          campo += linha[i];\n          i++;\n        }\n      }\n      \n      // Após fechar aspas, deve haver vírgula ou fim da linha\n      if (i < len && linha[i] === ',') {\n        i++; // Pular a vírgula\n      }\n    } else {\n      // Campo não entre aspas\n      while (i < len && linha[i] !== ',') {\n        campo += linha[i];\n        i++;\n      }\n      if (i < len && linha[i] === ',') {\n        i++; // Pular a vírgula\n      }\n    }\n    \n    campos.push(campo);\n    \n    // Se chegamos ao fim da linha após processar um campo, paramos\n    if (i >= len && campo === '' && campos.length === 1 && linha.length > 0) {\n       // Caso especial: linha vazia ou apenas espaços? \n       // A lógica acima já lida com campos vazios normais.\n       // Se o loop terminar naturalmente, break.\n    }\n    if (i >= len) {\n      break;\n    }\n  }\n  \n  return campos;\n}\n"
+    },
+    {
+      "tarefa": "formatBRL",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 7786,
+      "tokens": 231,
+      "codigo": "function formatBRL(valor) {\n  // Arredonda para o centavo mais próximo (2 casas decimais)\n  const cents = Math.round(valor * 100);\n  const isNegative = cents < 0;\n  const absCents = Math.abs(cents);\n\n  // Extrai a parte inteira e a parte decimal\n  const integerPart = Math.floor(absCents / 100);\n  const decimalPart = absCents % 100;\n\n  // Formata a parte decimal com zero à esquerda se necessário\n  const decimalStr = decimalPart.toString().padStart(2, '0');\n\n  // Formata a parte inteira com separador de milhares (ponto)\n  const integerStr = integerPart.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\n\n  // Constrói a string final\n  const prefix = isNegative ? '-R$ ' : 'R$ ';\n  return `${prefix}${integerStr},${decimalStr}`;\n}\n"
+    },
+    {
+      "tarefa": "wordWrap",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 12435,
+      "tokens": 370,
+      "codigo": "function wordWrap(texto, largura) {\n  if (largura <= 0) {\n    // Se a largura for 0 ou negativa, cada palavra será maior que a largura (exceto strings vazias)\n    // Mas vamos tratar o caso geral primeiro.\n    // Se largura <= 0, nenhuma palavra cabe, então cada palavra fica sozinha.\n  }\n\n  // Dividir o texto em palavras, removendo espaços extras\n  // \\s+ captura qualquer sequência de espaços em branco\n  const palavras = texto.trim().split(/\\s+/);\n  \n  if (palavras.length === 0) {\n    return [];\n  }\n\n  const linhas = [];\n  let linhaAtual = '';\n\n  for (let i = 0; i < palavras.length; i++) {\n    const palavra = palavras[i];\n\n    // Se a linha atual estiver vazia, podemos colocar a palavra diretamente\n    if (linhaAtual === '') {\n      linhaAtual = palavra;\n    } else {\n      // Se adicionarmos um espaço e a palavra, o tamanho excede a largura?\n      if (linhaAtual.length + 1 + palavra.length > largura) {\n        // A linha atual está cheia, adiciona ao array\n        linhas.push(linhaAtual);\n        linhaAtual = palavra;\n      } else {\n        // Adiciona a palavra à linha atual com um espaço\n        linhaAtual += ' ' + palavra;\n      }\n    }\n  }\n\n  // Adiciona a última linha, se existir\n  if (linhaAtual !== '') {\n    linhas.push(linhaAtual);\n  }\n\n  return linhas;\n}\n"
+    },
+    {
+      "tarefa": "groupAnagrams",
+      "passou": true,
+      "acertos": 2,
+      "total": 2,
+      "alvo": "function",
+      "ms": 5410,
+      "tokens": 162,
+      "codigo": "function groupAnagrams(palavras) {\n  const map = new Map();\n\n  for (const palavra of palavras) {\n    const chave = palavra.split('').sort().join('');\n    if (!map.has(chave)) {\n      map.set(chave, []);\n    }\n    map.get(chave).push(palavra);\n  }\n\n  const grupos = Array.from(map.values());\n\n  // Ordenar cada grupo alfabeticamente\n  for (const grupo of grupos) {\n    grupo.sort();\n  }\n\n  // Ordenar os grupos pela primeira palavra de cada grupo\n  grupos.sort((a, b) => a[0].localeCompare(b[0]));\n\n  return grupos;\n}\n"
+    }
+  ],
+  "fim": "2026-12-15T21:12:50.272Z"
+}

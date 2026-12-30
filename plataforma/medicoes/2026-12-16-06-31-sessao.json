@@ -1,0 +1,179 @@
+{
+  "build": "b12977",
+  "resultados": [
+    {
+      "quando": "2026-12-16T06:33:26.223Z",
+      "nome": "s-np1-64k",
+      "args": [
+        "-c",
+        "65536",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "1"
+      ],
+      "vramAntesMiB": 348,
+      "ollamaDurante": null,
+      "cargaSegundos": 3,
+      "vramCarregadoMiB": 3968,
+      "memoria": {
+        "privadaMiB": 5151,
+        "wsMiB": 4213,
+        "ramLivreMiB": 21617
+      },
+      "sessao": {
+        "pedidos": 16,
+        "lidos": 76480,
+        "cache": 325912,
+        "segundos": 81,
+        "piorReleitura": 10504,
+        "tamanhoFinal": 46712
+      },
+      "vramPicoMiB": 4034,
+      "usoPlacaMiB": 3686,
+      "memoriaDepois": {
+        "privadaMiB": 7685,
+        "wsMiB": 18723,
+        "ramLivreMiB": 7120
+      }
+    },
+    {
+      "quando": "2026-12-16T06:34:54.931Z",
+      "nome": "s-np2-128k",
+      "args": [
+        "-c",
+        "131072",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "2",
+        "--kv-unified"
+      ],
+      "vramAntesMiB": 344,
+      "ollamaDurante": null,
+      "cargaSegundos": 3,
+      "vramCarregadoMiB": 4966,
+      "memoria": {
+        "privadaMiB": 6410,
+        "wsMiB": 4472,
+        "ramLivreMiB": 21303
+      },
+      "sessao": {
+        "pedidos": 16,
+        "lidos": 76480,
+        "cache": 325912,
+        "segundos": 81,
+        "piorReleitura": 10504,
+        "tamanhoFinal": 46712
+      },
+      "vramPicoMiB": 5034,
+      "usoPlacaMiB": 4690,
+      "memoriaDepois": {
+        "privadaMiB": 8940,
+        "wsMiB": 18980,
+        "ramLivreMiB": 6882
+      }
+    },
+    {
+      "quando": "2026-12-16T06:36:22.683Z",
+      "nome": "s-np1-64k-cms2048",
+      "args": [
+        "-c",
+        "65536",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "1",
+        "--checkpoint-min-step",
+        "2048"
+      ],
+      "vramAntesMiB": 342,
+      "ollamaDurante": null,
+      "cargaSegundos": 3,
+      "vramCarregadoMiB": 3962,
+      "memoria": {
+        "privadaMiB": 5152,
+        "wsMiB": 4213,
+        "ramLivreMiB": 21652
+      },
+      "sessao": {
+        "pedidos": 16,
+        "lidos": 76480,
+        "cache": 325912,
+        "segundos": 80,
+        "piorReleitura": 10504,
+        "tamanhoFinal": 46712
+      },
+      "vramPicoMiB": 4024,
+      "usoPlacaMiB": 3682,
+      "memoriaDepois": {
+        "privadaMiB": 7685,
+        "wsMiB": 18722,
+        "ramLivreMiB": 7148
+      }
+    },
+    {
+      "quando": "2026-12-16T06:37:50.915Z",
+      "nome": "s-np2-128k-cms2048",
+      "args": [
+        "-c",
+        "131072",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "2",
+        "--kv-unified",
+        "--checkpoint-min-step",
+        "2048"
+      ],
+      "vramAntesMiB": 336,
+      "ollamaDurante": null,
+      "cargaSegundos": 3,
+      "vramCarregadoMiB": 4953,
+      "memoria": {
+        "privadaMiB": 6412,
+        "wsMiB": 4472,
+        "ramLivreMiB": 21396
+      },
+      "sessao": {
+        "pedidos": 16,
+        "lidos": 76480,
+        "cache": 325912,
+        "segundos": 81,
+        "piorReleitura": 10504,
+        "tamanhoFinal": 46712
+      },
+      "vramPicoMiB": 5020,
+      "usoPlacaMiB": 4684,
+      "memoriaDepois": {
+        "privadaMiB": 8942,
+        "wsMiB": 18980,
+        "ramLivreMiB": 6885
+      }
+    }
+  ]
+}

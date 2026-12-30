@@ -1,0 +1,130 @@
+{
+  "rotulo": "qwen3.6-35b-a3b",
+  "modelo": "qwen-local-35b",
+  "url": "http://127.0.0.1:8080/v1",
+  "pensar": false,
+  "inicio": "2026-12-15T21:12:50.316Z",
+  "codigo": [
+    {
+      "tarefa": "parseDuration",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Invalid duration string",
+      "ms": 19748,
+      "tokens": 587,
+      "codigo": "function parseDuration(s) {\n  if (typeof s !== 'string' || s.length === 0) {\n    throw new Error('Invalid duration string');\n  }\n\n  const regex = /^(\\d+)h?(\\d+)m?(\\d+)s?$/;\n  const match = s.match(regex);\n\n  if (!match) {\n    throw new Error('Invalid duration string');\n  }\n\n  const hours = match[1] ? parseInt(match[1], 10) : 0;\n  const minutes = match[2] ? parseInt(match[2], 10) : 0;\n  const seconds = match[3] ? parseInt(match[3], 10) : 0;\n\n  // Check for invalid combinations like \"1h1h\" which would fail regex,\n  // but also check if units are present when they shouldn't be or vice versa.\n  // The regex already enforces order and presence of letters.\n  // However, we need to ensure that if a unit letter is present, a number precedes it.\n  // The regex ^(\\d+)h?(\\d+)m?(\\d+)s?$ ensures digits are required before h, m, s if the letter is present.\n  // But what about \"h1m\"? The regex requires digits first. So \"h1m\" won't match.\n  // What about \"1h\"? match[1]=\"1\", match[2]=undefined, match[3]=undefined. Correct.\n  // What about \"1\"? match[1]=\"1\", but no h, m, s. The regex requires at least one unit? \n  // No, the regex allows no units if we didn't anchor properly or if we allowed empty.\n  // Let's re-evaluate: /^(\\d+)h?(\\d+)m?(\\d+)s?$/\n  // \"1\" matches: groups are \"1\", undefined, undefined.\n  // Is \"1\" a valid duration? The problem says \"1h30m15s\", \"45m\", \"2h\", \"90s\".\n  // It implies units are required. \"1\" alone is not valid.\n  // Let's check if any unit was found.\n  \n  const hasHours = match[0].includes('h');\n  const hasMinutes = match[0].includes('m');\n  const hasSeconds = match[0].includes('s');\n\n  if (!hasHours && !hasMinutes && !hasSeconds) {\n    throw new Error('Invalid duration string');\n  }\n\n  return hours * 3600 + minutes * 60 + seconds;\n}\n"
+    },
+    {
+      "tarefa": "romanToInt",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 5822,
+      "tokens": 175,
+      "codigo": "function romanToInt(s) {\n  const romanMap = {\n    I: 1,\n    V: 5,\n    X: 10,\n    L: 50,\n    C: 100,\n    D: 500,\n    M: 1000,\n  };\n\n  let total = 0;\n  let prevValue = 0;\n\n  for (let i = s.length - 1; i >= 0; i--) {\n    const value = romanMap[s[i]];\n    if (value < prevValue) {\n      total -= value;\n    } else {\n      total += value;\n    }\n    prevValue = value;\n  }\n\n  return total;\n}\n"
+    },
+    {
+      "tarefa": "LRUCache",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 6535,
+      "tokens": 198,
+      "codigo": "class LRUCache {\n  constructor(capacity) {\n    this.capacity = capacity;\n    this.cache = new Map();\n  }\n\n  get(key) {\n    if (!this.cache.has(key)) {\n      return -1;\n    }\n    // Move to end (most recently used)\n    const value = this.cache.get(key);\n    this.cache.delete(key);\n    this.cache.set(key, value);\n    return value;\n  }\n\n  put(key, value) {\n    if (this.cache.has(key)) {\n      this.cache.delete(key);\n    } else if (this.cache.size >= this.capacity) {\n      // Remove the least recently used item (first in Map)\n      const firstKey = this.cache.keys().next().value;\n      this.cache.delete(firstKey);\n    }\n    this.cache.set(key, value);\n  }\n}\n"
+    },
+    {
+      "tarefa": "flatten",
+      "passou": false,
+      "acertos": 2,
+      "total": 3,
+      "alvo": "function",
+      "ms": 9348,
+      "tokens": 289,
+      "codigo": "function flatten(obj) {\n  const result = {};\n\n  function flattenRecursive(current, prefix = '') {\n    if (current === null) {\n      result[prefix || ''] = null;\n      return;\n    }\n\n    if (typeof current !== 'object') {\n      if (prefix !== '') {\n        result[prefix] = current;\n      }\n      return;\n    }\n\n    const keys = Array.isArray(current) ? current : Object.keys(current);\n    const isArray = Array.isArray(current);\n\n    if (keys.length === 0) {\n      return;\n    }\n\n    for (const key of keys) {\n      const nextPrefix = isArray ? `${prefix}${key}` : `${prefix}${prefix ? '.' : ''}${key}`;\n      const value = current[key];\n      \n      if (value !== null && typeof value === 'object') {\n        flattenRecursive(value, nextPrefix);\n      } else if (value !== null || typeof value === 'object') {\n        // Se for null, já foi tratado acima, mas para arrays/objetos vazios não entramos aqui.\n        // Para valores primitivos distintos de null:\n        result[nextPrefix] = value;\n      }\n    }\n  }\n\n  flattenRecursive(obj);\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "validaCPF",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 11815,
+      "tokens": 362,
+      "codigo": "function validaCPF(cpf) {\n    if (typeof cpf !== 'string') return false;\n\n    // Remove caracteres não numéricos\n    const cpfLimpo = cpf.replace(/\\D/g, '');\n\n    // Verifica se tem 11 dígitos\n    if (cpfLimpo.length !== 11) return false;\n\n    // Verifica sequências de dígitos repetidos (ex: 111.111.111-11)\n    if (/^(\\d)\\1{10}$/.test(cpfLimpo)) return false;\n\n    // Calcula o primeiro dígito verificador\n    let soma = 0;\n    for (let i = 0; i < 9; i++) {\n        soma += parseInt(cpfLimpo.charAt(i)) * (10 - i);\n    }\n    let resto = (soma * 10) % 11;\n    if (resto === 10) resto = 0;\n    if (resto !== parseInt(cpfLimpo.charAt(9))) return false;\n\n    // Calcula o segundo dígito verificador\n    soma = 0;\n    for (let i = 0; i < 10; i++) {\n        soma += parseInt(cpfLimpo.charAt(i)) * (11 - i);\n    }\n    resto = (soma * 10) % 11;\n    if (resto === 10) resto = 0;\n    if (resto !== parseInt(cpfLimpo.charAt(10))) return false;\n\n    return true;\n}\n"
+    },
+    {
+      "tarefa": "mergeIntervals",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 6947,
+      "tokens": 211,
+      "codigo": "function mergeIntervals(lista) {\n  if (lista.length === 0) return [];\n\n  // Ordenar os intervalos pelo início\n  const sorted = [...lista].sort((a, b) => a[0] - b[0]);\n  const merged = [sorted[0]];\n\n  for (let i = 1; i < sorted.length; i++) {\n    const last = merged[merged.length - 1];\n    const current = sorted[i];\n\n    // Se o intervalo atual se sobrepõe ou se toca com o último intervalo fundido\n    if (current[0] <= last[1]) {\n      // Fundir os intervalos: atualizar o fim com o máximo\n      last[1] = Math.max(last[1], current[1]);\n    } else {\n      // Caso contrário, adicionar o intervalo atual como novo\n      merged.push(current);\n    }\n  }\n\n  return merged;\n}\n"
+    },
+    {
+      "tarefa": "compareSemver",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 23268,
+      "tokens": 708,
+      "codigo": "function compareSemver(a, b) {\n  // Remove metadata (everything after '+')\n  const aWithoutMeta = a.split('+')[0];\n  const bWithoutMeta = b.split('+')[0];\n\n  // Split into core version and pre-release\n  const aParts = aWithoutMeta.split('-');\n  const bParts = bWithoutMeta.split('-');\n\n  const aCore = aParts[0];\n  const bCore = bParts[0];\n\n  // Compare core versions (major.minor.patch)\n  const aCoreNums = aCore.split('.').map(Number);\n  const bCoreNums = bCore.split('.').map(Number);\n\n  for (let i = 0; i < 3; i++) {\n    const aNum = aCoreNums[i];\n    const bNum = bCoreNums[i];\n\n    if (aNum > bNum) return 1;\n    if (aNum < bNum) return -1;\n  }\n\n  // If core versions are equal, compare pre-release identifiers\n  // If no pre-release, it is greater than any version with pre-release\n  const aPre = aParts.length > 1 ? aParts[1] : null;\n  const bPre = bParts.length > 1 ? bParts[1] : null;\n\n  if (aPre === null && bPre === null) return 0;\n  if (aPre === null) return 1; // a has no pre-release, b does -> a > b\n  if (bPre === null) return -1; // b has no pre-release, a does -> a < b\n\n  // Both have pre-release identifiers\n  const aIdentifiers = aPre.split('.');\n  const bIdentifiers = bPre.split('.');\n\n  const len = Math.max(aIdentifiers.length, bIdentifiers.length);\n\n  for (let i = 0; i < len; i++) {\n    const aId = aIdentifiers[i];\n    const bId = bIdentifiers[i];\n\n    // If one side runs out of identifiers, the longer one is greater\n    if (aId === undefined) return -1;\n    if (bId === undefined) return 1;\n\n    // Compare identifiers\n    const aIsNum = Number.isInteger(Number(aId));\n    const bIsNum = Number.isInteger(Number(bId));\n\n    if (aIsNum && bIsNum) {\n      const aNumVal = Number(aId);\n      const bNumVal = Number(bId);\n      if (aNumVal > bNumVal) return 1;\n      if (aNumVal < bNumVal) return -1;\n    } else if (aIsNum && !bIsNum) {\n      // Numeric identifiers always have lower precedence than alphanumeric\n      return -1;\n    } else if (!aIsNum && bIsNum) {\n      return 1;\n    } else {\n      // Both are strings, compare lexicographically\n      if (aId > bId) return 1;\n      if (aId < bId) return -1;\n    }\n  }\n\n  return 0;\n}\n"
+    },
+    {
+      "tarefa": "toposort",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 19555,
+      "tokens": 599,
+      "codigo": "function toposort(deps) {\n    // Coletar todos os nós (tarefas)\n    const allNodes = new Set();\n    const adjacency = new Map(); // node -> list of nodes it depends on (directed edges: dependency -> node)\n    const inDegree = new Map();  // node -> number of dependencies\n\n    // Inicializar estruturas\n    for (const task of Object.keys(deps)) {\n        if (!allNodes.has(task)) allNodes.add(task);\n        if (!adjacency.has(task)) adjacency.set(task, []);\n        if (!inDegree.has(task)) inDegree.set(task, 0);\n    }\n\n    // Construir o grafo\n    for (const [task, dependencies] of Object.entries(deps)) {\n        for (const dep of dependencies) {\n            if (!allNodes.has(dep)) {\n                allNodes.add(dep);\n                adjacency.set(dep, []);\n                inDegree.set(dep, 0);\n            }\n            \n            // Edge from dep -> task (task depends on dep)\n            // Para toposort padrão, geralmente representamos arestas como:\n            // se A depende de B, então B deve vir antes de A.\n            // Aresta direcionada: B -> A\n            // Grau de entrada de A aumenta.\n            \n            // Vamos construir um grafo onde arestas vão da dependência para a tarefa\n            // adjList[dep].push(task)\n            if (!adjacency.get(dep)) adjacency.set(dep, []);\n            adjacency.get(dep).push(task);\n            \n            inDegree.set(task, (inDegree.get(task) || 0) + 1);\n        }\n    }\n\n    // Algoritmo de Kahn\n    const queue = [];\n    const sorted = [];\n\n    // Encontrar todos os nós com grau de entrada 0\n    for (const node of allNodes) {\n        if (inDegree.get(node) === 0) {\n            queue.push(node);\n        }\n    }\n\n    while (queue.length > 0) {\n        const current = queue.shift();\n        sorted.push(current);\n\n        const neighbors = adjacency.get(current) || [];\n        for (const neighbor of neighbors) {\n            inDegree.set(neighbor, inDegree.get(neighbor) - 1);\n            if (inDegree.get(neighbor) === 0) {\n                queue.push(neighbor);\n            }\n        }\n    }\n\n    // Se o tamanho da lista ordenada não for igual ao número de nós, há um ciclo\n    if (sorted.length !== allNodes.size) {\n        throw new Error('Ciclo detectado no grafo de dependências');\n    }\n\n    return sorted;\n}\n"
+    },
+    {
+      "tarefa": "parseCSVLine",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 9518,
+      "tokens": 291,
+      "codigo": "function parseCSVLine(linha) {\n  const resultado = [];\n  let campoAtual = '';\n  let dentroAspas = false;\n  let i = 0;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (dentroAspas) {\n      if (char === '\"') {\n        // Verifica se é uma aspa escapada (\"\" dentro de campo entre aspas)\n        if (i + 1 < linha.length && linha[i + 1] === '\"') {\n          campoAtual += '\"';\n          i += 2;\n        } else {\n          // Fim do campo entre aspas\n          dentroAspas = false;\n          i++;\n        }\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    } else {\n      if (char === '\"') {\n        dentroAspas = true;\n        i++;\n      } else if (char === ',') {\n        resultado.push(campoAtual);\n        campoAtual = '';\n        i++;\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    }\n  }\n\n  // Adiciona o último campo\n  resultado.push(campoAtual);\n\n  return resultado;\n}\n"
+    },
+    {
+      "tarefa": "formatBRL",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 10642,
+      "tokens": 331,
+      "codigo": "function formatBRL(valor) {\n  // Arredonda para o centavo mais próximo para evitar erros de ponto flutuante\n  const cents = Math.round(valor * 100);\n  \n  // Determina o sinal\n  const isNegative = cents < 0;\n  const absCents = Math.abs(cents);\n  \n  // Extrai a parte inteira (reais) e a parte decimal (centavos)\n  const realPart = Math.floor(absCents / 100);\n  const centPart = absCents % 100;\n  \n  // Formata a parte decimal para ter sempre 2 dígitos\n  const centStr = centPart.toString().padStart(2, '0');\n  \n  // Formata a parte inteira com pontos de milhar\n  let realStr = realPart.toString();\n  let formattedReal = '';\n  let count = 0;\n  \n  // Processa o string da direita para a esquerda\n  for (let i = realStr.length - 1; i >= 0; i--) {\n    if (count > 0 && count % 3 === 0) {\n      formattedReal = '.' + formattedReal;\n    }\n    formattedReal = realStr[i] + formattedReal;\n    count++;\n  }\n  \n  // Combina as partes\n  const result = `${isNegative ? '-' : ''}R$ ${formattedReal},${centStr}`;\n  \n  return result;\n}\n"
+    },
+    {
+      "tarefa": "wordWrap",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 37061,
+      "tokens": 1107,
+      "codigo": "function wordWrap(texto, largura) {\n  if (largura <= 0) {\n    // Se a largura for 0 ou negativa, cada palavra (se houver) ocuparia sua própria linha?\n    // Ou melhor, se não cabe nada, retorna array vazio ou cada caractere?\n    // O enunciado diz \"sem cortar palavras\". Uma palavra de tamanho > largura fica sozinha.\n    // Se largura é 0, uma palavra de tamanho > 0 cabe \"sozinha\" na linha? \n    // Tecnicamente, se a largura é 0, não há espaço para nenhum caractere.\n    // Vamos assumir que se a palavra for maior que a largura, ela fica na linha mesmo assim.\n    // Mas se a largura é 0, quantos caracteres cabem? 0.\n    // A restrição é \"no máximo largura caracteres\".\n    // Se largura é 0, uma linha pode ter 0 caracteres.\n    // Uma palavra \"abc\" tem 3 caracteres. 3 > 0. Então ela não cabe na linha de largura 0?\n    // Mas o enunciado diz: \"Uma palavra maior que a largura fica sozinha na sua linha, inteira.\"\n    // Isso implica que a linha terá a largura da palavra, ignorando o limite superior para essa palavra específica.\n    // Portanto, mesmo com largura 0, palavras seriam colocadas em linhas individuais.\n  }\n\n  // Normalizar espaços: remover espaços extras entre palavras\n  // Dividir por espaços em branco e filtrar strings vazias\n  const palavras = texto.trim().split(/\\s+/).filter(p => p.length > 0);\n\n  if (palavras.length === 0) {\n    return [];\n  }\n\n  const linhas = [];\n  let linhaAtual = palavras[0];\n\n  for (let i = 1; i < palavras.length; i++) {\n    const palavra = palavras[i];\n    const proximaLinha = linhaAtual + \" \" + palavra;\n\n    // Se a palavra atual é maior que a largura, ela deve ficar sozinha na sua linha?\n    // O enunciado diz: \"Uma palavra maior que a largura fica sozinha na sua linha, inteira.\"\n    // Isso se aplica quando tentamos juntar? Ou apenas quando ela não cabe?\n    // Se linhaAtual já tem conteúdo, e adicionarmos palavra, e o resultado for maior que largura,\n    // precisamos decidir se quebra.\n    // Mas se palavra > largura, ela não cabe em uma linha vazia de largura?\n    // A regra \"fica sozinha na sua linha\" sugere que ela não deve ser combinada com outras palavras\n    // se isso violar a lógica de \"corte\", mas como ela é maior que a largura, ela não cabe em nenhuma\n    // linha que tenha outras palavras (pois ficaria ainda maior).\n    // Então, se palavra.length > largura, ela deve iniciar uma nova linha e não ser combinada com a anterior\n    // (a menos que a anterior esteja vazia, mas aqui já temos linhaAtual).\n    // Na verdade, se palavra.length > largura, ela não cabe na linhaAtual + \" \" + palavra (claro).\n    // E nem cabe em uma linha vazia? Sim, cabe \"sozinha\".\n    // O ponto chave é: ela não deve ser juntada com a linha anterior se a linha anterior já tiver conteúdo.\n    // Se a linha anterior tem conteúdo, e adicionamos essa palavra gigante, o total será > largura.\n    // Então a linha anterior é finalizada. E a palavra gigante começa uma nova linha.\n    \n    if (palavra.length > largura) {\n      // A palavra não cabe em uma linha vazia? Ela cabe \"sozinha\".\n      // Mas não deve ser juntada com a linha atual se a linha atual já tem texto.\n      // Como estamos iterando, linhaAtual já tem texto (ou é a primeira palavra).\n      // Se linhaAtual não é vazia, precisamos finalizar a linha atual.\n      if (linhaAtual.length > 0) {\n        linhas.push(linhaAtual);\n        linhaAtual = palavra;\n      } else {\n        // Isso não deveria acontecer no loop normal a menos que a primeira palavra seja > largura\n        // Mas se for a primeira palavra, linhaAtual já foi inicializada com ela.\n        linhaAtual = palavra;\n      }\n      continue;\n    }\n\n    if (proximaLinha.length <= largura) {\n      linhaAtual = proximaLinha;\n    } else {\n      // A palavra não cabe na linha atual.\n      // Finaliza a linha atual.\n      linhas.push(linhaAtual);\n      // A nova linha começa com a palavra atual.\n      linhaAtual = palavra;\n    }\n  }\n\n  // Adiciona a última linha acumulada\n  if (linhaAtual.length > 0) {\n    linhas.push(linhaAtual);\n  }\n\n  return linhas;\n}\n"
+    },
+    {
+      "tarefa": "groupAnagrams",
+      "passou": true,
+      "acertos": 2,
+      "total": 2,
+      "alvo": "function",
+      "ms": 5508,
+      "tokens": 162,
+      "codigo": "function groupAnagrams(palavras) {\n  const map = new Map();\n\n  for (const palavra of palavras) {\n    const chave = palavra.split('').sort().join('');\n    if (!map.has(chave)) {\n      map.set(chave, []);\n    }\n    map.get(chave).push(palavra);\n  }\n\n  const grupos = Array.from(map.values());\n\n  // Ordenar cada grupo alfabeticamente\n  for (const grupo of grupos) {\n    grupo.sort();\n  }\n\n  // Ordenar os grupos pela primeira palavra de cada grupo\n  grupos.sort((a, b) => a[0].localeCompare(b[0]));\n\n  return grupos;\n}\n"
+    }
+  ],
+  "fim": "2026-12-15T21:15:36.119Z"
+}

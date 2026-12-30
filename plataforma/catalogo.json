@@ -1,0 +1,131 @@
+{
+  "_leia": "Modelos que a plataforma pode servir. Modelo novo entra aqui (arquivo já baixado e conferido); o planejador decide como ele cabe no hardware.",
+  "modelos": [
+    {
+      "id": "qwen-35b",
+      "nome": "Qwen3.6-35B-A3B UD-Q3_K_M",
+      "arquivo": "%LLM_RAIZ%\\models\\qwen3.6-35b-a3b\\Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
+      "origem": "huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "licenca": "Apache-2.0",
+      "papeis": [
+        "codigo",
+        "geral"
+      ],
+      "contextos": [
+        65536,
+        131072
+      ],
+      "raciocinio": "off",
+      "apelidos": [
+        "qwen-local-35b"
+      ]
+    },
+    {
+      "id": "qwen-9b",
+      "nome": "Qwen3.5-9B Q4_K_M (arquivo do Ollama)",
+      "arquivo": "%USERPROFILE%\\.ollama\\models\\blobs\\sha256-02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+      "origem": "ollama.com/library/qwen3.5:9b",
+      "licenca": "Apache-2.0",
+      "papeis": [
+        "rapido"
+      ],
+      "contextos": [
+        65536
+      ],
+      "raciocinio": "off",
+      "apelidos": [
+        "qwen-local-9b"
+      ]
+    },
+    {
+      "id": "qwen4-35b",
+      "nome": "Qwen4-35B-A3B UD-IQ4_XS (candidato)",
+      "arquivo": "%LLM_RAIZ%\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "origem": "huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "licenca": "Apache-2.0",
+      "papeis": [
+        "candidato"
+      ],
+      "contextos": [
+        65536
+      ],
+      "raciocinio": "off",
+      "ramSobDemandaMiB": 10986,
+      "extra": {
+        "override-tensor": "per_layer_token_embd=CPU"
+      },
+      "_leia": "Segunda parte do GGUF (-00002-of-00002, 10,7 GB) é só a tabela Engram (per_layer_token_embd); o override-tensor a tira da placa, como a Unsloth recomenda, e o --lazy-mode (padrão auto: tensores acima de 4 GiB) lê as linhas dela do disco sob demanda, por isso ramSobDemandaMiB desconta o tamanho dela da conta de RAM do planejador. Baixado em 19/12/2026 com o sha256 conferido (origem.json na pasta).",
+      "apelidos": [
+        "qwen4-local-35b"
+      ]
+    },
+    {
+      "id": "qwen4-35b-mtp",
+      "nome": "Qwen4-35B-A3B UD-IQ4_XS com MTP (candidato)",
+      "arquivo": "%LLM_RAIZ%\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "origem": "huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "licenca": "Apache-2.0",
+      "papeis": [
+        "candidato"
+      ],
+      "contextos": [
+        65536
+      ],
+      "raciocinio": "off",
+      "ramSobDemandaMiB": 10986,
+      "extra": {
+        "override-tensor": "per_layer_token_embd=CPU",
+        "spec-type": "draft-mtp",
+        "spec-draft-n-max": 2
+      },
+      "_leia": "O mesmo arquivo, com a camada MTP que vem dentro do GGUF fazendo decodificação especulativa (a Unsloth recomenda --spec-draft-n-max 2 ou mais).",
+      "apelidos": [
+        "qwen4-local-35b-mtp"
+      ]
+    },
+    {
+      "id": "qwen4-35b-q3-mtp",
+      "nome": "Qwen4-35B-A3B UD-Q3_K_XL com MTP (candidato)",
+      "arquivo": "%LLM_RAIZ%\\models\\qwen4-35b-a3b-q3kxl\\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+      "origem": "huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "licenca": "Apache-2.0",
+      "papeis": [
+        "candidato"
+      ],
+      "contextos": [
+        65536
+      ],
+      "raciocinio": "off",
+      "ramSobDemandaMiB": 10986,
+      "extra": {
+        "override-tensor": "per_layer_token_embd=CPU",
+        "spec-type": "draft-mtp",
+        "spec-draft-n-max": 2
+      },
+      "_leia": "Formato K (o mesmo do modelo atual), quase do tamanho do IQ4_XS: separa o efeito do formato na leitura, que no IQ4_XS foi 2,6 vezes mais lenta (19/12/2026). A segunda parte (tabela Engram) é o mesmo arquivo do IQ4_XS (mesmo sha256), ligada por hardlink.",
+      "apelidos": [
+        "qwen4-local-35b-q3-mtp",
+        "qwen-local-qwen4-q3"
+      ]
+    },
+    {
+      "id": "ornith-35b",
+      "nome": "Ornith-1.5-35B-A3B Q3_K_M (candidato)",
+      "arquivo": "%LLM_RAIZ%\\models\\ornith-1.5-35b-a3b\\Ornith-1.5-35B-A3B-Q3_K_M.gguf",
+      "origem": "huggingface.co/bartowski/Ornith-1.5-35B-A3B-GGUF",
+      "licenca": "MIT",
+      "papeis": [
+        "candidato"
+      ],
+      "contextos": [
+        65536
+      ],
+      "raciocinio": "off",
+      "_leia": "Mesma geometria do Qwen3.6-35B-A3B (40 camadas, 256 especialistas, mesmo vocabulário), do mesmo tamanho em Q3_K_M; o fabricante declara ganhos grandes em código e ferramentas (só números dele). Modelo de raciocínio: conferir se desliga. Pesquisa de 20/12/2026.",
+      "apelidos": [
+        "ornith-local-35b",
+        "qwen-local-ornith"
+      ]
+    }
+  ]
+}

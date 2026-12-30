@@ -1,0 +1,40 @@
+{
+  "inicio": "2026-12-19T20:05:51.103Z",
+  "janela": [
+    2,
+    7
+  ],
+  "ociosoMin": 20,
+  "continuacaoDe": null,
+  "etapas": [
+    {
+      "id": "qwen4-q3-ajuste",
+      "titulo": "Qwen4 em formato K (Q3_K_XL) com MTP: ajuste medido",
+      "estado": "passou",
+      "inicio": "2026-12-20T05:00:51.911Z",
+      "ollamaAntes": [],
+      "codigo": 0,
+      "segundos": 1684,
+      "fim": "2026-12-20T05:28:55.746Z",
+      "ollamaDepois": [],
+      "log": "%REPO%\\testes\\resultados\\madrugada-2026-12-19-17-05-qwen4-q3-ajuste.log",
+      "obs": "  ctx 64k ub 2048 ncmoe 41 cache 768: lê 598 t/s, gera 39.2 t/s, placa +5714 MiB — passa do orçamento /   refino de ctx 64k ub 2048: 2 camadas de especialistas na placa (camada = 406 MiB) /   ctx 64k ub 2048 ncmoe 39: lê 575 t/s, gera 35.9 t/s, placa +5307 MiB / qwen4-35b-q3-mtp: escolhido ctx 64k ub 4096 ncmoe 40 (lê 703, gera 35.8 t/s, placa +5494 MiB)",
+      "cauda": "qwen4-35b-q3-mtp: 3 configurações do plano; orçamento da placa 5632 MiB\n  ctx 64k ub 512 ncmoe 36: lê 369 t/s, gera 36.7 t/s, placa +6179 MiB (estimado 5425) — passa do orçamento\n  ctx 64k ub 1024 ncmoe 37: lê 521 t/s, gera 37.5 t/s, placa +5829 MiB (estimado 5529) — passa do orçamento\n  ctx 64k ub 2048 ncmoe 40: lê 582 t/s, gera 34.3 t/s, placa +4891 MiB (estimado 5384)\n  ctx 64k ub 4096: a estimativa disse que não cabe; medindo\n  ctx 64k ub 4096 ncmoe 41: lê 519 t/s, gera 34.6 t/s, placa +5035 MiB\n  refino de ctx 64k ub 4096: 1 camadas de especialistas na placa (camada = 406 MiB)\n  ctx 64k ub 4096 ncmoe 40: lê 703 t/s, gera 35.8 t/s, placa +5494 MiB\n  refino de ctx 64k ub 2048: tudo na RAM + cache de especialistas 768 MiB (camada = 406 MiB)\n  ctx 64k ub 2048 ncmoe 41 cache 768: lê 598 t/s, gera 39.2 t/s, placa +5714 MiB — passa do orçamento\n  refino de ctx 64k ub 2048: 2 camadas de especialistas na placa (camada = 406 MiB)\n  ctx 64k ub 2048 ncmoe 39: lê 575 t/s, gera 35.9 t/s, placa +5307 MiB\nqwen4-35b-q3-mtp: escolhido ctx 64k ub 4096 ncmoe 40 (lê 703, gera 35.8 t/s, placa +5494 MiB)\n"
+    },
+    {
+      "id": "qwen4-q3",
+      "titulo": "Qwen4 em formato K (Q3_K_XL) com MTP: portão contra o modelo atual",
+      "estado": "passou",
+      "inicio": "2026-12-20T05:30:55.834Z",
+      "ollamaAntes": [],
+      "codigo": 0,
+      "segundos": 716,
+      "fim": "2026-12-20T05:42:51.897Z",
+      "ollamaDepois": [],
+      "log": "%REPO%\\testes\\resultados\\madrugada-2026-12-19-17-05-qwen4-q3.log",
+      "obs": "candidato-qwen4-35b-q3-mtp: velocidade (-c 65536 -ngl 99 -ub 4096 -b 4096 -np 1 --n-cpu-moe 40 --override-tensor per_layer_token_embd=CPU --spec-type draft-mtp --spec-draft-n-max 2)... / candidato-qwen4-35b-q3-mtp: lê 401, gera 35.5 t/s; prova rápida... / candidato-qwen4-35b-q3-mtp: ferramentas 24/24, código 12/12 / NÃO PASSOU: 57.5% mais lento num agente",
+      "cauda": "atual-b13361: velocidade (-c 65536 -ngl 99 -ub 4096 -b 4096 -np 1 --n-cpu-moe 40 --moe-cache-mib 1024)...\natual-b13361: lê 1226, gera 39.1 t/s; prova rápida...\natual-b13361: ferramentas 24/24, código 10/12\ncandidato-qwen4-35b-q3-mtp: velocidade (-c 65536 -ngl 99 -ub 4096 -b 4096 -np 1 --n-cpu-moe 40 --override-tensor per_layer_token_embd=CPU --spec-type draft-mtp --spec-draft-n-max 2)...\ncandidato-qwen4-35b-q3-mtp: lê 401, gera 35.5 t/s; prova rápida...\ncandidato-qwen4-35b-q3-mtp: ferramentas 24/24, código 12/12\n\nNÃO PASSOU: 57.5% mais lento num agente\n"
+    }
+  ],
+  "fim": "2026-12-20T05:42:51.900Z"
+}

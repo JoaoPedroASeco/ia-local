@@ -1,0 +1,300 @@
+{
+  "rotulo": "local",
+  "modelo": "local",
+  "url": "http://127.0.0.1:8080/v1",
+  "pensar": false,
+  "inicio": "2026-12-27T07:00:19.529Z",
+  "ferramentas": [
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 8662
+    },
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 1208
+    },
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 1209
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 1397
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 1214
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 1204
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"versão LTS mais recente do Node.js\"})",
+      "ms": 1782
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"Node.js latest LTS version\"})",
+      "ms": 1435
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"Node.js latest LTS version\"})",
+      "ms": 1343
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 2061
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 1848
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 1859
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 1447
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 1253
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 1240
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 2332
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 1858
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 2021
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 1437
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 1247
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 1247
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 1329
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 1176
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 1145
+    }
+  ],
+  "codigo": [
+    {
+      "tarefa": "parseDuration",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Invalid duration string",
+      "ms": 50328,
+      "tokens": 185,
+      "codigo": "function parseDuration(s) {\n    if (typeof s !== 'string' || s.length === 0) {\n        throw new Error(\"Invalid duration string\");\n    }\n\n    const regex = /^(\\d+)h?(\\d+)m?(\\d+)s?$/;\n    const match = s.match(regex);\n\n    if (!match) {\n        throw new Error(\"Invalid duration string\");\n    }\n\n    const hours = match[1] ? parseInt(match[1], 10) : 0;\n    const minutes = match[2] ? parseInt(match[2], 10) : 0;\n    const seconds = match[3] ? parseInt(match[3], 10) : 0;\n\n    return hours * 3600 + minutes * 60 + seconds;\n}\n"
+    },
+    {
+      "tarefa": "romanToInt",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 8267,
+      "tokens": 176,
+      "codigo": "function romanToInt(s) {\n  const romanMap = {\n    I: 1,\n    V: 5,\n    X: 10,\n    L: 50,\n    C: 100,\n    D: 500,\n    M: 1000\n  };\n\n  let sum = 0;\n  const len = s.length;\n\n  for (let i = 0; i < len; i++) {\n    const current = romanMap[s[i]];\n    const next = romanMap[s[i + 1]];\n\n    if (next && current < next) {\n      sum -= current;\n    } else {\n      sum += current;\n    }\n  }\n\n  return sum;\n}\n"
+    },
+    {
+      "tarefa": "LRUCache",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 11159,
+      "tokens": 263,
+      "codigo": "class LRUCache {\n  constructor(capacidade) {\n    this.capacidade = capacidade;\n    this.mapa = new Map();\n  }\n\n  get(chave) {\n    if (!this.mapa.has(chave)) {\n      return -1;\n    }\n    // Move para o final (mais recente)\n    const valor = this.mapa.get(chave);\n    this.mapa.delete(chave);\n    this.mapa.set(chave, valor);\n    return valor;\n  }\n\n  put(chave, valor) {\n    if (this.mapa.has(chave)) {\n      // Se a chave já existe, atualiza e move para o final\n      this.mapa.delete(chave);\n    } else if (this.mapa.size >= this.capacidade) {\n      // Se atingiu a capacidade, remove o mais antigo (primeiro do Map)\n      const chaveMaisAntiga = this.mapa.keys().next().value;\n      this.mapa.delete(chaveMaisAntiga);\n    }\n    // Adiciona/atualiza a chave no final (mais recente)\n    this.mapa.set(chave, valor);\n  }\n}\n"
+    },
+    {
+      "tarefa": "flatten",
+      "passou": true,
+      "acertos": 3,
+      "total": 3,
+      "alvo": "function",
+      "ms": 33044,
+      "tokens": 1152,
+      "codigo": "function flatten(obj) {\n  const result = {};\n\n  function flattenItem(item, prefix) {\n    if (item === null) {\n      result[prefix] = null;\n    } else if (Array.isArray(item)) {\n      if (item.length === 0) {\n        // Arrays vazios somem do resultado\n        return;\n      }\n      item.forEach((subItem, index) => {\n        const newKey = prefix ? `${prefix}.${index}` : `${index}`;\n        flattenItem(subItem, newKey);\n      });\n    } else if (typeof item === 'object' && item !== null) {\n      const keys = Object.keys(item);\n      if (keys.length === 0) {\n        // Objetos vazios somem do resultado\n        return;\n      }\n      keys.forEach((key) => {\n        const newKey = prefix ? `${prefix}.${key}` : key;\n        flattenItem(item[key], newKey);\n      });\n    } else {\n      result[prefix] = item;\n    }\n  }\n\n  if (obj === null) {\n    result[''] = null;\n  } else if (Array.isArray(obj)) {\n    if (obj.length > 0) {\n      obj.forEach((subItem, index) => {\n        flattenItem(subItem, `${index}`);\n      });\n    }\n  } else if (typeof obj === 'object' && obj !== null) {\n    const keys = Object.keys(obj);\n    if (keys.length > 0) {\n      keys.forEach((key) => {\n        flattenItem(obj[key], key);\n      });\n    }\n  } else {\n    // Caso o objeto raiz seja um valor primitivo (embora a assinatura sugira objeto)\n    // Se obj for undefined ou primitivo, retorna um objeto vazio ou com chave vazia?\n    // A especificação pede para achatar objetos. Se obj for primitivo, não há o que achatar.\n    // Mas se obj for {}, retorna {}.\n    // Se obj for null, retorna {\"\": null}? Ou {}?\n    // O exemplo mostra um objeto como entrada.\n    // Vamos assumir que obj é sempre um objeto ou array.\n    // Se obj for um valor primitivo passado diretamente, a lógica acima já trata?\n    // Não, porque a chamada inicial é flattenItem(obj, \"\")? Não, chamei direto.\n    // Vamos ajustar a chamada inicial.\n    // Se obj não é objeto/array, não há o que fazer?\n    // Vamos reavaliar a chamada inicial.\n  }\n\n  // Reimplementação mais limpa da chamada inicial\n  // A lógica acima tem um bug: se obj for null, entra no primeiro if, mas se obj for primitivo, não entra em lugar nenhum.\n  // Vamos corrigir.\n  \n  const finalResult = {};\n  \n  function process(current, path) {\n    if (current === null) {\n      finalResult[path] = null;\n    } else if (Array.isArray(current)) {\n      if (current.length === 0) return;\n      current.forEach((val, idx) => {\n        process(val, path ? `${path}.${idx}` : `${idx}`);\n      });\n    } else if (typeof current === 'object' && current !== null) {\n      const keys = Object.keys(current);\n      if (keys.length === 0) return;\n      keys.forEach(key => {\n        process(current[key], path ? `${path}.${key}` : key);\n      });\n    } else {\n      finalResult[path] = current;\n    }\n  }\n\n  // Se o objeto raiz for null, undefined ou primitivo, como lidar?\n  // A função espera um objeto. Se passar null, o exemplo diz null é mantido.\n  // Se obj for null, flatten(null) -> {\"\": null}? Ou {}?\n  // Geralmente, flatten(null) retorna {\"\": null} ou {} dependendo da convenção.\n  // Vamos assumir que se a entrada é um valor primitivo (não objeto/array), ele é tratado como um leaf se não for null/undefined?\n  // Mas a assinatura é flatten(obj).\n  \n  // Vamos tratar o caso raiz explicitamente.\n  if (obj === null) {\n    finalResult[''] = null;\n  } else if (Array.isArray(obj)) {\n    if (obj.length > 0) {\n      obj.forEach((val, idx) => {\n        process(val, `${idx}`);\n      });\n    }\n  } else if (typeof obj === 'object' && obj !== null) {\n    const keys = Object.keys(obj);\n    if (keys.length > 0) {\n      keys.forEach(key => {\n        process(obj[key], key);\n      });\n    }\n  } else {\n    // Se obj for undefined ou primitivo direto, retorna vazio?\n    // Ou se obj for 5, retorna {\"\": 5}?\n    // O problema diz \"achata objetos e arrays aninhados\".\n    // Se a entrada não é objeto/array, o resultado é um objeto vazio.\n    return {};\n  }\n\n  return finalResult;\n}\n"
+    },
+    {
+      "tarefa": "validaCPF",
+      "passou": false,
+      "acertos": 3,
+      "total": 6,
+      "alvo": "function",
+      "ms": 17378,
+      "tokens": 392,
+      "codigo": "function validaCPF(cpf) {\n  // Remove caracteres não numéricos\n  const cleanedCPF = cpf.replace(/\\D/g, '');\n\n  // Verifica se o CPF tem 11 dígitos\n  if (cleanedCPF.length !== 11) {\n    return false;\n  }\n\n  // Verifica se todos os dígitos são iguais (sequências repetidas são inválidas)\n  if (/^(\\d)\\1{10}$/.test(cleanedCPF)) {\n    return false;\n  }\n\n  // Função auxiliar para calcular o dígito verificador\n  const calculateDigit = (digits, sumLength) => {\n    let sum = 0;\n    for (let i = 0; i < sumLength; i++) {\n      sum += parseInt(digits[i]) * (sumLength + 1 - i);\n    }\n    const remainder = sum % 11;\n    const digit = remainder < 2 ? 0 : 11 - remainder;\n    return digit;\n  };\n\n  // Calcula o primeiro dígito verificador\n  const firstDigit = calculateDigit(cleanedCPF.substring(0, 9), 10);\n\n  // Verifica se o primeiro dígito verificador está correto\n  if (firstDigit !== parseInt(cleanedCPF[9])) {\n    return false;\n  }\n\n  // Calcula o segundo dígito verificador\n  const secondDigit = calculateDigit(cleanedCPF.substring(0, 10), 11);\n\n  // Verifica se o segundo dígito verificador está correto\n  if (secondDigit !== parseInt(cleanedCPF[10])) {\n    return false;\n  }\n\n  return true;\n}\n"
+    },
+    {
+      "tarefa": "mergeIntervals",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 10037,
+      "tokens": 230,
+      "codigo": "function mergeIntervals(lista) {\n    if (lista.length === 0) return [];\n\n    // Ordenar os intervalos com base no início\n    const sorted = lista.sort((a, b) => a[0] - b[0]);\n    const merged = [sorted[0]];\n\n    for (let i = 1; i < sorted.length; i++) {\n        const last = merged[merged.length - 1];\n        const current = sorted[i];\n\n        // Se o início do intervalo atual for menor ou igual ao fim do último intervalo adicionado,\n        // então há sobreposição ou eles se tocam.\n        if (current[0] <= last[1]) {\n            // Atualizar o fim do último intervalo para ser o máximo entre os dois fins\n            last[1] = Math.max(last[1], current[1]);\n        } else {\n            // Caso contrário, adicionar o intervalo atual como um novo intervalo\n            merged.push(current);\n        }\n    }\n\n    return merged;\n}\n"
+    },
+    {
+      "tarefa": "compareSemver",
+      "passou": false,
+      "acertos": 5,
+      "total": 6,
+      "alvo": "function",
+      "ms": 39384,
+      "tokens": 1094,
+      "codigo": "function compareSemver(a, b) {\n  // Split version strings into core version, pre-release, and metadata\n  // SemVer regex: ^(\\d+)\\.(\\d+)\\.(\\d+)(?:-([\\da-zA-Z\\-]+(?:\\.[\\da-zA-Z\\-]+)*))?(?:\\+([\\da-zA-Z\\-]+(?:\\.[\\da-zA-Z\\-]+)*))?$\n  // We will parse manually to handle edge cases and ensure correctness.\n\n  const parseVersion = (ver) => {\n    // Remove metadata (everything after +)\n    let mainPart = ver;\n    let metadata = null;\n    const plusIndex = ver.indexOf('+');\n    if (plusIndex !== -1) {\n      mainPart = ver.substring(0, plusIndex);\n      metadata = ver.substring(plusIndex + 1);\n    }\n\n    // Split pre-release (everything after first - in mainPart)\n    let coreVersion = mainPart;\n    let preRelease = null;\n    const dashIndex = mainPart.indexOf('-');\n    if (dashIndex !== -1) {\n      coreVersion = mainPart.substring(0, dashIndex);\n      preRelease = mainPart.substring(dashIndex + 1);\n    }\n\n    // Split core version into major, minor, patch\n    const parts = coreVersion.split('.');\n    const major = parseInt(parts[0], 10);\n    const minor = parseInt(parts[1], 10);\n    const patch = parseInt(parts[2], 10);\n\n    // Parse pre-release identifiers\n    let preIdentifiers = [];\n    if (preRelease !== null) {\n      preIdentifiers = preRelease.split('.').map(id => {\n        // Check if identifier is numeric\n        if (/^\\d+$/.test(id)) {\n          return { type: 'num', value: parseInt(id, 10) };\n        } else {\n          return { type: 'str', value: id };\n        }\n      });\n    }\n\n    return {\n      major,\n      minor,\n      patch,\n      preIdentifiers,\n      metadata\n    };\n  };\n\n  const v1 = parseVersion(a);\n  const v2 = parseVersion(b);\n\n  // Compare major, minor, patch\n  if (v1.major !== v2.major) return v1.major - v2.major;\n  if (v1.minor !== v2.minor) return v1.minor - v2.minor;\n  if (v1.patch !== v2.patch) return v1.patch - v2.patch;\n\n  // If core versions are equal, compare pre-release\n  // No pre-release means it's a release version (greater than any pre-release of same core)\n  // Pre-release with identifiers is less than release\n  const hasPre1 = v1.preIdentifiers.length > 0;\n  const hasPre2 = v2.preIdentifiers.length > 0;\n\n  if (!hasPre1 && !hasPre2) return 0;\n  if (!hasPre1 && hasPre2) return 1; // v1 is release, v2 is pre-release -> v1 > v2\n  if (hasPre1 && !hasPre2) return -1; // v1 is pre-release, v2 is release -> v1 < v2\n\n  // Both have pre-release identifiers, compare them\n  const len1 = v1.preIdentifiers.length;\n  const len2 = v2.preIdentifiers.length;\n  const len = Math.max(len1, len2);\n\n  for (let i = 0; i < len; i++) {\n    const id1 = i < len1 ? v1.preIdentifiers[i] : null;\n    const id2 = i < len2 ? v2.preIdentifiers[i] : null;\n\n    // If one side runs out of identifiers, the one with more identifiers is greater\n    // Actually, according to SemVer: \"A larger set of pre-release fields has a higher precedence than a smaller set, if all preceding identifiers are equal\"\n    if (!id1 && id2) return -1;\n    if (id1 && !id2) return 1;\n\n    // Compare types: numeric < alphanumeric\n    if (id1.type !== id2.type) {\n      if (id1.type === 'num') return -1;\n      if (id2.type === 'num') return 1;\n    }\n\n    // Compare values\n    if (id1.type === 'num' && id2.type === 'num') {\n      if (id1.value !== id2.value) return id1.value - id2.value;\n    } else {\n      // String comparison\n      if (id1.value !== id2.value) {\n        return id1.value < id2.value ? -1 : 1;\n      }\n    }\n  }\n\n  // Pre-releases are equal\n  return 0;\n}\n"
+    },
+    {
+      "tarefa": "toposort",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 17756,
+      "tokens": 386,
+      "codigo": "function toposort(deps) {\n  // Coletar todos os nós (tarefas)\n  const allNodes = new Set();\n  for (const node in deps) {\n    allNodes.add(node);\n    for (const dep of deps[node]) {\n      allNodes.add(dep);\n    }\n  }\n\n  // Converter para array para facilitar iteração\n  const nodes = Array.from(allNodes);\n\n  // Estados dos nós: 0 = não visitado, 1 = em processamento (na pilha atual), 2 = processado\n  const state = new Map();\n  nodes.forEach(node => state.set(node, 0));\n\n  const result = [];\n\n  // Função DFS recursiva\n  function visit(node) {\n    const currentState = state.get(node);\n    \n    if (currentState === 1) {\n      // Encontramos um ciclo\n      throw new Error('Ciclo detectado no grafo de dependências');\n    }\n    \n    if (currentState === 2) {\n      // Já foi processado\n      return;\n    }\n\n    // Marcar como em processamento\n    state.set(node, 1);\n\n    // Obter dependências deste nó\n    const dependencies = deps[node] || [];\n\n    // Visitar todas as dependências primeiro\n    for (const dep of dependencies) {\n      visit(dep);\n    }\n\n    // Marcar como processado e adicionar ao resultado\n    state.set(node, 2);\n    result.push(node);\n  }\n\n  // Visitar todos os nós\n  for (const node of nodes) {\n    if (state.get(node) === 0) {\n      visit(node);\n    }\n  }\n\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "parseCSVLine",
+      "passou": false,
+      "acertos": 2,
+      "total": 5,
+      "alvo": "function",
+      "ms": 22557,
+      "tokens": 739,
+      "codigo": "function parseCSVLine(linha) {\n  const campos = [];\n  let i = 0;\n  const len = linha.length;\n\n  while (i <= len) {\n    if (i === len) {\n      // Finaliza o último campo se a linha terminou em vírgula ou se já processamos tudo\n      campos.push(\"\");\n      break;\n    }\n\n    let campo = \"\";\n    \n    if (linha[i] === '\"') {\n      // Campo entre aspas\n      i++; // Pula a aspa inicial\n      while (i < len) {\n        if (linha[i] === '\"') {\n          if (i + 1 < len && linha[i + 1] === '\"') {\n            // Aspa escapada\n            campo += '\"';\n            i += 2;\n          } else {\n            // Fim do campo entre aspas\n            i++; // Pula a aspa final\n            break;\n          }\n        } else {\n          campo += linha[i];\n          i++;\n        }\n      }\n      \n      // Após fechar as aspas, deve vir vírgula ou fim da linha\n      if (i < len && linha[i] === ',') {\n        i++; // Pula a vírgula\n        campos.push(campo);\n      } else if (i === len) {\n        campos.push(campo);\n      } else {\n        // Caractere inesperado após aspas fechadas (não é vírgula nem fim)\n        // Dependendo da strictness, pode ser erro. Vamos assumir que é fim ou ignorar.\n        // Mas para CSV padrão, após aspas fechadas vem vírgula ou fim.\n        // Se vier algo estranho, vamos tratar como fim do campo atual?\n        // Vamos lançar erro ou parar? O enunciado não especifica erros.\n        // Vamos assumir que se não for vírgula nem fim, é comportamento indefinido, \n        // mas geralmente é fim da linha ou erro. Vamos tratar como fim da linha se não for vírgula.\n        // Na verdade, se houver caractere após aspas sem vírgula, é inválido ou fim.\n        // Vamos considerar que se não for vírgula, é o fim do campo (e ignorar resto? ou erro?)\n        // Para robustez, se não for vírgula, consideramos fim da linha.\n        campos.push(campo);\n        break;\n      }\n    } else {\n      // Campo não entre aspas\n      let inicio = i;\n      while (i < len && linha[i] !== ',') {\n        i++;\n      }\n      campo = linha.substring(inicio, i);\n      if (i < len && linha[i] === ',') {\n        i++; // Pula a vírgula\n        campos.push(campo);\n      } else {\n        campos.push(campo);\n      }\n    }\n  }\n  \n  // Se a linha termina com vírgula, o último campo vazio já foi adicionado no loop?\n  // Vamos revisar a lógica do while (i <= len).\n  // Se i === len, entramos no if (i === len) e adicionamos \"\" e break.\n  // Isso cobre o caso de 'a,' -> ['a', '']\n  \n  return campos;\n}\n"
+    },
+    {
+      "tarefa": "formatBRL",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 13522,
+      "tokens": 330,
+      "codigo": "function formatBRL(valor) {\n  // Arredonda para o centavo mais próximo\n  const rounded = Math.round(valor * 100) / 100;\n  \n  // Determina o sinal\n  const isNegative = rounded < 0;\n  const absValue = Math.abs(rounded);\n  \n  // Converte para string com 2 casas decimais\n  // Usamos Math.floor para evitar problemas de precisão do toFixed\n  const cents = Math.round(absValue * 100);\n  const integerPart = Math.floor(cents / 100);\n  const fractionalPart = cents % 100;\n  \n  // Formata a parte inteira com separador de milhar (ponto)\n  let integerStr = integerPart.toString();\n  \n  // Adiciona zeros à esquerda para a parte fracionária\n  let fractionalStr = fractionalPart.toString().padStart(2, '0');\n  \n  // Insere pontos nos milhares\n  let formattedInteger = '';\n  const len = integerStr.length;\n  for (let i = 0; i < len; i++) {\n    if (i > 0 && (len - i) % 3 === 0) {\n      formattedInteger += '.';\n    }\n    formattedInteger += integerStr[i];\n  }\n  \n  const sign = isNegative ? '-' : '';\n  return `${sign}R$ ${formattedInteger},${fractionalStr}`;\n}\n"
+    },
+    {
+      "tarefa": "wordWrap",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 13957,
+      "tokens": 282,
+      "codigo": "function wordWrap(texto, largura) {\n  if (texto === null || texto === undefined) {\n    return [];\n  }\n\n  // Normalize spaces: replace multiple spaces with a single space and trim\n  const normalizedText = texto.replace(/\\s+/g, ' ').trim();\n\n  if (normalizedText.length === 0) {\n    return [];\n  }\n\n  const palavras = normalizedText.split(' ');\n  const linhas = [];\n  let linhaAtual = '';\n\n  for (const palavra of palavras) {\n    // If the current line is empty, just add the word\n    if (linhaAtual.length === 0) {\n      linhaAtual = palavra;\n    } else {\n      // Check if adding a space and the new word exceeds the width\n      if (linhaAtual.length + 1 + palavra.length <= largura) {\n        linhaAtual += ' ' + palavra;\n      } else {\n        // Push the current line and start a new one\n        linhas.push(linhaAtual);\n        linhaAtual = palavra;\n      }\n    }\n  }\n\n  // Push the last line if it exists\n  if (linhaAtual.length > 0) {\n    linhas.push(linhaAtual);\n  }\n\n  return linhas;\n}\n"
+    },
+    {
+      "tarefa": "groupAnagrams",
+      "passou": true,
+      "acertos": 2,
+      "total": 2,
+      "alvo": "function",
+      "ms": 7229,
+      "tokens": 162,
+      "codigo": "function groupAnagrams(palavras) {\n  const map = new Map();\n\n  for (const palavra of palavras) {\n    const chave = palavra.split('').sort().join('');\n    if (!map.has(chave)) {\n      map.set(chave, []);\n    }\n    map.get(chave).push(palavra);\n  }\n\n  const grupos = Array.from(map.values());\n\n  // Ordenar cada grupo alfabeticamente\n  for (const grupo of grupos) {\n    grupo.sort();\n  }\n\n  // Ordenar os grupos pela primeira palavra de cada grupo\n  grupos.sort((a, b) => a[0].localeCompare(b[0]));\n\n  return grupos;\n}\n"
+    }
+  ],
+  "fim": "2026-12-27T07:05:07.122Z"
+}

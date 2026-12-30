@@ -1,0 +1,109 @@
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..e20b6ae 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -3,6 +3,8 @@ import { test } from 'node:test'
+ import { financeSnapshot, nextDueDate } from '../src/calc/finance.ts'
+ import type { FinanceItem } from '../src/calc/finance.ts'
+ import { likelihoodBand } from '../src/calc/likelihood.ts'
++import { upcomingEvents } from '../src/calc/calendar.ts'
++import type { CalendarEvent } from '../src/calc/calendar.ts'
+ import { scoreTask, topPriorities, workloadOf } from '../src/calc/priority.ts'
+ import { restVerdict } from '../src/calc/rest.ts'
+ import { capitalize, guessBoard, guessDue, parseAmount } from '../src/textrules.ts'
+@@ -155,6 +157,94 @@ test('probabilidade: sem histórico a faixa é larga; com histórico ela anda e
+   assert.ok(perfect.high <= 90)
+ })
+ 
++test('calendário: janela de 7 dias inclui hoje e o dia limite, com ordem por dia e tipo', () => {
++  const finance = [
++    item({ kind: 'expense', title: 'Aluguel', amount: 1_500, due_day: 10 }),
++    item({ kind: 'expense', title: 'Luz', amount: 120, due_day: 12 }),
++    item({ kind: 'expense', title: 'Fora da janela', amount: 90, due_day: 20 }),
++    item({ kind: 'debt', title: 'Cartão', amount: 8_000, min_payment: 400, due_day: 11 }),
++    item({ kind: 'income', title: 'Salário', amount: 5_000, due_day: 10 }),
++  ]
++  const tasks = [
++    { id: 1, title: 'Entregar relatório', board: 'Trabalho', boardKind: 'kanban' as const, status: 'todo', due_date: '2026-12-10', importance: 2, goalTitle: null, goalWeight: null },
++    { id: 2, title: 'Ligar pro dentista', board: 'Pessoal', boardKind: 'kanban' as const, status: 'doing', due_date: '2026-12-11', importance: 2, goalTitle: null, goalWeight: null },
++    { id: 3, title: 'Atrasada', board: 'Trabalho', boardKind: 'kanban' as const, status: 'todo', due_date: '2026-12-08', importance: 2, goalTitle: null, goalWeight: null },
++    { id: 4, title: 'Checklist', board: 'Compras', boardKind: 'checklist' as const, status: 'todo', due_date: '2026-12-10', importance: 2, goalTitle: null, goalWeight: null },
++    { id: 5, title: 'Sem prazo', board: 'Trabalho', boardKind: 'kanban' as const, status: 'todo', due_date: null, importance: 2, goalTitle: null, goalWeight: null },
++  ]
++  const birthdays = [
++    { name: 'Mãe', monthDay: '12-10' },
++    { name: 'Padrasto', monthDay: '12-11' },
++    { name: 'Fora', monthDay: '01-15' },
++  ]
++  const events = upcomingEvents(finance, tasks, birthdays, TODAY, 7)
++  // 2026-12-10: conta Aluguel, tarefa Entregar relatório, aniversário Mãe
++  // 2026-12-11: conta Cartão (min_payment), tarefa Ligar pro dentista, aniversário Padrasto
++  // 2026-12-12: conta Luz
++  const keys = events.map((e) => `${e.day}|${e.kind}|${e.title}`)
++  assert.deepEqual(keys, [
++    '2026-12-10|conta|Aluguel',
++    '2026-12-10|tarefa|Entregar relatório',
++    '2026-12-10|aniversario|Mãe',
++    '2026-12-11|conta|Cartão',
++    '2026-12-11|tarefa|Ligar pro dentista',
++    '2026-12-11|aniversario|Padrasto',
++    '2026-12-12|conta|Luz',
++  ])
++  // amount: valor da conta; null para tarefa e aniversário
++  const aluguel = events.find((e) => e.title === 'Aluguel')
++  assert.equal(aluguel?.amount, 1_500)
++  const cartao = events.find((e) => e.title === 'Cartão')
++  assert.equal(cartao?.amount, 400)
++  const tarefa = events.find((e) => e.title === 'Entregar relatório')
++  assert.equal(tarefa?.amount, null)
++  const mae = events.find((e) => e.title === 'Mãe')
++  assert.equal(mae?.amount, null)
++  // daysLeft: hoje = 0
++  assert.equal(aluguel?.daysLeft, 0)
++  assert.equal(cartao?.daysLeft, 1)
++  // fora da janela e atrasada ficam de fora
++  assert.ok(!events.some((e) => e.title === 'Fora da janela'))
++  assert.ok(!events.some((e) => e.title === 'Atrasada'))
++  assert.ok(!events.some((e) => e.title === 'Fora'))
++  // salário (income) nunca entra como conta
++  assert.ok(!events.some((e) => e.title === 'Salário'))
++})
++
++test('calendário: empate no mesmo dia e tipo desempata por título em pt-BR', () => {
++  const finance = [
++    item({ kind: 'expense', title: 'zebra', amount: 10, due_day: 10 }),
++    item({ kind: 'expense', title: 'Água', amount: 20, due_day: 10 }),
++    item({ kind: 'expense', title: 'abacaxi', amount: 30, due_day: 10 }),
++  ]
++  const events = upcomingEvents(finance, [], [], TODAY, 0)
++  // mesma data, mesmo tipo: ordem por título com localeCompare pt-BR (abacaxi < Água < zebra)
++  assert.deepEqual(events.map((e) => e.title), ['abacaxi', 'Água', 'zebra'])
++})
++
++test('calendário: aniversário 29/02 cai em 28/02 em ano não bissexto', () => {
++  // 2027 não é bissexto: 29/02 vira 28/02
++  const events = upcomingEvents([], [], [{ name: 'Aniversariante', monthDay: '02-29' }], '2027-01-01', 60)
++  assert.equal(events.length, 1)
++  assert.equal(events[0]?.day, '2027-02-28')
++  assert.equal(events[0]?.kind, 'aniversario')
++})
++
++test('calendário: monthDay inválido fica de fora', () => {
++  const events = upcomingEvents([], [], [{ name: 'Inválido', monthDay: '13-45' }], TODAY, 30)
++  assert.equal(events.length, 0)
++})
++
++test('calendário: days padrão é 7 e janela é inclusiva no limite', () => {
++  // conta no dia 17 (hoje 10 + 7 = 17) entra; no dia 18 fica de fora
++  const finance = [
++    item({ kind: 'expense', title: 'No limite', amount: 100, due_day: 17 }),
++    item({ kind: 'expense', title: 'Fora', amount: 100, due_day: 18 }),
++  ]
++  const events = upcomingEvents(finance, [], [], TODAY)
++  assert.deepEqual(events.map((e) => e.title), ['No limite'])
++})
++
+ test('regras de texto: prazo, board e dinheiro', () => {
+   assert.equal(guessDue('entrego amanhã cedo', TODAY), '2026-12-11')
+   assert.equal(guessDue('fica pra sexta', TODAY), '2026-12-11')
+src/calc/calendar.ts

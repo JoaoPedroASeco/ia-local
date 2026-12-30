@@ -1,0 +1,13 @@
+diff --git a/src/time.ts b/src/time.ts
+index ee74982..502f4f2 100644
+--- a/src/time.ts
++++ b/src/time.ts
+@@ -47,7 +47,7 @@ export function addDays(day: string, n: number): string {
+ 
+ /** Quantos dias de `from` até `to` (negativo se `to` já passou). */
+ export function diffDays(from: string, to: string): number {
+-  return Math.round((Date.parse(`${from}T00:00:00Z`) - Date.parse(`${to}T00:00:00Z`)) / DAY_MS)
++  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS)
+ }
+ 
+ /** 0 = domingo ... 6 = sábado. */

@@ -1,0 +1,10 @@
+{
+  "name": "harness-local",
+  "private": true,
+  "description": "Agentes de código da caixa: as mesmas versões de %LLM_RAIZ%\\harness (o package-lock.json é uma cópia do de lá)",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@opencode/cli": "2.5.1",
+    "@qwen-code/qwen-code": "0.30.0"
+  }
+}

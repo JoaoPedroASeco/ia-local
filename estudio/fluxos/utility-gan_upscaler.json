@@ -1,0 +1,101 @@
+{
+ "1": {
+  "inputs": {
+   "model_name": "RealESRGAN_x4plus.safetensors"
+  },
+  "class_type": "UpscaleModelLoader",
+  "_meta": {
+   "title": "Load Upscale Model",
+   "cnr_id": "comfy-core",
+   "ver": "0.10.0"
+  }
+ },
+ "2": {
+  "inputs": {
+   "upscale_model": [
+    "1",
+    0
+   ],
+   "image": [
+    "10",
+    0
+   ]
+  },
+  "class_type": "ImageUpscaleWithModel",
+  "_meta": {
+   "title": "Upscale Image (using Model)",
+   "cnr_id": "comfy-core",
+   "ver": "0.10.0"
+  }
+ },
+ "9": {
+  "inputs": {
+   "file": "gan_input.mp4",
+   "video-preview": ""
+  },
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Load Video",
+   "cnr_id": "comfy-core",
+   "ver": "0.10.0"
+  }
+ },
+ "10": {
+  "inputs": {
+   "video": [
+    "9",
+    0
+   ]
+  },
+  "class_type": "GetVideoComponents",
+  "_meta": {
+   "title": "Get Video Components",
+   "cnr_id": "comfy-core",
+   "ver": "0.10.0"
+  }
+ },
+ "11": {
+  "inputs": {
+   "fps": [
+    "10",
+    2
+   ],
+   "bit_depth": "auto",
+   "color_space": "sRGB",
+   "chroma_subsampling": "auto",
+   "codec": "none",
+   "images": [
+    "2",
+    0
+   ],
+   "audio": [
+    "10",
+    1
+   ]
+  },
+  "class_type": "CreateVideo",
+  "_meta": {
+   "title": "Create Video",
+   "cnr_id": "comfy-core",
+   "ver": "0.10.0"
+  }
+ },
+ "12": {
+  "inputs": {
+   "filename_prefix": "video/ComfyUI",
+   "format": "auto",
+   "format.codec": "auto",
+   "codec": "auto",
+   "video": [
+    "11",
+    0
+   ]
+  },
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "Save Video",
+   "cnr_id": "comfy-core",
+   "ver": "0.10.0"
+  }
+ }
+}

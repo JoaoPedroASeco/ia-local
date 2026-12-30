@@ -1,0 +1,56 @@
+diff --git a/src/calc/likelihood.ts b/src/calc/likelihood.ts
+index 93bedf0..805ff1a 100644
+--- a/src/calc/likelihood.ts
++++ b/src/calc/likelihood.ts
+@@ -21,6 +21,13 @@ const PRIOR_MISSED = 2
+ const round5 = (n: number): number => Math.round(n / 5) * 5
+ const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n))
+ 
++export function likelihoodLevel(band: Band): 'baixa' | 'media' | 'alta' {
++  const mid = (band.low + band.high) / 2
++  if (mid < 40) return 'baixa'
++  if (mid <= 65) return 'media'
++  return 'alta'
++}
++
+ export function likelihoodBand(kept: number, resolved: number, categoryLabel: string): Band {
+   const k = Math.max(0, Math.min(kept, resolved))
+   const n = Math.max(0, resolved)
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..69c13ea 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
+ import { test } from 'node:test'
+ import { financeSnapshot, nextDueDate } from '../src/calc/finance.ts'
+ import type { FinanceItem } from '../src/calc/finance.ts'
+-import { likelihoodBand } from '../src/calc/likelihood.ts'
++import { likelihoodBand, likelihoodLevel } from '../src/calc/likelihood.ts'
+ import { scoreTask, topPriorities, workloadOf } from '../src/calc/priority.ts'
+ import { restVerdict } from '../src/calc/rest.ts'
+ import { capitalize, guessBoard, guessDue, parseAmount } from '../src/textrules.ts'
+@@ -155,6 +155,24 @@ test('probabilidade: sem histórico a faixa é larga; com histórico ela anda e
+   assert.ok(perfect.high <= 90)
+ })
+ 
++test('likelihoodLevel: média da faixa classifica baixa/média/alta', () => {
++  // baixa: mid < 40
++  const bad = likelihoodBand(1, 10, 'trabalho')
++  assert.equal(likelihoodLevel(bad), 'baixa')
++  // media: 40 <= mid <= 65 (borda inferior)
++  const none = likelihoodBand(0, 0, 'trabalho') // low=30, high=70, mid=50
++  assert.equal(likelihoodLevel(none), 'media')
++  // media: 40 <= mid <= 65 (borda superior)
++  const midHigh = likelihoodBand(7, 10, 'trabalho')
++  assert.equal(likelihoodLevel(midHigh), 'media')
++  // alta: mid > 65
++  const good = likelihoodBand(9, 10, 'trabalho')
++  assert.equal(likelihoodLevel(good), 'alta')
++  // alta: mid > 65 (borda superior)
++  const perfect = likelihoodBand(200, 200, 'trabalho')
++  assert.equal(likelihoodLevel(perfect), 'alta')
++})
++
+ test('regras de texto: prazo, board e dinheiro', () => {
+   assert.equal(guessDue('entrego amanhã cedo', TODAY), '2026-12-11')
+   assert.equal(guessDue('fica pra sexta', TODAY), '2026-12-11')

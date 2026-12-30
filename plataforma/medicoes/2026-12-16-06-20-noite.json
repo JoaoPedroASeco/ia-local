@@ -1,0 +1,73 @@
+{
+  "build": "b12977",
+  "resultados": [
+    {
+      "quando": "2026-12-16T06:22:00.595Z",
+      "nome": "atual",
+      "args": [
+        "-c",
+        "65536",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "1"
+      ],
+      "vramAntesMiB": 343,
+      "ollamaDurante": null,
+      "cargaSegundos": 3,
+      "vramCarregadoMiB": 3959,
+      "memoria": {
+        "privadaMiB": 5153,
+        "wsMiB": 4213,
+        "ramLivreMiB": 21991
+      },
+      "agente": {
+        "leituraFria": 1120.519443925812,
+        "lidosFrio": 32768,
+        "leituraIncremental": 959.1636245946866,
+        "lidosIncremental": 3014,
+        "cacheIncremental": 32768,
+        "geracao": 27.172818486211874,
+        "gerados": 256,
+        "segundos": 42
+      },
+      "alternancia": {
+        "a": {
+          "lidos": 20000
+        },
+        "b": {
+          "lidos": 4005,
+          "cache": 0
+        },
+        "voltaA": {
+          "lidos": 1000,
+          "cache": 20000,
+          "ppTs": 780.1912560845166
+        },
+        "aproveitou": 0.952,
+        "segundos": 20
+      },
+      "reescrever": {
+        "geracao": 28.011496334862013,
+        "gerados": 700,
+        "rascunho": null,
+        "aceitos": null,
+        "taxaAceite": null,
+        "segundos": 26
+      },
+      "vramPicoMiB": 4021,
+      "usoPlacaMiB": 3678,
+      "memoriaDepois": {
+        "privadaMiB": 6186,
+        "wsMiB": 17264,
+        "ramLivreMiB": 8477
+      }
+    }
+  ]
+}

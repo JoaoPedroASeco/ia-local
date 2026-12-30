@@ -1,0 +1,33 @@
+diff --git a/src/whatsapp-export.ts b/src/whatsapp-export.ts
+index 25fdf38..69400d6 100644
+--- a/src/whatsapp-export.ts
++++ b/src/whatsapp-export.ts
+@@ -27,7 +27,7 @@ export interface ParseResult {
+ }
+ 
+ const TIME = String.raw`(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([AaPp])\.?\s?[Mm]\.?)?`
+-const DATE = String.raw`(\d{1,2})[/.](\d{1,2})[/.](\d{2,4})`
++const DATE = String.raw`(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})`
+ const ANDROID = new RegExp(String.raw`^${DATE},?\s+(?:às\s+)?${TIME}\s+-\s+(.*)$`)
+ const IPHONE = new RegExp(String.raw`^\[${DATE},?\s+${TIME}\]\s+(.*)$`)
+ 
+diff --git a/test/whatsapp-export.test.ts b/test/whatsapp-export.test.ts
+index 25112cb..5fb250c 100644
+--- a/test/whatsapp-export.test.ts
++++ b/test/whatsapp-export.test.ts
+@@ -43,6 +43,15 @@ test('detecta arquivo em mês/dia e horário de 12 horas', () => {
+   assert.equal(result.messages[1]?.sentAt, '2026-12-26T03:10:00.000Z')
+ })
+ 
++test('aceita data separada por hífen (15-12-2026 14:30 - Ana: oi)', () => {
++  const raw = '15-12-2026 14:30 - Ana: oi\ndepois continuei assim\n16-12-2026 09:00 - Bruno: tchau'
++  const result = parseWhatsAppExport(raw, TZ)
++  assert.equal(result.messages.length, 2)
++  assert.equal(result.messages[0]?.author, 'Ana')
++  assert.equal(result.messages[0]?.text, 'oi\ndepois continuei assim')
++  assert.equal(result.messages[1]?.author, 'Bruno')
++})
++
+ test('texto que não é conversa não vira mensagem', () => {
+   const result = parseWhatsAppExport('uma linha qualquer\noutra linha', TZ)
+   assert.equal(result.messages.length, 0)

@@ -1,0 +1,47 @@
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index a02c8fd..b2a7cf1 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -173,9 +173,9 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+ 
+   const horizon = addDays(today, 10)
+   const billsNext10Days: Bill[] = active
+-    .filter((i) => i.kind === 'expense' && i.due_day !== null)
++    .filter((i) => (i.kind === 'expense' || i.kind === 'debt') && i.due_day !== null)
+     .map((i) => {
+-      const dueOn = nextDueDate(i.due_day ?? 1, today)
++      const dueOn = nextDueDate(i.due_day, today)
+       const amount = i.kind === 'debt' ? i.min_payment : i.amount
+       return { title: i.title, amount, dueOn, daysLeft: diffDays(today, dueOn) }
+     })
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..3e5bfc3 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -51,6 +51,26 @@ test('finanças: caixa menor que as contas dos próximos 10 dias é aperto', ()
+   assert.equal(snap.billsNext10Days[0]?.daysLeft, 5)
+ })
+ 
++test('finanças: parcela de empréstimo vencendo entra nas contas e dispara aperto', () => {
++  // Cenário do dono: só R$ 300 em caixa, parcela de R$ 800 vence hoje,
++  // salário só cai dia 25. O app deve avisar que está no aperto.
++  const snap = financeSnapshot(
++    [
++      item({ kind: 'cash', amount: 300 }),
++      item({ kind: 'income', amount: 5_000, due_day: 25 }),
++      item({ kind: 'debt', title: 'Empréstimo', amount: 8_000, monthly_rate: 3.5, min_payment: 800, due_day: 10 }),
++    ],
++    [],
++    TODAY,
++  )
++  assert.equal(snap.status, 'aperto')
++  assert.equal(snap.billsNext10Days.length, 1)
++  assert.equal(snap.billsNext10Days[0]?.title, 'Empréstimo')
++  assert.equal(snap.billsNext10Days[0]?.amount, 800)
++  assert.equal(snap.billsNext10Days[0]?.daysLeft, 0)
++  assert.equal(snap.billsNext10Total, 800)
++})
++
+ test('finanças: gasto variável entra na conta e o caixa ganha prazo', () => {
+   // 20 dias de lançamentos: a partir de duas semanas o app projeta o mês
+   const txns = Array.from({ length: 20 }, (_, i) => ({ occurred_on: addDays(TODAY, -i), amount: 200, direction: 'out' as const }))

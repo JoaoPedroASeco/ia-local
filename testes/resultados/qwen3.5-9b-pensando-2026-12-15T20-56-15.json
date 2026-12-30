@@ -1,0 +1,130 @@
+{
+  "rotulo": "qwen3.5-9b",
+  "modelo": "qwen-local-9b",
+  "url": "http://127.0.0.1:8080/v1",
+  "pensar": true,
+  "inicio": "2026-12-15T20:56:15.821Z",
+  "codigo": [
+    {
+      "tarefa": "parseDuration",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "parseDuration is not defined",
+      "ms": 225358,
+      "tokens": 8192,
+      "codigo": ""
+    },
+    {
+      "tarefa": "romanToInt",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 7498,
+      "tokens": 292,
+      "codigo": "function romanToInt(s) {\n  const romanValues = {\n    I: 1,\n    V: 5,\n    X: 10,\n    L: 50,\n    C: 100,\n    D: 500,\n    M: 1000\n  };\n\n  let total = 0;\n  for (let i = 0; i < s.length; i++) {\n    const current = romanValues[s[i]];\n    const next = i + 1 < s.length ? romanValues[s[i + 1]] : 0;\n    if (current < next) {\n      total -= current;\n    } else {\n      total += current;\n    }\n  }\n  return total;\n}\n"
+    },
+    {
+      "tarefa": "LRUCache",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 17636,
+      "tokens": 702,
+      "codigo": "class LRUCache {\n  constructor(capacidade) {\n    this.capacidade = capacidade;\n    this.cache = new Map();\n    this.lis = [];\n  }\n\n  get(chave) {\n    if (!this.cache.has(chave)) return -1;\n    const [valor, index] = this.cache.get(chave);\n    this.lis.splice(index, 1);\n    this.lis.push(chave);\n    this.cache.set(chave, [valor, this.lis.length - 1]);\n    return valor;\n  }\n\n  put(chave, valor) {\n    if (this.cache.has(chave)) {\n      const [_, index] = this.cache.get(chave);\n      this.lis.splice(index, 1);\n      this.lis.push(chave);\n      this.cache.set(chave, [valor, this.lis.length - 1]);\n    } else {\n      if (this.cache.size === this.capacidade) {\n        const [removerChave, _] = this.cache.get(this.lis[0]);\n        this.cache.delete(removerChave);\n        this.lis.shift();\n      }\n      this.lis.push(chave);\n      this.cache.set(chave, [valor, this.lis.length - 1]);\n    }\n  }\n}\n"
+    },
+    {
+      "tarefa": "flatten",
+      "passou": false,
+      "acertos": 1,
+      "total": 3,
+      "alvo": "function",
+      "ms": 21187,
+      "tokens": 843,
+      "codigo": "function flatten(obj) {\n  const result = {};\n  \n  function flattenItem(item, path) {\n    if (item === null) {\n      result[path] = null;\n      return;\n    }\n    \n    if (Array.isArray(item)) {\n      item.forEach((val, index) => {\n        if (val === null) {\n          result[`${path}.${index}`] = null;\n        } else if (typeof val === 'object' && val !== null) {\n          flattenItem(val, `${path}.${index}`);\n        } else {\n          result[`${path}.${index}`] = val;\n        }\n      });\n    } else if (typeof item === 'object' && item !== null) {\n      for (const key in item) {\n        if (item.hasOwnProperty(key)) {\n          const val = item[key];\n          if (val === null) {\n            result[`${path}.${key}`] = null;\n          } else if (typeof val === 'object' && val !== null) {\n            flattenItem(val, `${path}.${key}`);\n          } else {\n            result[`${path}.${key}`] = val;\n          }\n        }\n      }\n    } else {\n      result[path] = item;\n    }\n  }\n  \n  flattenItem(obj, '');\n  \n  return result;\n}\n"
+    },
+    {
+      "tarefa": "validaCPF",
+      "passou": false,
+      "acertos": 3,
+      "total": 6,
+      "alvo": "function",
+      "ms": 14925,
+      "tokens": 594,
+      "codigo": "function validaCPF(cpf) {\n  const limpaCpf = cpf.replace(/\\D/g, '');\n  \n  if (limpaCpf.length !== 11) return false;\n  if (/(\\d)\\1{10}/.test(limpaCpf)) return false;\n\n  const digito1 = parseInt(limpaCpf[9], 10);\n  const digito2 = parseInt(limpaCpf[10], 10);\n\n  const calculaDigito = (valores) => {\n    let soma = 0;\n    for (let i = 0; i < valores.length; i++) {\n      soma += valores[i] * (valores.length - i);\n    }\n    const resto = soma % 11;\n    return resto < 2 ? 0 : 11 - resto;\n  };\n\n  const calculados = [calculaDigito(limpaCpf.slice(0, 9)), calculaDigito(limpaCpf.slice(0, 10))];\n\n  return digito1 === calculados[0] && digito2 === calculados[1];\n}\n"
+    },
+    {
+      "tarefa": "mergeIntervals",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 6529,
+      "tokens": 259,
+      "codigo": "function mergeIntervals(lista) {\n  if (lista.length === 0) return [];\n\n  const listaOrdenada = [...lista].sort((a, b) => a[0] - b[0]);\n  const resultado = [];\n\n  let [inicio, fim] = listaOrdenada[0];\n\n  for (let i = 1; i < listaOrdenada.length; i++) {\n    const [inicioAtual, fimAtual] = listaOrdenada[i];\n\n    if (inicioAtual <= fim) {\n      fim = Math.max(fim, fimAtual);\n    } else {\n      resultado.push([inicio, fim]);\n      [inicio, fim] = [inicioAtual, fimAtual];\n    }\n  }\n\n  resultado.push([inicio, fim]);\n  return resultado;\n}\n"
+    },
+    {
+      "tarefa": "compareSemver",
+      "passou": false,
+      "acertos": 4,
+      "total": 6,
+      "alvo": "function",
+      "ms": 55754,
+      "tokens": 2210,
+      "codigo": "function compareSemver(a, b) {\n  const parse = (str) => {\n    const match = str.match(/^(\\d+)\\.(\\d+)\\.(\\d+)(?:-([^\\+]*))?(?:\\+([^\\s]*))?$/);\n    if (!match) return null;\n    const [, major, minor, patch, prerelease] = match;\n    return {\n      major: parseInt(major, 10),\n      minor: parseInt(minor, 10),\n      patch: parseInt(patch, 10),\n      prerelease: prerelease || ''\n    };\n  };\n\n  const parsedA = parse(a);\n  const parsedB = parse(b);\n\n  if (!parsedA || !parsedB) return NaN;\n\n  if (parsedA.major !== parsedB.major) return parsedA.major - parsedB.major;\n  if (parsedA.minor !== parsedB.minor) return parsedA.minor - parsedB.minor;\n  if (parsedA.patch !== parsedB.patch) return parsedA.patch - parsedB.patch;\n\n  if (!parsedA.prerelease && parsedB.prerelease) return 1;\n  if (parsedA.prerelease && !parsedB.prerelease) return -1;\n  if (!parsedA.prerelease && !parsedB.prerelease) return 0;\n\n  const partsA = parsedA.prerelease.split('.');\n  const partsB = parsedB.prerelease.split('.');\n  const len = Math.max(partsA.length, partsB.length);\n\n  for (let i = 0; i < len; i++) {\n    const partA = partsA[i] || '';\n    const partB = partsB[i] || '';\n\n    const isNumA = /^\\d+$/.test(partA);\n    const isNumB = /^\\d+$/.test(partB);\n\n    if (isNumA && isNumB) {\n      const nA = parseInt(partA, 10);\n      const nB = parseInt(partB, 10);\n      if (nA !== nB) return nA - nB;\n    } else {\n      if (isNumA !== isNumB) return isNumA ? 1 : -1;\n      const cmp = partA.localeCompare(partB, undefined, { numeric: true, sensitivity: 'base' });\n      if (cmp !== 0) return cmp;\n    }\n  }\n\n  return partsA.length - partsB.length;\n}\n"
+    },
+    {
+      "tarefa": "toposort",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 15471,
+      "tokens": 613,
+      "codigo": "function toposort(deps) {\n  const tasks = new Set();\n  const adj = new Map();\n\n  // Construir o grafo e coletar todas as tarefas\n  for (const [task, dependencies] of Object.entries(deps)) {\n    tasks.add(task);\n    if (!adj.has(task)) adj.set(task, []);\n    for (const dep of dependencies) {\n      tasks.add(dep);\n      if (!adj.has(dep)) adj.set(dep, []);\n      adj.get(dep).push(task);\n    }\n  }\n\n  // Calcular graus de entrada\n  const inDegree = new Map();\n  for (const task of tasks) {\n    inDegree.set(task, 0);\n  }\n  for (const [task, dependencies] of Object.entries(deps)) {\n    for (const dep of dependencies) {\n      inDegree.set(task, (inDegree.get(task) || 0) + 1);\n    }\n  }\n\n  // Fila inicial com tarefas sem dependências\n  const queue = [];\n  for (const [task, degree] of inDegree.entries()) {\n    if (degree === 0) queue.push(task);\n  }\n\n  const result = [];\n  while (queue.length > 0) {\n    const current = queue.shift();\n    result.push(current);\n\n    const dependents = adj.get(current) || [];\n    for (const dep of dependents) {\n      inDegree.set(dep, (inDegree.get(dep) || 0) - 1);\n      if (inDegree.get(dep) === 0) {\n        queue.push(dep);\n      }\n    }\n  }\n\n  if (result.length !== tasks.size) {\n    throw new Error('Ciclo detectado no grafo de dependências');\n  }\n\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "parseCSVLine",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 17134,
+      "tokens": 682,
+      "codigo": "function parseCSVLine(linha) {\n  const campos = [];\n  let campoAtual = '';\n  let dentroDeAspas = false;\n  let i = 0;\n  \n  while (i < linha.length) {\n    const char = linha[i];\n    \n    if (dentroDeAspas) {\n      if (char === '\"') {\n        if (i + 1 < linha.length && linha[i + 1] === '\"') {\n          campoAtual += '\"';\n          i++;\n        } else {\n          dentroDeAspas = false;\n        }\n      } else {\n        campoAtual += char;\n      }\n    } else {\n      if (char === '\"') {\n        dentroDeAspas = true;\n      } else if (char === ',') {\n        campos.push(campoAtual);\n        campoAtual = '';\n      } else {\n        campoAtual += char;\n      }\n    }\n    \n    i++;\n  }\n  \n  campos.push(campoAtual);\n  return campos;\n}\n"
+    },
+    {
+      "tarefa": "formatBRL",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 9442,
+      "tokens": 375,
+      "codigo": "function formatBRL(valor) {\n    const sinal = valor < 0 ? '-' : '';\n    const absValor = Math.abs(valor);\n    const arredondado = Math.round(absValor * 100) / 100;\n    const inteiro = Math.floor(arredondado);\n    const decimal = Math.round((arredondado - inteiro) * 100);\n    \n    const partes = [\n        inteiro.toString(),\n        decimal.toString().padStart(2, '0')\n    ];\n    \n    const inteiroFormatado = partes[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\n    \n    return `${sinal}R$ ${inteiroFormatado},${partes[1]}`;\n}\n"
+    },
+    {
+      "tarefa": "wordWrap",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 18741,
+      "tokens": 744,
+      "codigo": "function wordWrap(texto, largura) {\n    const palavras = texto.trim().split(/\\s+/);\n    \n    if (palavras.length === 0) {\n        return [];\n    }\n    \n    const linhas = [];\n    let linhaAtual = '';\n    \n    for (const palavra of palavras) {\n        if (linhaAtual === '') {\n            linhaAtual = palavra;\n        } else if (linhaAtual.length + 1 + palavra.length <= largura) {\n            linhaAtual += ' ' + palavra;\n        } else {\n            linhas.push(linhaAtual);\n            linhaAtual = palavra;\n        }\n    }\n    \n    if (linhaAtual !== '') {\n        linhas.push(linhaAtual);\n    }\n    \n    return linhas;\n}\n"
+    },
+    {
+      "tarefa": "groupAnagrams",
+      "passou": true,
+      "acertos": 2,
+      "total": 2,
+      "alvo": "function",
+      "ms": 16847,
+      "tokens": 671,
+      "codigo": "function groupAnagrams(palavras) {\n    const mapa = new Map();\n\n    for (const palavra of palavras) {\n        const chave = palavra.split('').sort().join('');\n        if (!mapa.has(chave)) {\n            mapa.set(chave, []);\n        }\n        mapa.get(chave).push(palavra);\n    }\n\n    const grupos = Array.from(mapa.values());\n    grupos.forEach(grupo => grupo.sort());\n    grupos.sort((a, b) => a[0].localeCompare(b[0]));\n\n    return grupos;\n}\n"
+    }
+  ],
+  "fim": "2026-12-15T21:03:22.359Z"
+}

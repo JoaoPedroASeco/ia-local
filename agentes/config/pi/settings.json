@@ -1,0 +1,6 @@
+{
+  "defaultProvider": "local",
+  "defaultModel": "{{MODELO}}",
+  "defaultThinkingLevel": "off",
+  "quietStartup": true
+}

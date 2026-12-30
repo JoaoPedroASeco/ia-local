@@ -1,0 +1,66 @@
+{
+  "vramBase": 1107,
+  "resultados": [
+    {
+      "nome": "serviço sobe",
+      "ok": true
+    },
+    {
+      "nome": "lista modelos sem carregar nada",
+      "ok": true,
+      "detalhe": "qwen-35b:descarregado, qwen-9b:descarregado, qwen4-35b:descarregado, qwen4-35b-mtp:descarregado"
+    },
+    {
+      "nome": "primeira chamada carrega o 35B",
+      "ok": true,
+      "detalhe": "18.5 s, \"pronto\""
+    },
+    {
+      "nome": "segunda chamada já quente",
+      "ok": true,
+      "detalhe": "0.6 s, \"56\"; placa 6368 MiB"
+    },
+    {
+      "nome": "streaming cortado não fica preso",
+      "ok": true,
+      "detalhe": "8 pedaços recebidos, em andamento 0"
+    },
+    {
+      "nome": "página de outro site é recusada",
+      "ok": true
+    },
+    {
+      "nome": "nome de host estranho é recusado",
+      "ok": true
+    },
+    {
+      "nome": "troca para o 9B descarrega o 35B",
+      "ok": true,
+      "detalhe": "12.7 s, \"nove\""
+    },
+    {
+      "nome": "modelo morto volta na chamada seguinte",
+      "ok": true,
+      "detalhe": "5.6 s, \"voltei\""
+    },
+    {
+      "nome": "pausa libera a placa e recusa com 503",
+      "ok": true,
+      "detalhe": "placa 1107 MiB (antes de tudo 1107)"
+    },
+    {
+      "nome": "retomar volta a atender",
+      "ok": true,
+      "detalhe": "5.0 s"
+    },
+    {
+      "nome": "descarrega sozinho quando ocioso",
+      "ok": true,
+      "detalhe": "placa 1107 MiB"
+    },
+    {
+      "nome": "nenhum llama-server órfão depois de encerrar",
+      "ok": true
+    }
+  ]
+}

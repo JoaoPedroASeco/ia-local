@@ -1,0 +1,13 @@
+diff --git a/src/calc/priority.ts b/src/calc/priority.ts
+index 185423c..65cb98b 100644
+--- a/src/calc/priority.ts
++++ b/src/calc/priority.ts
+@@ -86,7 +86,7 @@ export function topPriorities(tasks: TaskForScore[], today: string, limit = 5):
+   return tasks
+     .filter((t) => (t.status === 'todo' || t.status === 'doing') && t.boardKind === 'kanban')
+     .map((t) => scoreTask(t, today))
+-    .sort((a, b) => a.score - b.score || a.id - b.id)
++    .sort((a, b) => b.score - a.score || a.id - b.id)
+     .slice(0, limit)
+ }
+ 

@@ -1,0 +1,49 @@
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index a02c8fd..f481e3e 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -173,7 +173,9 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+ 
+   const horizon = addDays(today, 10)
+   const billsNext10Days: Bill[] = active
+-    .filter((i) => i.kind === 'expense' && i.due_day !== null)
++    // Contas que vencem no mês: despesas (aluguel etc.) e parcelas de dívida. A parcela é o que se paga
++    // mensalmente, então é ela que entra na conta — não o saldo total da dívida.
++    .filter((i) => (i.kind === 'expense' || i.kind === 'debt') && i.due_day !== null)
+     .map((i) => {
+       const dueOn = nextDueDate(i.due_day ?? 1, today)
+       const amount = i.kind === 'debt' ? i.min_payment : i.amount
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..d33ed8e 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -51,6 +51,29 @@ test('finanças: caixa menor que as contas dos próximos 10 dias é aperto', ()
+   assert.equal(snap.billsNext10Days[0]?.daysLeft, 5)
+ })
+ 
++test('finanças: parcela de empréstimo que vence hoje também conta como aperto', () => {
++  // O caso do usuário: parcela de R$ 800 vence hoje, só há R$ 300 em caixa e o salário cai dia 25.
++  // O aluguel (expense) sempre dava aperto; a dívida (debt) antes ficava de fora e virava "folga".
++  const snap = financeSnapshot(
++    [
++      item({ kind: 'cash', amount: 300 }),
++      item({ kind: 'income', amount: 3_000, title: 'Salário', due_day: 25 }),
++      item({ id: 2, kind: 'debt', title: 'Empréstimo', amount: 8_000, monthly_rate: 2, min_payment: 800, due_day: 10 }),
++    ],
++    [],
++    TODAY, // 2026-12-10: a parcela vence hoje
++  )
++  assert.equal(snap.status, 'aperto')
++  // A parcela entra na janela (vence hoje, 0 dias restantes) e é contada pelo valor da parcela, não pelo saldo.
++  assert.equal(snap.billsNext10Days.length, 1)
++  assert.equal(snap.billsNext10Days[0]?.title, 'Empréstimo')
++  assert.equal(snap.billsNext10Days[0]?.amount, 800)
++  assert.equal(snap.billsNext10Days[0]?.daysLeft, 0)
++  assert.equal(snap.billsNext10Total, 800)
++  // R$ 300 em caixa + nenhuma renda nos próximos 10 dias (salário só dia 25) < R$ 800 da parcela.
++  assert.ok(snap.reasons.some((r) => r.includes('caixa não cobre')))
++})
++
+ test('finanças: gasto variável entra na conta e o caixa ganha prazo', () => {
+   // 20 dias de lançamentos: a partir de duas semanas o app projeta o mês
+   const txns = Array.from({ length: 20 }, (_, i) => ({ occurred_on: addDays(TODAY, -i), amount: 200, direction: 'out' as const }))

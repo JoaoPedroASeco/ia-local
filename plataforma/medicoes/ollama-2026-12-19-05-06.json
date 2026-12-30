@@ -1,0 +1,40 @@
+{
+  "quando": "2026-12-19T05:05:01.752Z",
+  "modeloOllama": "qwen3.5:9b",
+  "politica": {
+    "_leia": "O Ollama do gerenciador pessoal usa a mesma placa. ceder: quando o modelo dele entra na placa, a plataforma termina o que está fazendo, tira o modelo dela e segura os pedidos novos até ele sair; com pedido esperando e o Ollama quieto há quietoSegundos, pede a ele que solte o modelo ao terminar (keep_alive 0). ignorar: não olha o Ollama.",
+    "politica": "ceder",
+    "url": "http://127.0.0.1:11434",
+    "intervaloSegundos": 5,
+    "quietoSegundos": 45
+  },
+  "passos": {
+    "pedidoDeSaidaNoMeio": {
+      "respostaInteira": true,
+      "motivoDoFim": "length",
+      "tokensGerados": 400,
+      "continuouCarregadoDuranteAResposta": true,
+      "expiraAntes": "2026-12-19T02:10:12.1705922-03:00",
+      "expiraDepoisDoPedido": "2026-12-19T02:05:12.177578-03:00",
+      "saiuDepoisDaResposta": true,
+      "segundosEntrePedidoEFim": 6.8
+    },
+    "cedeu": {
+      "percebeuEmSegundos": 10.1,
+      "tirouOModeloEmSegundos": 11.3,
+      "picoDaPlacaMiB": 7516,
+      "ollamaTokensPorSegundo": 22.2,
+      "ollamaCargaSegundos": 8.7
+    },
+    "voltou": {
+      "status": 200,
+      "esperouSegundos": 59,
+      "pediuSaida": true,
+      "ollamaSaiu": true,
+      "texto": "Bem-vindo(a) de volta!"
+    }
+  },
+  "vramAntesMiB": 1107,
+  "vramComAPlataformaMiB": 6258,
+  "vramFinalMiB": 6123
+}

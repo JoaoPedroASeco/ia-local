@@ -1,0 +1,49 @@
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index a02c8fd..db846f2 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -173,7 +173,7 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+ 
+   const horizon = addDays(today, 10)
+   const billsNext10Days: Bill[] = active
+-    .filter((i) => i.kind === 'expense' && i.due_day !== null)
++    .filter((i) => ((i.kind === 'expense' || i.kind === 'debt') && i.due_day !== null))
+     .map((i) => {
+       const dueOn = nextDueDate(i.due_day ?? 1, today)
+       const amount = i.kind === 'debt' ? i.min_payment : i.amount
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..918b0eb 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -40,6 +40,31 @@ test('finanças: mês no positivo dá folga e não tem prazo de caixa', () => {
+   assert.equal(snap.runwayMonths, null)
+ })
+ 
++test('finanças: parcela de empréstimo vence nos próximos 10 dias conta no alerta de aperto', () => {
++  // Cenário do dono: R$ 300 em caixa, parcela de empréstimo de R$ 800 vencendo hoje,
++  // salário de R$ 6.000 só cai dia 25 (fora da janela de 10 dias).
++  // O app deve avisar que está no aperto, como faz com o aluguel.
++  const snap = financeSnapshot(
++    [
++      item({ kind: 'cash', amount: 300 }),
++      item({ kind: 'income', amount: 6_000, due_day: 25 }),
++      item({ kind: 'expense', amount: 1_800, title: 'Aluguel', due_day: 5 }), // já passou, não entra na janela
++      item({ id: 2, kind: 'debt', title: 'Empréstimo', amount: 8_000, monthly_rate: 3, min_payment: 800, due_day: 10 }),
++    ],
++    [],
++    TODAY,
++  )
++  assert.equal(snap.status, 'aperto')
++  assert.ok(
++    snap.billsNext10Days.some((b) => b.title === 'Empréstimo'),
++    'parcela de empréstimo deve aparecer em billsNext10Days',
++  )
++  assert.ok(
++    snap.reasons.some((r) => r.toLowerCase().includes('aperto') || r.toLowerCase().includes('cai') || r.toLowerCase().includes('cobrir')),
++    'deve avisar que o caixa não cobre as contas',
++  )
++})
++
+ test('finanças: caixa menor que as contas dos próximos 10 dias é aperto', () => {
+   const snap = financeSnapshot(
+     [item({ kind: 'cash', amount: 500 }), item({ kind: 'income', amount: 5_000 }), item({ kind: 'expense', amount: 1_800, title: 'Aluguel', due_day: 15 })],

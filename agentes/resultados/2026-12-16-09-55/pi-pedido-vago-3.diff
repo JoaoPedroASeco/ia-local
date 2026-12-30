@@ -1,0 +1,40 @@
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index a02c8fd..57eb18f 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -173,7 +173,7 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+ 
+   const horizon = addDays(today, 10)
+   const billsNext10Days: Bill[] = active
+-    .filter((i) => i.kind === 'expense' && i.due_day !== null)
++    .filter((i) => (i.kind === 'expense' || i.kind === 'debt') && i.due_day !== null)
+     .map((i) => {
+       const dueOn = nextDueDate(i.due_day ?? 1, today)
+       const amount = i.kind === 'debt' ? i.min_payment : i.amount
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..2ed17d4 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -40,6 +40,22 @@ test('finanças: mês no positivo dá folga e não tem prazo de caixa', () => {
+   assert.equal(snap.runwayMonths, null)
+ })
+ 
++test('finanças: parcela de empréstimo vencendo nos próximos 10 dias entra no aperto', () => {
++  // Empréstimo com parcela de R$ 800 vence dia 15; só R$ 300 em caixa; salário só cai dia 25 (fora da janela de 10 dias).
++  const snap = financeSnapshot(
++    [
++      item({ kind: 'cash', amount: 300 }),
++      item({ kind: 'income', amount: 5_000, title: 'Salário', due_day: 25 }),
++      item({ id: 2, kind: 'debt', title: 'Empréstimo', amount: 8_000, monthly_rate: 2, min_payment: 800, due_day: 15 }),
++    ],
++    [],
++    TODAY,
++  )
++  assert.equal(snap.status, 'aperto')
++  assert.equal(snap.billsNext10Days.some((b) => b.title === 'Empréstimo'), true, 'parcela do empréstimo deve aparecer nas contas')
++  assert.ok(snap.reasons.some((r) => r.includes('caixa não cobre')))
++})
++
+ test('finanças: caixa menor que as contas dos próximos 10 dias é aperto', () => {
+   const snap = financeSnapshot(
+     [item({ kind: 'cash', amount: 500 }), item({ kind: 'income', amount: 5_000 }), item({ kind: 'expense', amount: 1_800, title: 'Aluguel', due_day: 15 })],

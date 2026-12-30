@@ -1,0 +1,56 @@
+diff --git a/src/calc/priority.ts b/src/calc/priority.ts
+index 65cb98b..8a9c9cb 100644
+--- a/src/calc/priority.ts
++++ b/src/calc/priority.ts
+@@ -97,6 +97,7 @@ export interface Workload {
+   dueIn2DaysImportant: number
+   dueThisWeek: number
+   doneLast7: number
++  dueToday: number
+ }
+ 
+ export function workloadOf(
+@@ -104,7 +105,7 @@ export function workloadOf(
+   today: string,
+   sevenDaysAgoIso: string,
+ ): Workload {
+-  const result: Workload = { open: 0, overdue: 0, overdueImportant: 0, dueIn2DaysImportant: 0, dueThisWeek: 0, doneLast7: 0 }
++  const result: Workload = { open: 0, overdue: 0, overdueImportant: 0, dueIn2DaysImportant: 0, dueThisWeek: 0, doneLast7: 0, dueToday: 0 }
+   for (const task of tasks) {
+     if (task.boardKind !== 'kanban') continue
+     if (task.status === 'done' && task.done_at !== null && task.done_at >= sevenDaysAgoIso) result.doneLast7 += 1
+@@ -118,6 +119,7 @@ export function workloadOf(
+     }
+     if ((urgency === 'hoje' || urgency === 'ate_2_dias') && important) result.dueIn2DaysImportant += 1
+     if (urgency === 'hoje' || urgency === 'ate_2_dias' || urgency === 'esta_semana') result.dueThisWeek += 1
++    if (urgency === 'hoje') result.dueToday += 1
+   }
+   return result
+ }
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..3c54b13 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -141,6 +141,22 @@ test('carga e descanso: dia limpo é seguro; pendência importante pede foco; de
+   assert.equal(verdict.strained, true)
+ })
+ 
++test('carga: campo dueToday conta tarefas kanban todo/doing que vencem hoje', () => {
++  const wl = workloadOf(
++    [
++      { status: 'todo', due_date: '2026-12-10', importance: 2, done_at: null, boardKind: 'kanban' },
++      { status: 'doing', due_date: '2026-12-10', importance: 3, done_at: null, boardKind: 'kanban' },
++      { status: 'todo', due_date: '2026-12-11', importance: 1, done_at: null, boardKind: 'kanban' },
++      { status: 'todo', due_date: '2026-12-10', importance: 2, done_at: null, boardKind: 'checklist' },
++      { status: 'done', due_date: '2026-12-10', importance: 2, done_at: '2026-12-09', boardKind: 'kanban' },
++    ],
++    TODAY,
++    '2026-12-03T00:00:00Z',
++  )
++  assert.equal(wl.dueToday, 2)
++  assert.equal(wl.open, 3)
++})
++
+ test('probabilidade: sem histórico a faixa é larga; com histórico ela anda e estreita', () => {
+   const none = likelihoodBand(0, 0, 'trabalho')
+   assert.deepEqual([none.low, none.high], [30, 70])

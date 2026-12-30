@@ -1,0 +1,168 @@
+/*
+ * Biblioteca visual compartilhada: tokens.
+ *
+ * Fonte única em ia-local/ui/. O chat (ia-local/chat/web/ui/) e o assistente pessoal
+ * (ia-local-assistente/web/ui/) recebem uma cópia por `node ui/sincronizar.mjs`; não edite as cópias.
+ *
+ * Linguagem visual: a do iOS (cores de sistema, tipografia Dynamic Type, listas agrupadas,
+ * materiais translúcidos, áreas de toque de 44 pt), com o verde-azulado dos dois apps como cor de destaque.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Fundo: o "agrupado" do iOS (cinza claro com células brancas). */
+  --ui-fundo: #f2f2f7;
+  --ui-fundo-2: #ffffff;
+  --ui-fundo-3: #f2f2f7;
+  --ui-celula: #ffffff;
+  --ui-celula-tocada: #d1d1d6;
+  --ui-preenchimento: rgba(120, 120, 128, 0.12);
+  --ui-preenchimento-2: rgba(120, 120, 128, 0.16);
+  --ui-preenchimento-3: rgba(118, 118, 128, 0.24);
+
+  /* Texto (label / secondaryLabel / tertiaryLabel do iOS). */
+  --ui-texto: #000000;
+  --ui-texto-2: rgba(60, 60, 67, 0.62);
+  --ui-texto-3: rgba(60, 60, 67, 0.45);
+  --ui-separador: rgba(60, 60, 67, 0.24);
+  --ui-separador-opaco: #c6c6c8;
+
+  /* Destaque e estados. O destaque passa 4,5:1 como texto sobre o branco. */
+  --ui-destaque: #0a7d71;
+  --ui-destaque-forte: #075e55;
+  --ui-destaque-suave: rgba(10, 125, 113, 0.12);
+  --ui-sobre-destaque: #ffffff;
+  --ui-azul: #007aff;
+  --ui-verde: #248a3d;
+  --ui-laranja: #c93400;
+  --ui-amarelo: #a05a00;
+  --ui-vermelho: #d70015;
+  --ui-roxo: #8944ab;
+  --ui-rosa: #d30f45;
+  --ui-indigo: #3634a3;
+  --ui-cinza: #8e8e93;
+  /* Fundos de ícone (o quadradinho colorido dos Ajustes): cores cheias, texto branco. */
+  --ui-tile-azul: #007aff;
+  --ui-tile-verde: #34c759;
+  --ui-tile-laranja: #ff9500;
+  --ui-tile-vermelho: #ff3b30;
+  --ui-tile-roxo: #af52de;
+  --ui-tile-rosa: #ff2d55;
+  --ui-tile-indigo: #5856d6;
+  --ui-tile-teal: #0fa596;
+  --ui-tile-cinza: #8e8e93;
+  --ui-tile-amarelo: #ffcc00;
+
+  /* Materiais (barras translúcidas). */
+  --ui-material: rgba(249, 249, 249, 0.78);
+  --ui-material-grosso: rgba(255, 255, 255, 0.92);
+  --ui-desfoque: saturate(180%) blur(20px);
+
+  /* Sombras: discretas, como nos cartões do iOS. */
+  --ui-sombra-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --ui-sombra-2: 0 2px 8px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
+  --ui-sombra-folha: 0 -2px 24px rgba(0, 0, 0, 0.12);
+
+  /* Tipografia: San Francisco no iPhone e no Mac; Segoe UI Variable no Windows. */
+  --ui-fonte: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', sans-serif;
+  --ui-fonte-titulo: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', sans-serif;
+  --ui-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+  /* Escala do Dynamic Type (tamanho padrão). */
+  --ui-t-titulo-grande: 700 34px/41px var(--ui-fonte-titulo);
+  --ui-t-titulo-1: 700 28px/34px var(--ui-fonte-titulo);
+  --ui-t-titulo-2: 700 22px/28px var(--ui-fonte-titulo);
+  --ui-t-titulo-3: 600 20px/25px var(--ui-fonte-titulo);
+  --ui-t-destaque: 600 17px/22px var(--ui-fonte);
+  --ui-t-corpo: 400 17px/22px var(--ui-fonte);
+  --ui-t-chamada: 400 16px/21px var(--ui-fonte);
+  --ui-t-subtitulo: 400 15px/20px var(--ui-fonte);
+  --ui-t-nota: 400 13px/18px var(--ui-fonte);
+  --ui-t-legenda: 400 12px/16px var(--ui-fonte);
+  --ui-t-legenda-2: 400 11px/13px var(--ui-fonte);
+
+  /* Medidas. */
+  --ui-raio-celula: 12px;
+  --ui-raio-cartao: 16px;
+  --ui-raio-folha: 14px;
+  --ui-raio-campo: 10px;
+  --ui-raio-botao: 12px;
+  --ui-toque: 44px;
+  --ui-margem: 16px;
+  --ui-margem-lista: 20px;
+  --ui-altura-abas: 50px;
+  --ui-altura-barra: 44px;
+  --ui-largura-trilho: 76px;
+  --ui-seguro-topo: env(safe-area-inset-top, 0px);
+  --ui-seguro-baixo: env(safe-area-inset-bottom, 0px);
+  --ui-seguro-esq: env(safe-area-inset-left, 0px);
+  --ui-seguro-dir: env(safe-area-inset-right, 0px);
+
+  /* Movimento: a curva das folhas do iOS. */
+  --ui-curva: cubic-bezier(0.32, 0.72, 0, 1);
+  --ui-curva-saida: cubic-bezier(0.4, 0, 1, 1);
+  --ui-rapido: 160ms;
+  --ui-medio: 280ms;
+  --ui-lento: 420ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-fundo: #000000;
+    --ui-fundo-2: #1c1c1e;
+    --ui-fundo-3: #2c2c2e;
+    --ui-celula: #1c1c1e;
+    --ui-celula-tocada: #3a3a3c;
+    --ui-preenchimento: rgba(118, 118, 128, 0.24);
+    --ui-preenchimento-2: rgba(118, 118, 128, 0.32);
+    --ui-preenchimento-3: rgba(118, 118, 128, 0.36);
+
+    --ui-texto: #ffffff;
+    --ui-texto-2: rgba(235, 235, 245, 0.64);
+    --ui-texto-3: rgba(235, 235, 245, 0.42);
+    --ui-separador: rgba(84, 84, 88, 0.65);
+    --ui-separador-opaco: #38383a;
+
+    --ui-destaque: #40c8b4;
+    --ui-destaque-forte: #66d8c7;
+    --ui-destaque-suave: rgba(64, 200, 180, 0.18);
+    --ui-sobre-destaque: #00201c;
+    --ui-azul: #0a84ff;
+    --ui-verde: #30d158;
+    --ui-laranja: #ff9f0a;
+    --ui-amarelo: #ffd60a;
+    --ui-vermelho: #ff453a;
+    --ui-roxo: #bf5af2;
+    --ui-rosa: #ff375f;
+    --ui-indigo: #5e5ce6;
+    --ui-cinza: #98989d;
+    --ui-tile-azul: #0a84ff;
+    --ui-tile-verde: #30d158;
+    --ui-tile-laranja: #ff9f0a;
+    --ui-tile-vermelho: #ff453a;
+    --ui-tile-roxo: #bf5af2;
+    --ui-tile-rosa: #ff375f;
+    --ui-tile-indigo: #5e5ce6;
+    --ui-tile-teal: #2fbfae;
+    --ui-tile-cinza: #636366;
+    --ui-tile-amarelo: #ffd60a;
+
+    --ui-material: rgba(30, 30, 30, 0.72);
+    --ui-material-grosso: rgba(28, 28, 30, 0.92);
+
+    --ui-sombra-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --ui-sombra-2: 0 2px 8px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.45);
+    --ui-sombra-folha: 0 -2px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Telas grandes: um pouco mais compacto, como no macOS. */
+@media (min-width: 900px) {
+  :root {
+    --ui-t-corpo: 400 15px/21px var(--ui-fonte);
+    --ui-t-chamada: 400 15px/20px var(--ui-fonte);
+    --ui-t-subtitulo: 400 14px/19px var(--ui-fonte);
+    --ui-t-destaque: 600 15px/20px var(--ui-fonte);
+    --ui-t-titulo-grande: 700 30px/36px var(--ui-fonte-titulo);
+    --ui-toque: 36px;
+  }
+}

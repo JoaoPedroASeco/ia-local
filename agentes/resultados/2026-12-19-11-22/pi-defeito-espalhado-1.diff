@@ -1,0 +1,52 @@
+diff --git a/src/backup.ts b/src/backup.ts
+index c6e9554..d684194 100644
+--- a/src/backup.ts
++++ b/src/backup.ts
+@@ -219,7 +219,7 @@ async function copyToExtra(file: string, options: BackupOptions): Promise<Backup
+     }
+     return { path: target, ok: true, encrypted, detail: encrypted ? 'cifrada e conferida' : 'conferida' }
+   } catch (error) {
+-    fs.rmSync(target, { force: true })
++    try { fs.rmSync(target, { force: true }) } catch {}
+     return { path: target, ok: false, encrypted, detail: error instanceof Error ? error.message : String(error) }
+   }
+ }
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index ecf1a29..57eb18f 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -177,7 +177,7 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+     .map((i) => {
+       const dueOn = nextDueDate(i.due_day ?? 1, today)
+       const amount = i.kind === 'debt' ? i.min_payment : i.amount
+-      return { title: i.title, amount, dueOn, daysLeft: diffDays(dueOn, today) }
++      return { title: i.title, amount, dueOn, daysLeft: diffDays(today, dueOn) }
+     })
+     .filter((b) => b.dueOn <= horizon && b.amount > 0)
+     .sort((a, b) => a.dueOn.localeCompare(b.dueOn))
+diff --git a/src/calc/priority.ts b/src/calc/priority.ts
+index 0908da5..65cb98b 100644
+--- a/src/calc/priority.ts
++++ b/src/calc/priority.ts
+@@ -49,7 +49,7 @@ const DECLARED_FLOOR: Record<string, number> = { alta: 0.85, media: 0.5 }
+ 
+ export function urgencyOf(dueDate: string | null, today: string): { urgency: Urgency; daysLeft: number | null } {
+   if (!isDay(dueDate)) return { urgency: 'sem_prazo', daysLeft: null }
+-  const daysLeft = diffDays(dueDate, today)
++  const daysLeft = diffDays(today, dueDate)
+   if (daysLeft < 0) return { urgency: 'atrasada', daysLeft }
+   if (daysLeft === 0) return { urgency: 'hoje', daysLeft }
+   if (daysLeft <= 2) return { urgency: 'ate_2_dias', daysLeft }
+diff --git a/src/time.ts b/src/time.ts
+index ee74982..502f4f2 100644
+--- a/src/time.ts
++++ b/src/time.ts
+@@ -47,7 +47,7 @@ export function addDays(day: string, n: number): string {
+ 
+ /** Quantos dias de `from` até `to` (negativo se `to` já passou). */
+ export function diffDays(from: string, to: string): number {
+-  return Math.round((Date.parse(`${from}T00:00:00Z`) - Date.parse(`${to}T00:00:00Z`)) / DAY_MS)
++  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS)
+ }
+ 
+ /** 0 = domingo ... 6 = sábado. */

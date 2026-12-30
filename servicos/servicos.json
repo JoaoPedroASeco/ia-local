@@ -1,0 +1,43 @@
+{
+  "servicos": [
+    {
+      "nome": "plataforma",
+      "titulo": "Modelo de texto (plataforma, porta 8080)",
+      "pasta": "../plataforma",
+      "comando": "\"C:\\Program Files\\nodejs\\node.exe\" servico.mjs",
+      "porta": 8080,
+      "saude": "http://127.0.0.1:8080/vivo",
+      "manter": true
+    },
+    {
+      "nome": "chat-local",
+      "titulo": "Chat local e Estúdio",
+      "pasta": "../chat",
+      "comando": "\"C:\\Program Files\\nodejs\\node.exe\" servidor.mjs",
+      "porta": 4400,
+      "saude": "http://127.0.0.1:4400/api/estado",
+      "manter": true
+    },
+    {
+      "nome": "busca",
+      "titulo": "Busca na web para os agentes (porta 4410)",
+      "pasta": "../busca",
+      "comando": "\"C:\\Program Files\\nodejs\\node.exe\" servico.mjs",
+      "porta": 4410,
+      "saude": "http://127.0.0.1:4410/saude",
+      "manter": true
+    }
+  ],
+  "observados": [
+    {
+      "nome": "gerenciador",
+      "titulo": "Assistente pessoal, pelo vigia dele",
+      "saude": "http://127.0.0.1:4300/api/health"
+    },
+    {
+      "nome": "ollama",
+      "titulo": "Ollama, aberto com o Windows",
+      "saude": "http://127.0.0.1:11434/api/version"
+    }
+  ]
+}

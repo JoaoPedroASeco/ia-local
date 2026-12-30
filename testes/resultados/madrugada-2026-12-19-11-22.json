@@ -1,0 +1,26 @@
+{
+  "inicio": "2026-12-19T14:22:57.546Z",
+  "janela": [
+    0,
+    24
+  ],
+  "ociosoMin": 10,
+  "continuacaoDe": null,
+  "etapas": [
+    {
+      "id": "pi-caixa",
+      "titulo": "Pi na caixa de areia, prova difícil (1 rodada)",
+      "estado": "passou",
+      "inicio": "2026-12-19T14:22:57.722Z",
+      "ollamaAntes": [],
+      "codigo": 0,
+      "segundos": 1692,
+      "fim": "2026-12-19T14:51:09.381Z",
+      "ollamaDepois": [],
+      "log": "%REPO%\\testes\\resultados\\madrugada-2026-12-19-11-22-pi-caixa.log",
+      "obs": "  pedido-vago            Pi 1/1 253 s /   refatoracao            Pi 1/1 183 s /   recurso-agenda         Pi 1/1 371 s /   git-conflito           Pi 1/1 81 s",
+      "cauda": "Prova: 5 execuções (Pi 1.10.0), 5 tarefas × 1 rodadas, modelo qwen-local-35b, raciocínio off, limite 20 min. Saída em %REPO%\\agentes\\resultados\\2026-12-19-11-22\n 1/5 pi       defeito-espalhado      r1 PASSOU em 685 s, 246774 lidos / 11627 gerados\n 2/5 pi       pedido-vago            r1 PASSOU em 253 s, 21865 lidos / 3218 gerados\n 3/5 pi       refatoracao            r1 PASSOU em 183 s, 16174 lidos / 2133 gerados\n 4/5 pi       recurso-agenda         r1 PASSOU em 371 s, 25586 lidos / 9047 gerados\n 5/5 pi       git-conflito           r1 PASSOU em 81 s, 11022 lidos / 1920 gerados\n\nResumo por agente:\n  Pi         5/5 (com typecheck: 5/5), mediana de 253 s, 3218 tokens gerados e 21865 lidos por tarefa\n\nPor tarefa (passou/rodadas, mediana do tempo):\n  defeito-espalhado      Pi 1/1 685 s\n  pedido-vago            Pi 1/1 253 s\n  refatoracao            Pi 1/1 183 s\n  recurso-agenda         Pi 1/1 371 s\n  git-conflito           Pi 1/1 81 s\n"
+    }
+  ],
+  "fim": "2026-12-19T14:51:09.392Z"
+}

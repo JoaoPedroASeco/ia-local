@@ -1,0 +1,81 @@
+{
+  "motor": {
+    "ligado": false,
+    "nosso": false
+  },
+  "conjunto": "imagem",
+  "resultados": [
+    {
+      "quando": "2026-12-17T04:49:15.290Z",
+      "receita": "z-turbo",
+      "pedido": "retrato",
+      "ordem": 0,
+      "estado": "pronto",
+      "segundos": 69.062,
+      "esperaSegundos": 0.548,
+      "vramPicoMiB": 7202,
+      "arquivos": [
+        "t1/z-turbo_00001_.png"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "Close-up portrait photograph of a 70-year-old Brazilian woman at an open-air street market, natural morning light, real skin texture with wrinkles and pores, gentle smile, gray hair tied back, shot on 85mm f/1.8, shallow depth of field, blurred fruit stalls in the background, documentary photography",
+        "proporcao": "3:4"
+      }
+    },
+    {
+      "quando": "2026-12-17T04:49:33.338Z",
+      "receita": "z-turbo",
+      "pedido": "maos",
+      "ordem": 1,
+      "estado": "pronto",
+      "segundos": 16.828,
+      "esperaSegundos": 0.471,
+      "vramPicoMiB": 7327,
+      "arquivos": [
+        "t2/z-turbo_00001_.png"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "A barista pouring latte art into a ceramic cup, both hands clearly visible and in sharp focus, cozy coffee shop, soft window light, steam rising, wooden counter, candid documentary photo, 35mm",
+        "proporcao": "3:2"
+      }
+    },
+    {
+      "quando": "2026-12-17T04:49:49.389Z",
+      "receita": "z-turbo",
+      "pedido": "texto",
+      "ordem": 2,
+      "estado": "pronto",
+      "segundos": 13.635,
+      "esperaSegundos": 0.49,
+      "vramPicoMiB": 7288,
+      "arquivos": [
+        "t3/z-turbo_00001_.png"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "Minimalist music festival poster. Large bold white title text that reads \"NOITE LOCAL\" at the top, smaller text below that reads \"17 DEZ · 22H\". Dark blue background with glowing sound waves, clean modern typography",
+        "proporcao": "3:4"
+      }
+    },
+    {
+      "quando": "2026-12-17T04:50:05.446Z",
+      "receita": "z-turbo",
+      "pedido": "portugues",
+      "ordem": 3,
+      "estado": "pronto",
+      "segundos": 13.632,
+      "esperaSegundos": 0.519,
+      "vramPicoMiB": 7336,
+      "arquivos": [
+        "t4/z-turbo_00001_.png"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "Foto realista de um cachorro caramelo deitado na calçada de uma rua de paralelepípedos em Ouro Preto, fim de tarde, luz dourada, casas coloniais ao fundo",
+        "proporcao": "16:9"
+      }
+    }
+  ]
+}

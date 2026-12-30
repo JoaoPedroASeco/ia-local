@@ -1,0 +1,34 @@
+{
+  "motor": {
+    "ligado": true,
+    "versao": "0.49.0",
+    "dispositivo": "cuda:0 NVIDIA GeForce RTX 3060 : cudaMallocAsync",
+    "tipo": "cuda",
+    "vramLivre": 567476746,
+    "vramTotal": 8589410304,
+    "nosso": true
+  },
+  "conjunto": "video",
+  "resultados": [
+    {
+      "quando": "2026-12-17T05:14:37.060Z",
+      "receita": "wan22-5b",
+      "pedido": "rua",
+      "ordem": 0,
+      "estado": "pronto",
+      "segundos": 349.892,
+      "esperaSegundos": 0.89,
+      "vramPicoMiB": 7441,
+      "arquivos": [
+        "t24/wan22-5b_00001_.mp4"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "The camera slowly pushes forward along a rain-soaked city street at night, neon signs reflecting on the wet asphalt, light rain falling, a person with an umbrella walks away from the camera, cinematic, shallow depth of field",
+        "proporcao": "16:9",
+        "resolucao": "480p",
+        "duracao": 5
+      }
+    }
+  ]
+}

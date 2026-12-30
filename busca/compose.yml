@@ -1,0 +1,35 @@
+# SearXNG só para este PC. Suba pelo subir.ps1: ele gera o settings.yml (com a chave sorteada)
+# antes de chamar o Docker.
+
+name: busca-local
+
+services:
+  searxng:
+    # Tag fixa mais o digest: o conteúdo não muda sem alguém trocar esta linha.
+    image: docker.io/searxng/searxng:2026.12.16-8394d4f5b@sha256:dd79ab04f65f3a68b5fcf5530b6fb51958b2e1e965c9e771318571e600fcd5f2
+    container_name: searxng-local
+    restart: unless-stopped
+    # Só neste PC: sem o 127.0.0.1 o Docker publicaria em todas as interfaces.
+    ports:
+      - "127.0.0.1:8888:8080"
+    # Usuário searxng da imagem (uid 977), e não root; sem capacidades e com o sistema de arquivos
+    # só de leitura. O que ele grava fica no volume de cache e em /tmp.
+    user: "977:977"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - "${BUSCA_ESTADO:?suba pelo subir.ps1, que define a pasta do estado}/searxng:/etc/searxng:ro"
+      - cache:/var/cache/searxng
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "2"
+
+volumes:
+  cache:

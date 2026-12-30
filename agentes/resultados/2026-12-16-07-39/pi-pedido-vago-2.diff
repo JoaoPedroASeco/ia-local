@@ -1,0 +1,44 @@
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index a02c8fd..57eb18f 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -173,7 +173,7 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+ 
+   const horizon = addDays(today, 10)
+   const billsNext10Days: Bill[] = active
+-    .filter((i) => i.kind === 'expense' && i.due_day !== null)
++    .filter((i) => (i.kind === 'expense' || i.kind === 'debt') && i.due_day !== null)
+     .map((i) => {
+       const dueOn = nextDueDate(i.due_day ?? 1, today)
+       const amount = i.kind === 'debt' ? i.min_payment : i.amount
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..c5b024e 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -51,6 +51,26 @@ test('finanças: caixa menor que as contas dos próximos 10 dias é aperto', ()
+   assert.equal(snap.billsNext10Days[0]?.daysLeft, 5)
+ })
+ 
++test('finanças: parcela de empréstimo vencendo conta como conta para o aperto', () => {
++  // Cenário: caixa R$ 300, empréstimo (R$ 800) vence hoje, aluguel (R$ 1.200) vence dia 15,
++  // salário só cai dia 25. Sem a correção, a parcela de dívida não entrava em billsNext10Days
++  // e o app não detectava o aperto — dava "folga" por causa do monthlyNet positivo.
++  const snap = financeSnapshot(
++    [
++      item({ kind: 'cash', amount: 300 }),
++      item({ kind: 'income', amount: 5_000 }),
++      item({ kind: 'expense', amount: 1_200, title: 'Aluguel', due_day: 15 }),
++      item({ id: 2, kind: 'debt', title: 'Empréstimo', amount: 8_000, monthly_rate: 3, min_payment: 800, due_day: 10 }),
++    ],
++    [],
++    TODAY,
++  )
++  assert.equal(snap.status, 'aperto')
++  assert.equal(snap.billsNext10Days.length, 2)
++  assert.equal(snap.billsNext10Total, 2_000)
++  assert.ok(snap.billsNext10Days.some((b) => b.title === 'Empréstimo' && b.amount === 800))
++})
++
+ test('finanças: gasto variável entra na conta e o caixa ganha prazo', () => {
+   // 20 dias de lançamentos: a partir de duas semanas o app projeta o mês
+   const txns = Array.from({ length: 20 }, (_, i) => ({ occurred_on: addDays(TODAY, -i), amount: 200, direction: 'out' as const }))

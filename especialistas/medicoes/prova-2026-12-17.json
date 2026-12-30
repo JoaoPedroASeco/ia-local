@@ -1,0 +1,1229 @@
+{
+ "perfil": "codigo",
+ "rodadas": [
+  {
+   "quando": "2026-12-17T19:32:26.585Z",
+   "nota": "base: comeco de palavra, sem palavras vazias, OU, BM25 com titulo 4 / texto 1 / nome 2, vizinhos colados",
+   "busca": {
+    "plural": false,
+    "pesos": {
+     "secao": 4,
+     "texto": 1,
+     "nome": 2
+    },
+    "formato": 1,
+    "k": 6
+   },
+   "indice": {
+    "arquivos": 11,
+    "pedacos": 308,
+    "bytes": 1056768,
+    "indexacao": {
+     "perfil": "codigo",
+     "arquivos": 11,
+     "pedacos": 308,
+     "novos": 0,
+     "alterados": 0,
+     "removidos": 0,
+     "inalterados": 11,
+     "ignorados": [],
+     "ms": 6
+    }
+   },
+   "palavrasChave": {
+    "perguntas": 25,
+    "arquivo": {
+     "primeiro": 24,
+     "entre3": 24,
+     "entre6": 24
+    },
+    "resposta": {
+     "primeiro": 22,
+     "entre3": 24,
+     "entre6": 24
+    },
+    "msPorConsulta": 0.6
+   },
+   "perguntaInteira": {
+    "perguntas": 25,
+    "arquivo": {
+     "primeiro": 21,
+     "entre3": 22,
+     "entre6": 23
+    },
+    "resposta": {
+     "primeiro": 19,
+     "entre3": 21,
+     "entre6": 22
+    },
+    "msPorConsulta": 0.47
+   },
+   "perguntas": [
+    {
+     "pergunta": "Que erros o modelo de 9B costuma cometer na prova rápida?",
+     "consulta": "erros típicos 9B prova rápida",
+     "esperado": "ia-local/README.md",
+     "resposta": "CPF",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/README.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md"
+     ]
+    },
+    {
+     "pergunta": "Quais parâmetros o servidor.ps1 aceita?",
+     "consulta": "servidor.ps1 parâmetros modelo contexto porta",
+     "esperado": "ia-local/README.md",
+     "resposta": "-CpuMoe",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/README.md",
+      "ia-local/README.md",
+      "ia-local/agentes/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/README.md",
+      "ia-local/agentes/README.md"
+     ]
+    },
+    {
+     "pergunta": "Como retomo uma prova de agentes que foi interrompida?",
+     "consulta": "retomar prova interrompida bancada",
+     "esperado": "ia-local/agentes/README.md",
+     "resposta": "--continuar",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/agentes/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/agentes/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/servicos/README.md",
+      "reports/Plataforma de IA local escalável.md"
+     ]
+    },
+    {
+     "pergunta": "O que o Pi fez de errado na tarefa de probabilidade?",
+     "consulta": "Pi erro tarefa probabilidade",
+     "esperado": "ia-local/agentes/README.md",
+     "resposta": "prior",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/agentes/README.md",
+      "ia-local/agentes/README.md",
+      "ia-local/agentes/README.md",
+      "ia-local/agentes/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/README.md"
+     ]
+    },
+    {
+     "pergunta": "Como faço a prova esperar quando o cliente de um jogo está aberto?",
+     "consulta": "prova pausar cliente jogo aberto",
+     "esperado": "ia-local/agentes/README.md",
+     "resposta": "--pausar-tambem",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/agentes/README.md",
+      "ia-local/agentes/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/agentes/README.md",
+      "ia-local/plataforma/README.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Como funciona a lixeira do chat?",
+     "consulta": "chat lixeira apagar conversa",
+     "esperado": "ia-local/chat/README.md",
+     "resposta": "só a lixeira apaga de vez",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/chat/README.md",
+      "ia-local/chat/README.md",
+      "ia-local/chat/README.md",
+      "reports/IA local decisões e resultados.md",
+      "ia-local/chat/README.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Quantas aulas e semanas tem o plano de estudos?",
+     "consulta": "plano estudos aulas semanas módulos",
+     "esperado": "ia-local/chat/README.md",
+     "resposta": "15 semanas",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/chat/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Claude Code local com modelos abertos.md"
+     ]
+    },
+    {
+     "pergunta": "Como desligo na hora o acesso remoto do chat?",
+     "consulta": "desligar acesso remoto chat Tailscale",
+     "esperado": "ia-local/chat/README.md",
+     "resposta": "desliga o acesso remoto na hora",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/chat/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/IA local decisões e resultados.md",
+      "ia-local/chat/README.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "O que o trabalhos.mjs do Estúdio faz?",
+     "consulta": "trabalhos.mjs fila Estúdio",
+     "esperado": "ia-local/estudio/README.md",
+     "resposta": "A fila: a vez da placa",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Depois de enviar um pedido no Estúdio o formulário apaga. Como recupero?",
+     "consulta": "Estúdio formulário limpa recuperar pedido",
+     "esperado": "ia-local/estudio/README.md",
+     "resposta": "Reaproveitar o pedido",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/Imagem e vídeo locais 8 GB.md"
+     ]
+    },
+    {
+     "pergunta": "Como simulo o plano com uma placa de 16 GB?",
+     "consulta": "planejar simular placa 16 GB",
+     "esperado": "ia-local/plataforma/README.md",
+     "resposta": "--vram 16384",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2,
+     "primeiros": [
+      "ia-local/plataforma/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/plataforma/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md"
+     ]
+    },
+    {
+     "pergunta": "Quais rotas o serviço da plataforma tem para pausar e recarregar?",
+     "consulta": "rotas serviço plataforma pausar recarregar",
+     "esperado": "ia-local/plataforma/README.md",
+     "resposta": "/_plataforma/estado",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/plataforma/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/especialistas/README.md",
+      "ia-local/estudio/README.md"
+     ]
+    },
+    {
+     "pergunta": "Como reinicio o chat-local pelo serviço?",
+     "consulta": "reiniciar serviço chat-local",
+     "esperado": "ia-local/servicos/README.md",
+     "resposta": "reiniciar chat-local",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2,
+     "primeiros": [
+      "ia-local/servicos/README.md",
+      "ia-local/servicos/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/chat/README.md",
+      "ia-local/chat/README.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "Em que pasta do Agendador ficam as tarefas dos serviços?",
+     "consulta": "Agendador tarefas pasta serviços",
+     "esperado": "ia-local/servicos/README.md",
+     "resposta": "\\Locais\\",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/servicos/README.md",
+      "ia-local/servicos/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/plataforma/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/agentes/README.md"
+     ]
+    },
+    {
+     "pergunta": "Por que tenho de dobrar o sinal de porcentagem no comando de um serviço?",
+     "consulta": "sinal porcentagem comando serviço cmd",
+     "esperado": "ia-local/servicos/README.md",
+     "resposta": "%%",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/servicos/README.md",
+      "ia-local/servicos/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/chat/README.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "Quais APIs de busca na web têm plano grátis?",
+     "consulta": "APIs busca web plano grátis",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "resposta": "Tavily",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/chat/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/chat/README.md"
+     ]
+    },
+    {
+     "pergunta": "Quantos itens são necessários para provar um ganho de 10 pontos?",
+     "consulta": "itens necessários provar ganho 10 pontos",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "resposta": "155 itens",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Plataforma de IA local escalável.md"
+     ]
+    },
+    {
+     "pergunta": "Quais manuais oficiais de DAW dá para indexar?",
+     "consulta": "manuais oficiais DAW produção musical",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "resposta": "REAPER",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/especialistas/README.md",
+      "reports/Claude Code local com modelos abertos.md"
+     ]
+    },
+    {
+     "pergunta": "Qual é o hardware deste PC?",
+     "consulta": "hardware PC placa processador memória disco",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "resposta": "Ryzen 5 7600X",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/IA local decisões e resultados.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/plataforma/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/README.md",
+      "reports/Imagem e vídeo locais 8 GB.md"
+     ]
+    },
+    {
+     "pergunta": "Quanto espaço em disco o conjunto todo ocupa?",
+     "consulta": "espaço em disco ocupado tamanho pastas",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "resposta": "208 GB",
+     "posicaoDoArquivo": null,
+     "posicaoDaResposta": null,
+     "primeiros": [
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/especialistas/README.md",
+      "ia-local/estudio/README.md",
+      "ia-local/especialistas/README.md",
+      "ia-local/README.md",
+      "ia-local/especialistas/README.md"
+     ]
+    },
+    {
+     "pergunta": "Por que foi feito um chat próprio em vez de usar o Open WebUI?",
+     "consulta": "chat próprio interface pronta Open WebUI",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "resposta": "Não comparei com interfaces prontas",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/IA local decisões e resultados.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/README.md",
+      "ia-local/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "Por que o Whisper large-v3 ficou como padrão, e não o turbo?",
+     "consulta": "Whisper large-v3 turbo padrão transcrição",
+     "esperado": "reports/Imagem e vídeo locais 8 GB.md",
+     "resposta": "farroupilha",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "ia-local/estudio/README.md",
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/Imagem e vídeo locais 8 GB.md"
+     ]
+    },
+    {
+     "pergunta": "Quais são os candidatos para narração em português?",
+     "consulta": "narração português candidatos voz",
+     "esperado": "reports/Imagem e vídeo locais 8 GB.md",
+     "resposta": "três vozes pt-BR",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "ia-local/estudio/README.md",
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Por que não usar o modo router do llama-server?",
+     "consulta": "modo router llama-server problemas",
+     "esperado": "reports/Plataforma de IA local escalável.md",
+     "resposta": "158 MB",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "O que acontece com a VRAM quando o driver trava (TDR)?",
+     "consulta": "driver trava TDR VRAM",
+     "esperado": "reports/Plataforma de IA local escalável.md",
+     "resposta": "expurga todas as alocações",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/servicos/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md"
+     ]
+    }
+   ],
+   "perguntasInteiras": [
+    {
+     "consulta": "Que erros o modelo de 9B costuma cometer na prova rápida?",
+     "esperado": "ia-local/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quais parâmetros o servidor.ps1 aceita?",
+     "esperado": "ia-local/README.md",
+     "posicaoDoArquivo": 4,
+     "posicaoDaResposta": null
+    },
+    {
+     "consulta": "Como retomo uma prova de agentes que foi interrompida?",
+     "esperado": "ia-local/agentes/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "O que o Pi fez de errado na tarefa de probabilidade?",
+     "esperado": "ia-local/agentes/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como faço a prova esperar quando o cliente de um jogo está aberto?",
+     "esperado": "ia-local/agentes/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como funciona a lixeira do chat?",
+     "esperado": "ia-local/chat/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quantas aulas e semanas tem o plano de estudos?",
+     "esperado": "ia-local/chat/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como desligo na hora o acesso remoto do chat?",
+     "esperado": "ia-local/chat/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "O que o trabalhos.mjs do Estúdio faz?",
+     "esperado": "ia-local/estudio/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Depois de enviar um pedido no Estúdio o formulário apaga. Como recupero?",
+     "esperado": "ia-local/estudio/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como simulo o plano com uma placa de 16 GB?",
+     "esperado": "ia-local/plataforma/README.md",
+     "posicaoDoArquivo": null,
+     "posicaoDaResposta": null
+    },
+    {
+     "consulta": "Quais rotas o serviço da plataforma tem para pausar e recarregar?",
+     "esperado": "ia-local/plataforma/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como reinicio o chat-local pelo serviço?",
+     "esperado": "ia-local/servicos/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2
+    },
+    {
+     "consulta": "Em que pasta do Agendador ficam as tarefas dos serviços?",
+     "esperado": "ia-local/servicos/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Por que tenho de dobrar o sinal de porcentagem no comando de um serviço?",
+     "esperado": "ia-local/servicos/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quais APIs de busca na web têm plano grátis?",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quantos itens são necessários para provar um ganho de 10 pontos?",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quais manuais oficiais de DAW dá para indexar?",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 4
+    },
+    {
+     "consulta": "Qual é o hardware deste PC?",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "posicaoDoArquivo": null,
+     "posicaoDaResposta": null
+    },
+    {
+     "consulta": "Quanto espaço em disco o conjunto todo ocupa?",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "posicaoDoArquivo": 2,
+     "posicaoDaResposta": 2
+    },
+    {
+     "consulta": "Por que foi feito um chat próprio em vez de usar o Open WebUI?",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Por que o Whisper large-v3 ficou como padrão, e não o turbo?",
+     "esperado": "reports/Imagem e vídeo locais 8 GB.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quais são os candidatos para narração em português?",
+     "esperado": "reports/Imagem e vídeo locais 8 GB.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Por que não usar o modo router do llama-server?",
+     "esperado": "reports/Plataforma de IA local escalável.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "O que acontece com a VRAM quando o driver trava (TDR)?",
+     "esperado": "reports/Plataforma de IA local escalável.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    }
+   ]
+  },
+  {
+   "quando": "2026-12-17T19:32:26.744Z",
+   "nota": "a que ficou: a base mais plural e singular",
+   "busca": {
+    "plural": true,
+    "pesos": {
+     "secao": 4,
+     "texto": 1,
+     "nome": 2
+    },
+    "formato": 1,
+    "k": 6
+   },
+   "indice": {
+    "arquivos": 11,
+    "pedacos": 308,
+    "bytes": 1056768,
+    "indexacao": {
+     "perfil": "codigo",
+     "arquivos": 11,
+     "pedacos": 308,
+     "novos": 0,
+     "alterados": 0,
+     "removidos": 0,
+     "inalterados": 11,
+     "ignorados": [],
+     "ms": 6
+    }
+   },
+   "palavrasChave": {
+    "perguntas": 25,
+    "arquivo": {
+     "primeiro": 24,
+     "entre3": 25,
+     "entre6": 25
+    },
+    "resposta": {
+     "primeiro": 21,
+     "entre3": 25,
+     "entre6": 25
+    },
+    "msPorConsulta": 0.84
+   },
+   "perguntaInteira": {
+    "perguntas": 25,
+    "arquivo": {
+     "primeiro": 22,
+     "entre3": 23,
+     "entre6": 23
+    },
+    "resposta": {
+     "primeiro": 18,
+     "entre3": 22,
+     "entre6": 22
+    },
+    "msPorConsulta": 0.81
+   },
+   "perguntas": [
+    {
+     "pergunta": "Que erros o modelo de 9B costuma cometer na prova rápida?",
+     "consulta": "erros típicos 9B prova rápida",
+     "esperado": "ia-local/README.md",
+     "resposta": "CPF",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/README.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md"
+     ]
+    },
+    {
+     "pergunta": "Quais parâmetros o servidor.ps1 aceita?",
+     "consulta": "servidor.ps1 parâmetros modelo contexto porta",
+     "esperado": "ia-local/README.md",
+     "resposta": "-CpuMoe",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/README.md",
+      "ia-local/README.md",
+      "ia-local/README.md",
+      "ia-local/agentes/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/README.md"
+     ]
+    },
+    {
+     "pergunta": "Como retomo uma prova de agentes que foi interrompida?",
+     "consulta": "retomar prova interrompida bancada",
+     "esperado": "ia-local/agentes/README.md",
+     "resposta": "--continuar",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/agentes/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/agentes/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/servicos/README.md",
+      "reports/Plataforma de IA local escalável.md"
+     ]
+    },
+    {
+     "pergunta": "O que o Pi fez de errado na tarefa de probabilidade?",
+     "consulta": "Pi erro tarefa probabilidade",
+     "esperado": "ia-local/agentes/README.md",
+     "resposta": "prior",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/agentes/README.md",
+      "ia-local/agentes/README.md",
+      "ia-local/agentes/README.md",
+      "ia-local/agentes/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/README.md"
+     ]
+    },
+    {
+     "pergunta": "Como faço a prova esperar quando o cliente de um jogo está aberto?",
+     "consulta": "prova pausar cliente jogo aberto",
+     "esperado": "ia-local/agentes/README.md",
+     "resposta": "--pausar-tambem",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/agentes/README.md",
+      "ia-local/agentes/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/agentes/README.md",
+      "ia-local/plataforma/README.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Como funciona a lixeira do chat?",
+     "consulta": "chat lixeira apagar conversa",
+     "esperado": "ia-local/chat/README.md",
+     "resposta": "só a lixeira apaga de vez",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/chat/README.md",
+      "ia-local/chat/README.md",
+      "ia-local/chat/README.md",
+      "reports/IA local decisões e resultados.md",
+      "ia-local/chat/README.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Quantas aulas e semanas tem o plano de estudos?",
+     "consulta": "plano estudos aulas semanas módulos",
+     "esperado": "ia-local/chat/README.md",
+     "resposta": "15 semanas",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/chat/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md"
+     ]
+    },
+    {
+     "pergunta": "Como desligo na hora o acesso remoto do chat?",
+     "consulta": "desligar acesso remoto chat Tailscale",
+     "esperado": "ia-local/chat/README.md",
+     "resposta": "desliga o acesso remoto na hora",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/chat/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/IA local decisões e resultados.md",
+      "ia-local/chat/README.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "O que o trabalhos.mjs do Estúdio faz?",
+     "consulta": "trabalhos.mjs fila Estúdio",
+     "esperado": "ia-local/estudio/README.md",
+     "resposta": "A fila: a vez da placa",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2,
+     "primeiros": [
+      "ia-local/estudio/README.md",
+      "ia-local/estudio/README.md",
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Depois de enviar um pedido no Estúdio o formulário apaga. Como recupero?",
+     "consulta": "Estúdio formulário limpa recuperar pedido",
+     "esperado": "ia-local/estudio/README.md",
+     "resposta": "Reaproveitar o pedido",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/Imagem e vídeo locais 8 GB.md"
+     ]
+    },
+    {
+     "pergunta": "Como simulo o plano com uma placa de 16 GB?",
+     "consulta": "planejar simular placa 16 GB",
+     "esperado": "ia-local/plataforma/README.md",
+     "resposta": "--vram 16384",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2,
+     "primeiros": [
+      "ia-local/plataforma/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/plataforma/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md"
+     ]
+    },
+    {
+     "pergunta": "Quais rotas o serviço da plataforma tem para pausar e recarregar?",
+     "consulta": "rotas serviço plataforma pausar recarregar",
+     "esperado": "ia-local/plataforma/README.md",
+     "resposta": "/_plataforma/estado",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/plataforma/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/especialistas/README.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "Como reinicio o chat-local pelo serviço?",
+     "consulta": "reiniciar serviço chat-local",
+     "esperado": "ia-local/servicos/README.md",
+     "resposta": "reiniciar chat-local",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2,
+     "primeiros": [
+      "ia-local/servicos/README.md",
+      "ia-local/servicos/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/chat/README.md",
+      "ia-local/chat/README.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "Em que pasta do Agendador ficam as tarefas dos serviços?",
+     "consulta": "Agendador tarefas pasta serviços",
+     "esperado": "ia-local/servicos/README.md",
+     "resposta": "\\Locais\\",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/servicos/README.md",
+      "ia-local/servicos/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/plataforma/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Por que tenho de dobrar o sinal de porcentagem no comando de um serviço?",
+     "consulta": "sinal porcentagem comando serviço cmd",
+     "esperado": "ia-local/servicos/README.md",
+     "resposta": "%%",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "ia-local/servicos/README.md",
+      "ia-local/servicos/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/plataforma/README.md",
+      "ia-local/chat/README.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "Quais APIs de busca na web têm plano grátis?",
+     "consulta": "APIs busca web plano grátis",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "resposta": "Tavily",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/chat/README.md"
+     ]
+    },
+    {
+     "pergunta": "Quantos itens são necessários para provar um ganho de 10 pontos?",
+     "consulta": "itens necessários provar ganho 10 pontos",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "resposta": "155 itens",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Plataforma de IA local escalável.md"
+     ]
+    },
+    {
+     "pergunta": "Quais manuais oficiais de DAW dá para indexar?",
+     "consulta": "manuais oficiais DAW produção musical",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "resposta": "REAPER",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/especialistas/README.md",
+      "reports/Claude Code local com modelos abertos.md"
+     ]
+    },
+    {
+     "pergunta": "Qual é o hardware deste PC?",
+     "consulta": "hardware PC placa processador memória disco",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "resposta": "Ryzen 5 7600X",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/IA local decisões e resultados.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/plataforma/README.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/README.md",
+      "reports/Imagem e vídeo locais 8 GB.md"
+     ]
+    },
+    {
+     "pergunta": "Quanto espaço em disco o conjunto todo ocupa?",
+     "consulta": "espaço em disco ocupado tamanho pastas",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "resposta": "208 GB",
+     "posicaoDoArquivo": 2,
+     "posicaoDaResposta": 2,
+     "primeiros": [
+      "reports/Plataforma de IA local escalável.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "ia-local/agentes/README.md",
+      "ia-local/README.md",
+      "ia-local/especialistas/README.md"
+     ]
+    },
+    {
+     "pergunta": "Por que foi feito um chat próprio em vez de usar o Open WebUI?",
+     "consulta": "chat próprio interface pronta Open WebUI",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "resposta": "Não comparei com interfaces prontas",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/IA local decisões e resultados.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/README.md",
+      "ia-local/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "Por que o Whisper large-v3 ficou como padrão, e não o turbo?",
+     "consulta": "Whisper large-v3 turbo padrão transcrição",
+     "esperado": "reports/Imagem e vídeo locais 8 GB.md",
+     "resposta": "farroupilha",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "ia-local/estudio/README.md",
+      "ia-local/estudio/README.md",
+      "reports/IA local decisões e resultados.md",
+      "reports/Imagem e vídeo locais 8 GB.md"
+     ]
+    },
+    {
+     "pergunta": "Quais são os candidatos para narração em português?",
+     "consulta": "narração português candidatos voz",
+     "esperado": "reports/Imagem e vídeo locais 8 GB.md",
+     "resposta": "três vozes pt-BR",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "ia-local/estudio/README.md",
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "reports/Imagem e vídeo locais 8 GB.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/IA local decisões e resultados.md"
+     ]
+    },
+    {
+     "pergunta": "Por que não usar o modo router do llama-server?",
+     "consulta": "modo router llama-server problemas",
+     "esperado": "reports/Plataforma de IA local escalável.md",
+     "resposta": "158 MB",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "ia-local/plataforma/README.md"
+     ]
+    },
+    {
+     "pergunta": "O que acontece com a VRAM quando o driver trava (TDR)?",
+     "consulta": "driver trava TDR VRAM",
+     "esperado": "reports/Plataforma de IA local escalável.md",
+     "resposta": "expurga todas as alocações",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1,
+     "primeiros": [
+      "reports/Plataforma de IA local escalável.md",
+      "reports/Plataforma de IA local escalável.md",
+      "ia-local/servicos/README.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md",
+      "reports/Claude Code local com modelos abertos.md"
+     ]
+    }
+   ],
+   "perguntasInteiras": [
+    {
+     "consulta": "Que erros o modelo de 9B costuma cometer na prova rápida?",
+     "esperado": "ia-local/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quais parâmetros o servidor.ps1 aceita?",
+     "esperado": "ia-local/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": null
+    },
+    {
+     "consulta": "Como retomo uma prova de agentes que foi interrompida?",
+     "esperado": "ia-local/agentes/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "O que o Pi fez de errado na tarefa de probabilidade?",
+     "esperado": "ia-local/agentes/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como faço a prova esperar quando o cliente de um jogo está aberto?",
+     "esperado": "ia-local/agentes/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como funciona a lixeira do chat?",
+     "esperado": "ia-local/chat/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quantas aulas e semanas tem o plano de estudos?",
+     "esperado": "ia-local/chat/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como desligo na hora o acesso remoto do chat?",
+     "esperado": "ia-local/chat/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "O que o trabalhos.mjs do Estúdio faz?",
+     "esperado": "ia-local/estudio/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2
+    },
+    {
+     "consulta": "Depois de enviar um pedido no Estúdio o formulário apaga. Como recupero?",
+     "esperado": "ia-local/estudio/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como simulo o plano com uma placa de 16 GB?",
+     "esperado": "ia-local/plataforma/README.md",
+     "posicaoDoArquivo": null,
+     "posicaoDaResposta": null
+    },
+    {
+     "consulta": "Quais rotas o serviço da plataforma tem para pausar e recarregar?",
+     "esperado": "ia-local/plataforma/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Como reinicio o chat-local pelo serviço?",
+     "esperado": "ia-local/servicos/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2
+    },
+    {
+     "consulta": "Em que pasta do Agendador ficam as tarefas dos serviços?",
+     "esperado": "ia-local/servicos/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Por que tenho de dobrar o sinal de porcentagem no comando de um serviço?",
+     "esperado": "ia-local/servicos/README.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quais APIs de busca na web têm plano grátis?",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quantos itens são necessários para provar um ganho de 10 pontos?",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quais manuais oficiais de DAW dá para indexar?",
+     "esperado": "reports/Claude Code local com modelos abertos.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 2
+    },
+    {
+     "consulta": "Qual é o hardware deste PC?",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "posicaoDoArquivo": null,
+     "posicaoDaResposta": null
+    },
+    {
+     "consulta": "Quanto espaço em disco o conjunto todo ocupa?",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "posicaoDoArquivo": 2,
+     "posicaoDaResposta": 2
+    },
+    {
+     "consulta": "Por que foi feito um chat próprio em vez de usar o Open WebUI?",
+     "esperado": "reports/IA local decisões e resultados.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Por que o Whisper large-v3 ficou como padrão, e não o turbo?",
+     "esperado": "reports/Imagem e vídeo locais 8 GB.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Quais são os candidatos para narração em português?",
+     "esperado": "reports/Imagem e vídeo locais 8 GB.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "Por que não usar o modo router do llama-server?",
+     "esperado": "reports/Plataforma de IA local escalável.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    },
+    {
+     "consulta": "O que acontece com a VRAM quando o driver trava (TDR)?",
+     "esperado": "reports/Plataforma de IA local escalável.md",
+     "posicaoDoArquivo": 1,
+     "posicaoDaResposta": 1
+    }
+   ]
+  }
+ ]
+}

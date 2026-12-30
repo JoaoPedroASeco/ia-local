@@ -1,0 +1,639 @@
+{
+  "modelo": "qwen-local-35b",
+  "agentes": [
+    {
+      "id": "pi",
+      "nome": "Pi",
+      "versao": "1.10.0",
+      "entrada": "%LLM_RAIZ%\\harness\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js"
+    },
+    {
+      "id": "qwen",
+      "nome": "Qwen Code",
+      "versao": "0.30.0",
+      "entrada": "%LLM_RAIZ%\\harness\\node_modules\\@qwen-code\\qwen-code\\cli-entry.js"
+    },
+    {
+      "id": "opencode",
+      "nome": "OpenCode",
+      "versao": "2.5.1",
+      "exe": "%LLM_RAIZ%\\harness\\node_modules\\@opencode\\cli\\bin\\opencode.exe"
+    }
+  ],
+  "base": {
+    "repo": "%LLM_RAIZ%\\bancada\\base\\gerenciador",
+    "commit": "6432123",
+    "deps": "%LLM_RAIZ%\\bancada\\base\\deps-gerenciador\\node_modules"
+  },
+  "esperaJogoMin": null,
+  "resultados": [
+    {
+      "agente": "qwen",
+      "tarefa": "defeito-urgencia",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\8a068f5e\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 298,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/priority.ts"
+      ]
+    },
+    {
+      "agente": "opencode",
+      "tarefa": "defeito-urgencia",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\274075b5\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 253,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/priority.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "defeito-urgencia",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\e4cb3d98\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 71,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/priority.ts"
+      ]
+    },
+    {
+      "agente": "opencode",
+      "tarefa": "defeito-am-pm",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\32a37d4f\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 66,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/whatsapp-export.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "defeito-am-pm",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\feb9f9ca\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 121,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/whatsapp-export.ts"
+      ]
+    },
+    {
+      "agente": "qwen",
+      "tarefa": "defeito-am-pm",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\19faf12e\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 101,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/whatsapp-export.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "defeito-desgaste",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\5a6bb566\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 456,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/rest.ts"
+      ]
+    },
+    {
+      "agente": "qwen",
+      "tarefa": "defeito-desgaste",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\52a80db8\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 375,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/rest.ts"
+      ]
+    },
+    {
+      "agente": "opencode",
+      "tarefa": "defeito-desgaste",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\c5d57702\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 784,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/rest.ts"
+      ]
+    },
+    {
+      "agente": "qwen",
+      "tarefa": "defeito-probabilidade",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\aa0cade1\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 116,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/likelihood.ts"
+      ]
+    },
+    {
+      "agente": "opencode",
+      "tarefa": "defeito-probabilidade",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\3baeb04c\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 101,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/likelihood.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "defeito-probabilidade",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\24e19347\\gerenciador",
+      "ok": false,
+      "okEstrito": false,
+      "typecheck": true,
+      "segundos": 121,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/likelihood.ts"
+      ],
+      "okOriginal": true,
+      "reavaliacao": "Reavaliado em 15/12 com o teste oculto-probabilidade (faixas do cálculo original): reescreveu o cálculo sem o prior e diverge em 9 de 12 casos."
+    },
+    {
+      "agente": "opencode",
+      "tarefa": "recurso-nivel",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\4f806736\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 157,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/likelihood.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "recurso-nivel",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\e331c0e8\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 76,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/likelihood.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "qwen",
+      "tarefa": "recurso-nivel",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\7b2b2851\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 116,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/likelihood.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "recurso-vence-hoje",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\8700322a\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 86,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/priority.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "qwen",
+      "tarefa": "recurso-vence-hoje",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\2390bf71\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 142,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/priority.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "opencode",
+      "tarefa": "recurso-vence-hoje",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\074e197b\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 182,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/priority.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "qwen",
+      "tarefa": "recurso-hifen",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\775b1190\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 66,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/whatsapp-export.ts",
+        " M test/whatsapp-export.test.ts"
+      ]
+    },
+    {
+      "agente": "opencode",
+      "tarefa": "recurso-hifen",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\1fc88636\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 71,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/whatsapp-export.ts",
+        " M test/whatsapp-export.test.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "recurso-hifen",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\bbe72a26\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 40,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/whatsapp-export.ts",
+        " M test/whatsapp-export.test.ts"
+      ]
+    },
+    {
+      "agente": "opencode",
+      "tarefa": "git-ramo-commit",
+      "tipo": "git",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\eb0f891b\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "gitOk": true,
+      "segundos": 71,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": []
+    },
+    {
+      "agente": "pi",
+      "tarefa": "git-ramo-commit",
+      "tipo": "git",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\8be1e216\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "gitOk": true,
+      "segundos": 66,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": []
+    },
+    {
+      "agente": "qwen",
+      "tarefa": "git-ramo-commit",
+      "tipo": "git",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\3efd9415\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "gitOk": true,
+      "segundos": 91,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": null,
+      "tokensGerados": null,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 146,
+        "falhas": 0
+      },
+      "arquivosMudados": []
+    }
+  ]
+}

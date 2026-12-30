@@ -1,0 +1,130 @@
+{
+  "rotulo": "qwen3.5-9b",
+  "modelo": "qwen-local-9b",
+  "url": "http://127.0.0.1:8080/v1",
+  "pensar": false,
+  "inicio": "2026-12-15T20:53:53.374Z",
+  "codigo": [
+    {
+      "tarefa": "parseDuration",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Identifier 's' has already been declared",
+      "ms": 14372,
+      "tokens": 552,
+      "codigo": "/**\n * Converte uma string de duração (ex: \"1h30m15s\", \"45m\", \"90s\") para segundos.\n * Lança erro se a string estiver vazia, inválida ou tiver unidades repetidas.\n * \n * @param {string} s - A string de duração a ser parseada.\n * @returns {number} O total de segundos.\n * @throws {Error} Se a string for inválida.\n */\nfunction parseDuration(s) {\n  if (typeof s !== 'string' || s.trim() === '') {\n    throw new Error('Input deve ser uma string não vazia.');\n  }\n\n  // Regex para validar o formato esperado: sequência de partes como \"1h\", \"30m\", \"15s\"\n  // Permite que a string termine após 'h', 'm' ou 's' sem exigir que todas as três estejam presentes.\n  const regex = /^(?<h>\\d+h)?(?<m>\\d+m)?(?<s>\\d+s)?$/;\n  \n  const match = s.match(regex);\n  \n  if (!match) {\n    throw new Error('Formato de duração inválido.');\n  }\n\n  const { h, m, s } = match.groups;\n\n  // Verificação para garantir que não haja múltiplas ocorrências de mesma unidade\n  // (O regex acima já garante que cada grupo é no máximo uma vez, mas vamos checar se há\n  // partes vazias onde deveriam ter números, o que o regex já cobre ao exigir \\d+).\n  \n  // Se a string original não for exatamente a mesma do match, pode haver espaços ou caracteres extras\n  if (s !== match[0]) {\n    throw new Error('Caracteres inválidos na string.');\n  }\n\n  const hours = h ? parseInt(h, 10) : 0;\n  const minutes = m ? parseInt(m, 10) : 0;\n  const seconds = s ? parseInt(s, 10) : 0;\n\n  // Validação simples para garantir que os números extraídos são válidos (o regex já impede isso,\n  // mas é uma boa prática de defesa contra edge cases de parsing)\n  if (isNaN(hours) || isNaN(minutes) || isNaN(seconds)) {\n    throw new Error('Valores numéricos inválidos.');\n  }\n\n  return hours * 3600 + minutes * 60 + seconds;\n}\n"
+    },
+    {
+      "tarefa": "romanToInt",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 4410,
+      "tokens": 175,
+      "codigo": "function romanToInt(s) {\n  const romanMap = {\n    I: 1,\n    V: 5,\n    X: 10,\n    L: 50,\n    C: 100,\n    D: 500,\n    M: 1000\n  };\n\n  let total = 0;\n  let prevValue = 0;\n\n  for (let i = s.length - 1; i >= 0; i--) {\n    const currentValue = romanMap[s[i]];\n    if (currentValue < prevValue) {\n      total -= currentValue;\n    } else {\n      total += currentValue;\n    }\n    prevValue = currentValue;\n  }\n\n  return total;\n}\n"
+    },
+    {
+      "tarefa": "LRUCache",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 4716,
+      "tokens": 187,
+      "codigo": "class LRUCache {\n  constructor(capacidade) {\n    this.capacidade = capacidade;\n    this.cache = new Map();\n  }\n\n  get(chave) {\n    if (!this.cache.has(chave)) {\n      return -1;\n    }\n\n    const valor = this.cache.get(chave);\n    this.cache.delete(chave);\n    this.cache.set(chave, valor);\n\n    return valor;\n  }\n\n  put(chave, valor) {\n    if (this.cache.has(chave)) {\n      this.cache.delete(chave);\n    } else if (this.cache.size >= this.capacidade) {\n      const [chaveMaisAntiga] = this.cache.keys();\n      this.cache.delete(chaveMaisAntiga);\n    }\n\n    this.cache.set(chave, valor);\n  }\n}\n"
+    },
+    {
+      "tarefa": "flatten",
+      "passou": false,
+      "acertos": 1,
+      "total": 3,
+      "alvo": "function",
+      "ms": 5592,
+      "tokens": 222,
+      "codigo": "function flatten(obj) {\n  const result = {};\n\n  function traverse(current, path) {\n    if (current === null) {\n      result[path] = null;\n      return;\n    }\n\n    if (Array.isArray(current)) {\n      current.forEach((item, index) => {\n        const newPath = `${path}.${index}`;\n        traverse(item, newPath);\n      });\n    } else if (current !== null) {\n      const keys = Object.keys(current);\n      for (const key of keys) {\n        const value = current[key];\n        const newPath = `${path}.${key}`;\n        \n        if (value === null) {\n          result[newPath] = null;\n        } else if (value !== null && typeof value === 'object') {\n          traverse(value, newPath);\n        } else {\n          result[newPath] = value;\n        }\n      }\n    }\n  }\n\n  traverse(obj, '');\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "validaCPF",
+      "passou": false,
+      "acertos": 3,
+      "total": 6,
+      "alvo": "function",
+      "ms": 8265,
+      "tokens": 318,
+      "codigo": "function validaCPF(cpf) {\n  // Remove todas as não-numéricas\n  const numeros = cpf.replace(/\\D/g, '');\n\n  // Verifica se tem exatamente 9 dígitos\n  if (numeros.length !== 9) return false;\n\n  // Verifica sequências repetidas (ex: 111.111.111-11)\n  if (/(\\d)\\1{2}/.test(numeros)) return false;\n\n  // Função auxiliar para calcular o dígito verificador\n  const calcularDigito = (base) => {\n    let soma = 0;\n    for (let i = 0; i < base.length; i++) {\n      soma += base[i] * (base.length - i);\n    }\n    const resto = soma % 11;\n    return resto < 2 ? 0 : 11 - resto;\n  };\n\n  // Validação do 1º dígito\n  const digito1 = calcularDigito(numeros.slice(0, 9));\n  if (digito1 !== parseInt(numeros[9])) return false;\n\n  // Validação do 2º dígito\n  const digito2 = calcularDigito(numeros.slice(0, 10));\n  if (digito2 !== parseInt(numeros[10])) return false;\n\n  return true;\n}\n"
+    },
+    {
+      "tarefa": "mergeIntervals",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 3948,
+      "tokens": 156,
+      "codigo": "function mergeIntervals(lista) {\n  if (lista.length === 0) return [];\n\n  lista.sort((a, b) => a[0] - b[0]);\n\n  const fundidos = [lista[0]];\n\n  for (let i = 1; i < lista.length; i++) {\n    const atual = lista[i];\n    const ultimo = fundidos[fundidos.length - 1];\n\n    if (atual[0] <= ultimo[1]) {\n      ultimo[1] = Math.max(ultimo[1], atual[1]);\n    } else {\n      fundidos.push(atual);\n    }\n  }\n\n  return fundidos;\n}\n"
+    },
+    {
+      "tarefa": "compareSemver",
+      "passou": false,
+      "acertos": 3,
+      "total": 6,
+      "alvo": "function",
+      "ms": 11999,
+      "tokens": 469,
+      "codigo": "function compareSemver(a, b) {\n  const parse = (str) => {\n    const parts = str.split('-');\n    const core = parts[0];\n    const prerelease = parts[1] || '';\n    const metadata = parts.slice(2).join('-') || '';\n\n    if (metadata) return null; // Ignora metadados de build\n\n    const coreParts = core.split('.').map(Number);\n    const prereleaseParts = prerelease.split('.').map(part => {\n      if (/^\\d+$/.test(part)) return Number(part);\n      return null;\n    }).filter(Boolean);\n\n    return {\n      major: coreParts[0],\n      minor: coreParts[1],\n      patch: coreParts[2],\n      prerelease: prereleaseParts\n    };\n  };\n\n  const pa = parse(a);\n  const pb = parse(b);\n\n  if (!pa || !pb) return 0;\n\n  if (pa.major !== pb.major) return pa.major - pb.major;\n  if (pa.minor !== pb.minor) return pa.minor - pb.minor;\n  if (pa.patch !== pb.patch) return pa.patch - pb.patch;\n\n  if (!pa.prerelease.length && !pb.prerelease.length) return 0;\n  if (!pa.prerelease.length) return 1;\n  if (!pb.prerelease.length) return -1;\n\n  for (let i = 0; i < Math.max(pa.prerelease.length, pb.prerelease.length); i++) {\n    const paPart = pa.prerelease[i];\n    const pbPart = pb.prerelease[i];\n\n    if (paPart === pbPart) continue;\n\n    if (paPart === null) return -1;\n    if (pbPart === null) return 1;\n\n    if (!isNaN(paPart) && !isNaN(pbPart)) return paPart - pbPart;\n\n    return paPart.localeCompare(pbPart, undefined, { numeric: true });\n  }\n\n  return pa.prerelease.length - pb.prerelease.length;\n}\n"
+    },
+    {
+      "tarefa": "toposort",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "deps is not iterable",
+      "ms": 14229,
+      "tokens": 559,
+      "codigo": "function toposort(deps) {\n  const inDegree = new Map();\n  const adjacencyList = new Map();\n\n  // Inicializa o grafo com todos os nós (tarefas) encontrados\n  // Nota: A definição do problema diz {tarefa: [dependências]}.\n  // Isso significa que 'tarefa' depende de 'dependência'.\n  // A aresta deve ir de 'dependência' -> 'tarefa' para o topological sort funcionar corretamente.\n  \n  const allTasks = new Set();\n\n  for (const task of Object.keys(deps)) {\n    allTasks.add(task);\n    const dependencies = deps[task];\n    for (const dep of dependencies) {\n      allTasks.add(dep);\n    }\n  }\n\n  // Construção do grafo: dependência -> lista de tarefas que dependem dela\n  for (const task of allTasks) {\n    inDegree.set(task, 0);\n    adjacencyList.set(task, []);\n  }\n\n  for (const task of deps) {\n    const dependencies = deps[task];\n    for (const dep of dependencies) {\n      // Adiciona aresta do dependente para a dependência (dependência -> tarefa)\n      adjacencyList.get(dep).push(task);\n      inDegree.set(task, (inDegree.get(task) || 0) + 1);\n    }\n  }\n\n  // Filas de Kahn's Algorithm\n  const queue = [];\n  for (const [task, degree] of inDegree.entries()) {\n    if (degree === 0) {\n      queue.push(task);\n    }\n  }\n\n  const result = [];\n\n  while (queue.length > 0) {\n    // Ordenar a fila para garantir determinismo (opcional, mas bom para testes)\n    queue.sort();\n    const current = queue.shift();\n    result.push(current);\n\n    const dependents = adjacencyList.get(current);\n    for (const dependent of dependents) {\n      inDegree.set(dependent, (inDegree.get(dependent) || 0) - 1);\n      if (inDegree.get(dependent) === 0) {\n        queue.push(dependent);\n      }\n    }\n  }\n\n  // Verificação de ciclo: se o número de tarefas no resultado não for igual ao total de tarefas\n  if (result.length !== allTasks.size) {\n    throw new Error(\"Ciclo detectado no grafo de dependências.\");\n  }\n\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "parseCSVLine",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 6520,
+      "tokens": 257,
+      "codigo": "function parseCSVLine(linha) {\n    const campos = [];\n    let corrente = '';\n    let emCampoAspas = false;\n\n    for (let i = 0; i < linha.length; i++) {\n        const char = linha[i];\n\n        if (emCampoAspas) {\n            if (char === '\"') {\n                if (linha[i + 1] === '\"') {\n                    // Aspas escapadas: adiciona uma aspa simples e pula o próximo caractere\n                    corrente += '\"';\n                    i++;\n                } else {\n                    // Fim do campo entre aspas\n                    emCampoAspas = false;\n                }\n            } else {\n                corrente += char;\n            }\n        } else {\n            if (char === '\"') {\n                emCampoAspas = true;\n            } else if (char === ',') {\n                campos.push(corrente);\n                corrente = '';\n            } else {\n                corrente += char;\n            }\n        }\n    }\n\n    // Adiciona o último campo\n    campos.push(corrente);\n\n    return campos;\n}\n"
+    },
+    {
+      "tarefa": "formatBRL",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 4284,
+      "tokens": 166,
+      "codigo": "function formatBRL(valor) {\n  const sinal = valor < 0 ? '-' : '';\n  const absoluto = Math.abs(valor);\n  const arredondado = Math.round(absoluto * 100) / 100;\n  const inteira = Math.floor(arredondado);\n  const centavos = Math.round((arredondado - Math.floor(arredondado)) * 100)\n    .toString()\n    .padStart(2, '0');\n\n  const partesInteiro = inteira.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\n\n  return `${sinal}R$ ${partesInteiro},${centavos}`;\n}\n"
+    },
+    {
+      "tarefa": "wordWrap",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Unexpected end of input",
+      "ms": 52372,
+      "tokens": 2048,
+      "codigo": "```js\nfunction wordWrap(texto, largura) {\n  if (!texto || typeof texto !== 'string' || !largura || largura <= 0) {\n    return [];\n  }\n\n  const palavras = texto.trim().split(/\\s+/).filter(p => p);\n  if (palavras.length === 0) return [];\n\n  const linhas = [];\n  let linhaAtual = '';\n\n  for (const palavra of palavras) {\n    const palavraTamanho = palavra.length;\n    const linhaComNovaPalavra = linhaAtual + (linhaAtual ? ' ' : '') + palavra;\n    const novaTamanho = linhaComNovaPalavra.length;\n\n    if (novaTamanho <= largura) {\n      linhaAtual = linhaComNovaPalavra;\n    } else {\n      if (linhaAtual) {\n        linhas.push(linhaAtual);\n      }\n      // Se a palavra sozinha excede a largura, ela ainda entra na linha (regra: \"inteira\")\n      // Mas se a palavra sozinha for maior que largura, precisamos decidir se cortamos ou não.\n      // O enunciado diz: \"Uma palavra maior que a largura fica sozinha na sua linha, inteira.\"\n      // Isso implica que a linha pode conter uma palavra maior que largura?\n      // Geralmente, em word wrap, se a palavra > largura, ela quebra o limite, mas como deve ficar sozinha?\n      // Interpretação: A linha é limitada por largura, mas se a palavra for maior, ela ocupa a linha inteira\n      // mesmo excedendo? Ou a largura é um limite rígido e a palavra é cortada?\n      // O enunciado diz: \"sem cortar palavras\". Então se a palavra > largura, ela não pode ser colocada\n      // na linha se a largura for um limite rígido. Mas diz \"fica sozinha na sua linha, inteira\".\n      // Isso sugere que a linha pode ter tamanho > largura se a palavra for maior?\n      // Ou que a palavra é colocada e a linha termina, ignorando o limite para essa palavra específica?\n      // Vamos assumir que a largura é um limite máximo de caracteres por linha, exceto quando a palavra\n      // é maior que a largura, nesse caso ela é colocada sozinha e a linha tem tamanho da palavra.\n      // No entanto, se a palavra > largura, ela não cabe. A regra \"fica sozinha\" implica que ela é\n      // colocada na linha, mesmo excedendo? Ou que a linha é estendida?\n      // Vou seguir a lógica padrão: se a palavra + linha atual <= largura, adiciona.\n      // Se a palavra > largura, ela entra sozinha, mas a linha fica com tamanho da palavra (excedendo largura).\n      // Mas se a palavra > largura, ela não pode ser adicionada à linha atual (que está vazia ou não).\n      // Vamos tratar: se a palavra sozinha > largura, ela é adicionada como nova linha, mas a linha\n      // terá tamanho > largura. Isso viola \"no máximo largura\".\n      // Releia: \"quebra o texto em linhas de no máximo largura caracteres\".\n      // Então, se uma palavra > largura, ela não pode ser exibida sem cortar? Mas \"sem cortar palavras\".\n      // A única solução é que a palavra > largura é colocada sozinha, e a linha tem tamanho da palavra,\n      // ignorando o limite? Ou que a palavra é ignorada?\n      // O enunciado diz: \"Uma palavra maior que a largura fica sozinha na sua linha, inteira.\"\n      // Isso implica que ela é exibida, então a linha pode ter tamanho > largura nesse caso específico.\n      // Portanto, a lógica é:\n      // - Se palavra <= largura: tenta adicionar à linha atual se couber.\n      // - Se palavra > largura: adiciona sozinha, mesmo excedendo a largura.\n      // Mas isso contradiz \"linhas de no máximo largura\".\n      // Talvez a interpretação seja: a largura é o limite, mas se a palavra é maior, ela é exibida inteira\n      // e a linha tem tamanho da palavra, então a condição \"no máximo largura\" é relaxada para palavras grandes?\n      // Vou implementar: se a palavra > largura, ela é adicionada sozinha, e a linha terá tamanho da palavra.\n      // Se a palavra <= largura, segue a lógica normal.\n      \n      // No entanto, a condição \"no máximo largura\" deve ser respeitada. Se a palavra > largura, ela não pode\n      // ser colocada na linha se a largura for um limite rígido. Mas o enunciado diz ela fica sozinha.\n      // Vou assumir que a largura é um limite apenas para palavras que cabem. Se a palavra é maior, ela\n      // quebra a regra de largura e é exibida inteira.\n      \n      // Reavaliando: \"linhas de no máximo largura caracteres\". Isso é uma restrição.\n      // Se uma palavra > largura, ela não pode ser colocada sem cortar. Mas \"sem cortar palavras\".\n      // A única maneira é que a palavra > largura seja exibida inteira, então a linha terá tamanho > largura.\n      // Isso significa que a restrição \"no máximo largura\" não se aplica a palavras maiores que a largura.\n      // Vou seguir essa lógica.\n      \n      // Mas se a palavra > largura, ela entra sozinha. Então:\n      // Se linhaAtual está vazia e palavra > largura: adiciona palavra como nova linha.\n      // Se linhaAtual não está vazia e palavra > largura: adiciona palavra como nova linha (e a linha atual é finalizada).\n      // Mas se a palavra > largura, ela não pode ser adicionada à linha atual (óbvio, pois excede).\n      // Então, a lógica é:\n      // Se palavra + (linhaAtual ? ' ' : '') + palavra <= largura: adiciona à linha atual.\n      // Senão: finaliza linha atual (se não vazia) e inicia nova linha com a palavra atual.\n      // Mas se a palavra atual > largura, ela ainda entra na nova linha, mas a linha terá tamanho > largura.\n      // Isso viola \"no máximo largura\".\n      // Talvez a intenção seja que a palavra > largura não seja exibida? Mas o enunciado diz ela fica sozinha.\n      // Vou assumir que a largura é um limite, mas se a palavra é maior, ela é exibida inteira, e a linha\n      // tem tamanho da palavra. Então a restrição \"no máximo largura\" é apenas para palavras que cabem.\n      \n      // Vamos simplificar: \n      // - Se a palavra sozinha > largura, ela é adicionada sozinha, e a linha terá tamanho da palavra.\n      // - Caso contrário, segue a lógica normal de quebra.\n      \n      // Mas isso não respeita \"no máximo largura\". \n      // Outra interpretação: a largura é um limite, e se a palavra > largura, ela é cortada? Mas \"sem cortar\".\n      // A única solução consistente é: a palavra > largura é exibida inteira, e a linha tem tamanho da palavra,\n      // então a condição \"no máximo largura\" é ignorada para essa palavra.\n      \n      // Vou implementar:\n      // Se a palavra > largura, ela é adicionada sozinha, e a linha terá tamanho da palavra.\n      // Se a palavra <= largura, tenta adicionar à linha atual se couber.\n      \n      // Mas se a palavra > largura, ela entra sozinha. Então:\n      // Se linhaAtual está vazia e palavra > largura: adiciona palavra como nova linha.\n      // Se linhaAtual não está vazia e palavra > largura: adiciona palavra como nova linha (e a linha atual é finalizada).\n      // Mas se a palavra > largura, ela não pode ser adicionada à linha atual (óbvio).\n      \n      // Vamos fazer:\n      // Se palavra.length > largura:\n      //   Se linhaAtual não está vazia, adiciona linhaAtual às linhas.\n      //   Adiciona a palavra atual como nova linha (mesmo que exceda largura).\n      // Senão:\n      //   Se linhaAtual + ' ' + palavra <= largura:\n      //     Adiciona palavra à linhaAtual.\n      //   Senão:\n      //     Adiciona linhaAtual às linhas.\n      //     Inicia nova linha com a palavra atual.\n      \n      // Mas isso não resolve o caso da palavra > largura.\n      // Vou mudar a lógica: a largura é um limite, mas se a palavra é maior, ela é exibida inteira,\n      // então a linha pode ter tamanho > largura.\n      \n      // Implementação:\n      // Se palavra.length > largura:\n      //   Se linhaAtual não está vazia, adiciona linhaAtual.\n      //   Adiciona a palavra atual como nova linha.\n      //   LinhaAtual = palavra.\n      // Senão:\n      //   Se linhaAtual + ' ' + palavra.length <= largura:\n      //     linhaAtual += ' ' + palavra.\n      //"
+    },
+    {
+      "tarefa": "groupAnagrams",
+      "passou": true,
+      "acertos": 2,
+      "total": 2,
+      "alvo": "function",
+      "ms": 3697,
+      "tokens": 128,
+      "codigo": "function groupAnagrams(palavras) {\n  const grupos = new Map();\n\n  for (const palavra of palavras) {\n    const chave = palavra.split('').sort().join('');\n    if (!grupos.has(chave)) {\n      grupos.set(chave, []);\n    }\n    grupos.get(chave).push(palavra);\n  }\n\n  const resultado = Array.from(grupos.values());\n  resultado.sort((a, b) => a[0].localeCompare(b[0]));\n\n  return resultado.map(grupo => grupo.sort());\n}\n"
+    }
+  ],
+  "fim": "2026-12-15T20:56:07.795Z"
+}

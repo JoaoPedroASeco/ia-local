@@ -1,0 +1,55 @@
+diff --git a/src/calc/priority.ts b/src/calc/priority.ts
+index 65cb98b..8f8eaf8 100644
+--- a/src/calc/priority.ts
++++ b/src/calc/priority.ts
+@@ -94,6 +94,7 @@ export interface Workload {
+   open: number
+   overdue: number
+   overdueImportant: number
++  dueToday: number
+   dueIn2DaysImportant: number
+   dueThisWeek: number
+   doneLast7: number
+@@ -104,7 +105,7 @@ export function workloadOf(
+   today: string,
+   sevenDaysAgoIso: string,
+ ): Workload {
+-  const result: Workload = { open: 0, overdue: 0, overdueImportant: 0, dueIn2DaysImportant: 0, dueThisWeek: 0, doneLast7: 0 }
++  const result: Workload = { open: 0, overdue: 0, overdueImportant: 0, dueToday: 0, dueIn2DaysImportant: 0, dueThisWeek: 0, doneLast7: 0 }
+   for (const task of tasks) {
+     if (task.boardKind !== 'kanban') continue
+     if (task.status === 'done' && task.done_at !== null && task.done_at >= sevenDaysAgoIso) result.doneLast7 += 1
+@@ -116,6 +117,7 @@ export function workloadOf(
+       result.overdue += 1
+       if (important) result.overdueImportant += 1
+     }
++    if (urgency === 'hoje') result.dueToday += 1
+     if ((urgency === 'hoje' || urgency === 'ate_2_dias') && important) result.dueIn2DaysImportant += 1
+     if (urgency === 'hoje' || urgency === 'ate_2_dias' || urgency === 'esta_semana') result.dueThisWeek += 1
+   }
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..13fa44b 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -130,6 +130,21 @@ test('carga e descanso: dia limpo é seguro; pendência importante pede foco; de
+   )
+   assert.equal(busy.overdueImportant, 1)
+   assert.equal(busy.doneLast7, 1)
++
++  const dueToday = workloadOf(
++    [
++      { status: 'todo', due_date: TODAY, importance: 3, done_at: null, boardKind: 'kanban' },
++      { status: 'doing', due_date: TODAY, importance: 2, done_at: null, boardKind: 'kanban' },
++      { status: 'todo', due_date: TODAY, importance: 1, done_at: null, boardKind: 'kanban' },
++      { status: 'todo', due_date: '2026-12-09', importance: 3, done_at: null, boardKind: 'kanban' },
++      { status: 'done', due_date: TODAY, importance: 3, done_at: null, boardKind: 'kanban' },
++      { status: 'todo', due_date: TODAY, importance: 3, done_at: null, boardKind: 'checklist' },
++    ],
++    TODAY,
++    '2026-12-03T00:00:00Z',
++  )
++  assert.equal(dueToday.dueToday, 3)
++  assert.equal(dueToday.open, 4) // 3 vencendo hoje + 1 atrasada
+   assert.equal(restVerdict(busy, 'folga', []).level, 'foco')
+   const tired = [
+     { day: '2026-12-10', energy: 2, stress: 4, sleep_hours: 5 },

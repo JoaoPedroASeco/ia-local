@@ -1,0 +1,82 @@
+diff --git a/src/calc/debts.ts b/src/calc/debts.ts
+index 37dbf3b..abad128 100644
+--- a/src/calc/debts.ts
++++ b/src/calc/debts.ts
+@@ -1,4 +1,5 @@
+ import { brl, pl } from '../textrules.ts'
++import { round1, round2 } from './numbers.ts'
+ import { pickHighestRate, pickSmallestBalance, simulatePayoff } from './finance.ts'
+ import type { DebtState, FinanceItem, PayoffPlan } from './finance.ts'
+ 
+@@ -61,8 +62,6 @@ export interface DebtStrategy {
+ }
+ 
+ const HIGH_RATE = 5
+-const round2 = (n: number): number => Math.round(n * 100) / 100
+-const round1 = (n: number): number => Math.round(n * 10) / 10
+ const percent = (n: number): string => `${String(round1(n)).replace('.', ',')}%`
+ 
+ /** "2026-12-11" + 3 meses -> "2027-03". */
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index 57eb18f..f6e6cef 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -1,4 +1,5 @@
+ import { addDays, diffDays, isDay } from '../time.ts'
++import { round2 } from './numbers.ts'
+ 
+ /**
+  * Contas financeiras feitas por código, nunca pelo modelo.
+@@ -63,8 +64,6 @@ export interface FinanceSnapshot {
+   reasons: string[]
+ }
+ 
+-const round2 = (n: number): number => Math.round(n * 100) / 100
+-
+ function clampDay(year: number, month: number, day: number): string {
+   const last = new Date(Date.UTC(year, month, 0)).getUTCDate()
+   const d = Math.min(day, last)
+diff --git a/src/jobs/assessment.ts b/src/jobs/assessment.ts
+index 6280ac2..d84ec34 100644
+--- a/src/jobs/assessment.ts
++++ b/src/jobs/assessment.ts
+@@ -13,6 +13,7 @@ import type { OnboardingState } from '../memory/store.ts'
+ import { InputError, listTasks, recordLlmCall } from '../store.ts'
+ import { brl, clip } from '../textrules.ts'
+ import { diffDays, localDay, nextAnniversary } from '../time.ts'
++import { round1 } from '../calc/numbers.ts'
+ import { buildBriefingFacts } from './briefing.ts'
+ import { unverifiedAmounts } from './specialists.ts'
+ 
+@@ -115,10 +116,6 @@ export function unverifiedDayCounts(text: string, data: AreaData): string[] {
+   return out.slice(0, 5)
+ }
+ 
+-function round1(value: number): number {
+-  return Math.round(value * 10) / 10
+-}
+-
+ function dataFor(db: Db, scope: AssessScope, facts: BriefingFacts, state: OnboardingState): AreaData {
+   const today = facts.hoje
+   if (scope === 'pessoal') {
+diff --git a/src/jobs/evaluation.ts b/src/jobs/evaluation.ts
+index 896a931..4fe7a30 100644
+--- a/src/jobs/evaluation.ts
++++ b/src/jobs/evaluation.ts
+@@ -8,6 +8,7 @@ import type { EvalSynthesisInput, JudgeInput, LlmProvider, SpecialistReport } fr
+ import { InputError, recordLlmCall } from '../store.ts'
+ import { clip } from '../textrules.ts'
+ import { addDays, dayStartUtcIso, localDay } from '../time.ts'
++import { round1 } from '../calc/numbers.ts'
+ import type { BriefingContent } from './briefing.ts'
+ import type { ConsultAnswer } from './consult.ts'
+ import { SPECIALIST_LABEL } from './specialists.ts'
+@@ -123,7 +124,6 @@ export interface Evaluation {
+   content: EvalContent
+ }
+ 
+-const round1 = (n: number): number => Math.round(n * 10) / 10
+ const score = (n: unknown): number => Math.min(5, Math.max(1, Math.round(Number(n) || 1)))
+ 
+ /** Tudo o que dá para contar sem IA, entre o começo do primeiro dia e o fim do último. */
+src/calc/numbers.ts

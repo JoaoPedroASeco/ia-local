@@ -1,0 +1,8 @@
+{
+  "security": { "auth": { "selectedType": "openai" } },
+  "model": { "name": "{{MODELO}}" },
+  "general": { "enableAutoUpdate": false },
+  "privacy": { "usageStatisticsEnabled": false },
+  "telemetry": { "enabled": false },
+  "permissions": { "deny": ["web_fetch", "web_search", "image_gen"] }
+}

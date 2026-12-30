@@ -1,0 +1,4 @@
+# O contexto da imagem é esta pasta. Só entram o diretório imagem/ e o porteiro.
+*
+!imagem/
+!porteiro.mjs

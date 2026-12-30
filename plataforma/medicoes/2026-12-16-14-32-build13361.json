@@ -1,0 +1,577 @@
+{
+  "build": "b12977",
+  "resultados": [
+    {
+      "quando": "2026-12-16T14:34:35.179Z",
+      "nome": "build-b12977-a",
+      "args": [
+        "-c",
+        "65536",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "1",
+        "--moe-cache-mib",
+        "1536"
+      ],
+      "vramAntesMiB": 538,
+      "ollamaDurante": null,
+      "cargaSegundos": 3,
+      "vramCarregadoMiB": 5699,
+      "memoria": {
+        "privadaMiB": 6718,
+        "wsMiB": 4223,
+        "ramLivreMiB": 19420
+      },
+      "agente": {
+        "leituraFria": 1095.530287912033,
+        "lidosFrio": 32768,
+        "leituraIncremental": 894.1338412155948,
+        "lidosIncremental": 3014,
+        "cacheIncremental": 32768,
+        "geracao": 32.974702196412586,
+        "gerados": 256,
+        "segundos": 42
+      },
+      "geracaoNatural": {
+        "geracao": 34.5458055944806,
+        "geracao8k": 36.04491640539094,
+        "geracao24k": 33.0544421735143,
+        "gerados": 1966,
+        "pedidos": [
+          {
+            "prof": 8192,
+            "nome": "explicar",
+            "gerados": 186,
+            "ms": 4841.794,
+            "tgTs": 38.20897791190621,
+            "lidos": 8249,
+            "ppTs": 1220.0617855025187,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "teste",
+            "gerados": 400,
+            "ms": 11403.814,
+            "tgTs": 34.988294267163596,
+            "lidos": 38,
+            "ppTs": 93.34155394036458,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "json",
+            "gerados": 400,
+            "ms": 11063.692,
+            "tgTs": 36.063910672856764,
+            "lidos": 38,
+            "ppTs": 92.8153584993222,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "ferramenta",
+            "gerados": 37,
+            "ms": 1071.956,
+            "tgTs": 33.583467978163284,
+            "lidos": 8610,
+            "ppTs": 1186.6225057498132,
+            "fim": "tool_calls",
+            "ferramenta": "rodar_comando"
+          },
+          {
+            "prof": 24576,
+            "nome": "explicar",
+            "gerados": 218,
+            "ms": 6174.552,
+            "tgTs": 35.14425014154873,
+            "lidos": 18432,
+            "ppTs": 1222.0238775987152,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "teste",
+            "gerados": 267,
+            "ms": 8310.826,
+            "tgTs": 32.00644556870761,
+            "lidos": 38,
+            "ppTs": 91.71079242951544,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "json",
+            "gerados": 400,
+            "ms": 12265.156,
+            "tgTs": 32.531180198604886,
+            "lidos": 38,
+            "ppTs": 88.74855199730952,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "ferramenta",
+            "gerados": 58,
+            "ms": 1778.158,
+            "tgTs": 32.0556440991183,
+            "lidos": 18432,
+            "ppTs": 1206.844837349962,
+            "fim": "tool_calls",
+            "ferramenta": "rodar_comando"
+          }
+        ],
+        "segundos": 104
+      },
+      "vramPicoMiB": 5909,
+      "usoPlacaMiB": 5371,
+      "memoriaDepois": {
+        "privadaMiB": 8502,
+        "wsMiB": 18021,
+        "ramLivreMiB": 5671
+      }
+    },
+    {
+      "quando": "2026-12-16T14:36:46.828Z",
+      "nome": "build-b13361-a",
+      "args": [
+        "-c",
+        "65536",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "1",
+        "--moe-cache-mib",
+        "1536"
+      ],
+      "vramAntesMiB": 507,
+      "ollamaDurante": null,
+      "cargaSegundos": 4,
+      "vramCarregadoMiB": 5602,
+      "memoria": {
+        "privadaMiB": 6746,
+        "wsMiB": 14802,
+        "ramLivreMiB": 8725
+      },
+      "agente": {
+        "leituraFria": 1305.0135931614548,
+        "lidosFrio": 32768,
+        "leituraIncremental": 953.4746146083446,
+        "lidosIncremental": 3014,
+        "cacheIncremental": 32768,
+        "geracao": 35.08809106061392,
+        "gerados": 256,
+        "segundos": 36
+      },
+      "geracaoNatural": {
+        "geracao": 40.292403147783915,
+        "geracao8k": 41.596718887720655,
+        "geracao24k": 38.22719554519255,
+        "gerados": 1710,
+        "pedidos": [
+          {
+            "prof": 8192,
+            "nome": "explicar",
+            "gerados": 210,
+            "ms": 4750.232,
+            "tgTs": 43.997851052327555,
+            "lidos": 8249,
+            "ppTs": 1306.3991385905936,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "teste",
+            "gerados": 400,
+            "ms": 9878.076,
+            "tgTs": 40.39248128886638,
+            "lidos": 38,
+            "ppTs": 107.0142188102835,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "json",
+            "gerados": 400,
+            "ms": 9649.076,
+            "tgTs": 41.351109681382965,
+            "lidos": 38,
+            "ppTs": 111.61796109232863,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "ferramenta",
+            "gerados": 72,
+            "ms": 1734.283,
+            "tgTs": 40.93910855379428,
+            "lidos": 8610,
+            "ppTs": 1263.7163122732538,
+            "fim": "tool_calls",
+            "ferramenta": "rodar_comando"
+          },
+          {
+            "prof": 24576,
+            "nome": "explicar",
+            "gerados": 220,
+            "ms": 5440.401,
+            "tgTs": 40.254385660174684,
+            "lidos": 18432,
+            "ppTs": 1284.4191153228858,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "teste",
+            "gerados": 267,
+            "ms": 7282.677,
+            "tgTs": 36.52503056225066,
+            "lidos": 38,
+            "ppTs": 105.1801209571391,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "json",
+            "gerados": 83,
+            "ms": 2158.414,
+            "tgTs": 37.990858102291774,
+            "lidos": 38,
+            "ppTs": 108.42892198824403,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "ferramenta",
+            "gerados": 58,
+            "ms": 1546.603,
+            "tgTs": 36.85496536603123,
+            "lidos": 18432,
+            "ppTs": 1272.1554829093793,
+            "fim": "tool_calls",
+            "ferramenta": "rodar_comando"
+          }
+        ],
+        "segundos": 87
+      },
+      "vramPicoMiB": 5692,
+      "usoPlacaMiB": 5185,
+      "memoriaDepois": {
+        "privadaMiB": 8430,
+        "wsMiB": 18041,
+        "ramLivreMiB": 6391
+      }
+    },
+    {
+      "quando": "2026-12-16T14:38:58.503Z",
+      "nome": "build-b13361-b",
+      "args": [
+        "-c",
+        "65536",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "1",
+        "--moe-cache-mib",
+        "1536"
+      ],
+      "vramAntesMiB": 522,
+      "ollamaDurante": null,
+      "cargaSegundos": 4,
+      "vramCarregadoMiB": 5602,
+      "memoria": {
+        "privadaMiB": 6747,
+        "wsMiB": 14803,
+        "ramLivreMiB": 9635
+      },
+      "agente": {
+        "leituraFria": 1302.6825528634367,
+        "lidosFrio": 32768,
+        "leituraIncremental": 947.1777152401648,
+        "lidosIncremental": 3014,
+        "cacheIncremental": 32768,
+        "geracao": 35.195880950139724,
+        "gerados": 256,
+        "segundos": 36
+      },
+      "geracaoNatural": {
+        "geracao": 40.36957662772435,
+        "geracao8k": 41.69775050270453,
+        "geracao24k": 38.26937361140217,
+        "gerados": 1710,
+        "pedidos": [
+          {
+            "prof": 8192,
+            "nome": "explicar",
+            "gerados": 210,
+            "ms": 4727.774,
+            "tgTs": 44.20685083508645,
+            "lidos": 8249,
+            "ppTs": 1300.8082388832067,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "teste",
+            "gerados": 400,
+            "ms": 9858.143,
+            "tgTs": 40.47415420936783,
+            "lidos": 38,
+            "ppTs": 106.43542170834453,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "json",
+            "gerados": 400,
+            "ms": 9628.796,
+            "tgTs": 41.43820265794394,
+            "lidos": 38,
+            "ppTs": 112.04680017927487,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "ferramenta",
+            "gerados": 72,
+            "ms": 1733.929,
+            "tgTs": 40.9474667071143,
+            "lidos": 8610,
+            "ppTs": 1262.5012921942669,
+            "fim": "tool_calls",
+            "ferramenta": "rodar_comando"
+          },
+          {
+            "prof": 24576,
+            "nome": "explicar",
+            "gerados": 220,
+            "ms": 5435.694,
+            "tgTs": 40.28924365499603,
+            "lidos": 18432,
+            "ppTs": 1282.589316250884,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "teste",
+            "gerados": 267,
+            "ms": 7270.282,
+            "tgTs": 36.58730156546885,
+            "lidos": 38,
+            "ppTs": 104.64543098771517,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "json",
+            "gerados": 83,
+            "ms": 2161.746,
+            "tgTs": 37.93230101963876,
+            "lidos": 38,
+            "ppTs": 108.67637890305495,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "ferramenta",
+            "gerados": 58,
+            "ms": 1542.267,
+            "tgTs": 36.95858110171585,
+            "lidos": 18432,
+            "ppTs": 1273.1258278218884,
+            "fim": "tool_calls",
+            "ferramenta": "rodar_comando"
+          }
+        ],
+        "segundos": 87
+      },
+      "vramPicoMiB": 5691,
+      "usoPlacaMiB": 5169,
+      "memoriaDepois": {
+        "privadaMiB": 8430,
+        "wsMiB": 18041,
+        "ramLivreMiB": 6261
+      }
+    },
+    {
+      "quando": "2026-12-16T14:41:30.966Z",
+      "nome": "build-b12977-b",
+      "args": [
+        "-c",
+        "65536",
+        "-ngl",
+        "99",
+        "--n-cpu-moe",
+        "40",
+        "-ub",
+        "2048",
+        "-b",
+        "2048",
+        "-np",
+        "1",
+        "--moe-cache-mib",
+        "1536"
+      ],
+      "vramAntesMiB": 513,
+      "ollamaDurante": null,
+      "cargaSegundos": 3,
+      "vramCarregadoMiB": 5668,
+      "memoria": {
+        "privadaMiB": 6717,
+        "wsMiB": 4224,
+        "ramLivreMiB": 20150
+      },
+      "agente": {
+        "leituraFria": 1130.5297864479328,
+        "lidosFrio": 32768,
+        "leituraIncremental": 909.7113039929806,
+        "lidosIncremental": 3014,
+        "cacheIncremental": 32768,
+        "geracao": 33.2666174581643,
+        "gerados": 256,
+        "segundos": 40
+      },
+      "geracaoNatural": {
+        "geracao": 34.75983008348371,
+        "geracao8k": 36.094994404040946,
+        "geracao24k": 33.4187880922798,
+        "gerados": 1966,
+        "pedidos": [
+          {
+            "prof": 8192,
+            "nome": "explicar",
+            "gerados": 186,
+            "ms": 4838.704,
+            "tgTs": 38.23337819383042,
+            "lidos": 8249,
+            "ppTs": 1223.9375416467412,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "teste",
+            "gerados": 400,
+            "ms": 11367.46,
+            "tgTs": 35.100189488241,
+            "lidos": 38,
+            "ppTs": 93.78084896347482,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "json",
+            "gerados": 400,
+            "ms": 11063.984,
+            "tgTs": 36.06295887629628,
+            "lidos": 38,
+            "ppTs": 93.88627407379956,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 8192,
+            "nome": "ferramenta",
+            "gerados": 37,
+            "ms": 1071.732,
+            "tgTs": 33.59048717403231,
+            "lidos": 8610,
+            "ppTs": 1189.2214273668164,
+            "fim": "tool_calls",
+            "ferramenta": "rodar_comando"
+          },
+          {
+            "prof": 24576,
+            "nome": "explicar",
+            "gerados": 218,
+            "ms": 6170.984,
+            "tgTs": 35.164570188482095,
+            "lidos": 18432,
+            "ppTs": 1223.3083242706841,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "teste",
+            "gerados": 267,
+            "ms": 8289.782,
+            "tgTs": 32.08769543035029,
+            "lidos": 38,
+            "ppTs": 92.11763907339352,
+            "fim": "stop",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "json",
+            "gerados": 400,
+            "ms": 11947.569,
+            "tgTs": 33.395915102059675,
+            "lidos": 38,
+            "ppTs": 95.66559336584285,
+            "fim": "length",
+            "ferramenta": null
+          },
+          {
+            "prof": 24576,
+            "nome": "ferramenta",
+            "gerados": 58,
+            "ms": 1809.325,
+            "tgTs": 31.503461235543643,
+            "lidos": 18432,
+            "ppTs": 1174.4244606516834,
+            "fim": "tool_calls",
+            "ferramenta": "rodar_comando"
+          }
+        ],
+        "segundos": 104
+      },
+      "vramPicoMiB": 5908,
+      "usoPlacaMiB": 5395,
+      "memoriaDepois": {
+        "privadaMiB": 8505,
+        "wsMiB": 18026,
+        "ramLivreMiB": 6473
+      }
+    }
+  ]
+}

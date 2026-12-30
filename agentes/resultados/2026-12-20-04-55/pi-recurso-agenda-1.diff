@@ -1,0 +1,72 @@
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..32e9bc9 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -1,7 +1,9 @@
+ import assert from 'node:assert/strict'
+ import { test } from 'node:test'
+-import { financeSnapshot, nextDueDate } from '../src/calc/finance.ts'
++import { upcomingEvents } from '../src/calc/calendar.ts'
+ import type { FinanceItem } from '../src/calc/finance.ts'
++import type { TaskForScore } from '../src/calc/priority.ts'
++import { financeSnapshot, nextDueDate } from '../src/calc/finance.ts'
+ import { likelihoodBand } from '../src/calc/likelihood.ts'
+ import { scoreTask, topPriorities, workloadOf } from '../src/calc/priority.ts'
+ import { restVerdict } from '../src/calc/rest.ts'
+@@ -155,6 +157,55 @@ test('probabilidade: sem histórico a faixa é larga; com histórico ela anda e
+   assert.ok(perfect.high <= 90)
+ })
+ 
++test('agenda: contas, tarefas abertas e aniversários próximos, ordenados', () => {
++  const finance = [
++    item({ kind: 'income', amount: 5_000 }),
++    item({ kind: 'expense', amount: 200, title: 'Boleto Internet', due_day: 12 }),
++    item({ kind: 'expense', amount: 90, title: 'Telefone', due_day: 15 }),
++    item({ kind: 'expense', amount: 999, title: 'conta distante', due_day: 25 }),
++  ]
++  const base = { board: 'Trabalho', boardKind: 'kanban' as const, status: 'todo', importance: 2, goalTitle: null, goalWeight: null }
++  const tasks: TaskForScore[] = [
++    { ...base, id: 1, title: 'relatorio', due_date: '2026-12-11' },
++    { ...base, id: 2, title: 'relatorio duplicado', due_date: '2026-12-11' },
++    { ...base, id: 3, title: 'atrasada', due_date: '2026-12-08' },
++    { ...base, id: 4, title: 'longa', due_date: '2026-12-25' },
++    { ...base, id: 5, title: 'checklist', due_date: '2026-12-11', boardKind: 'checklist' as const },
++    { ...base, id: 6, title: 'concluida', due_date: '2026-12-11', status: 'done' },
++    { ...base, id: 7, title: 'sem prazo', due_date: null },
++  ]
++  const birthdays = [
++    { name: 'Mariana', monthDay: '12-12' },
++    { name: 'Carlos', monthDay: '01-05' },
++    { name: 'inválido', monthDay: '02-31' },
++  ]
++  const ev = upcomingEvents(finance, tasks, birthdays, TODAY)
++  // relatorio dia 11 (day 1); dia 12 boleto (conta) antes de Mariana (aniversário); telefone dia 15
++  // (day 5); conta distante (dia 25) e aniversários fora da janela de 7 dias ficam de fora.
++  assert.deepEqual(
++    ev.map((e) => `${e.daysLeft}:${e.kind}:${e.title}`),
++    [
++      '1:tarefa:relatorio',
++      '1:tarefa:relatorio duplicado',
++      '2:conta:Boleto Internet',
++      '2:aniversario:Mariana',
++      '5:conta:Telefone',
++    ],
++  )
++  assert.equal(ev[0]?.amount, null)
++  assert.equal(ev[1]?.amount, null)
++  assert.equal(ev[2]?.amount, 200)
++  assert.equal(ev[2]?.kind, 'conta')
++})
++
++test('agenda: 29/02 respeita a regra do ano bisexto', () => {
++  // 2028 é bisexto: 02-29 existe; janela de 365 dias cobre até fev/2028.
++  const ev = upcomingEvents([], [], [{ name: 'Bisexto', monthDay: '02-29' }], '2027-03-01', 365)
++  assert.deepEqual(ev.map((e) => e.title), ['Bisexto'])
++  assert.equal(ev[0]?.day, '2028-02-29')
++  assert.equal(ev[0]?.daysLeft, 365)
++})
++
+ test('regras de texto: prazo, board e dinheiro', () => {
+   assert.equal(guessDue('entrego amanhã cedo', TODAY), '2026-12-11')
+   assert.equal(guessDue('fica pra sexta', TODAY), '2026-12-11')
+src/calc/calendar.ts

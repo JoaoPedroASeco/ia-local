@@ -1,0 +1,47 @@
+{
+  "modelo": "qwen-local-35b",
+  "raciocinio": "off",
+  "conjunto": "dificil",
+  "repeticoes": 1,
+  "total": 5,
+  "config": {
+    "agentes": [
+      "pi"
+    ],
+    "conjunto": "dificil",
+    "tarefas": [
+      "defeito-espalhado",
+      "pedido-vago",
+      "refatoracao",
+      "recurso-agenda",
+      "git-conflito"
+    ],
+    "repeticoes": 1,
+    "modelo": "35b",
+    "raciocinio": "off",
+    "limiteMin": 20,
+    "servidor": "plataforma",
+    "porta": 8080,
+    "caixa": true,
+    "ub": 0,
+    "moeCacheMiB": 0,
+    "build": "",
+    "pausarTambem": [],
+    "inicio": "2026-12-19T07:07:11.794Z"
+  },
+  "agentes": [
+    {
+      "id": "pi",
+      "nome": "Pi",
+      "versao": "1.10.0",
+      "entrada": "%LLM_RAIZ%\\harness\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js"
+    }
+  ],
+  "base": {
+    "repo": "%LLM_RAIZ%\\bancada\\base\\gerenciador",
+    "commit": "6432123",
+    "deps": "%LLM_RAIZ%\\bancada\\base\\deps-gerenciador\\node_modules"
+  },
+  "esperaJogoMin": null,
+  "resultados": []
+}

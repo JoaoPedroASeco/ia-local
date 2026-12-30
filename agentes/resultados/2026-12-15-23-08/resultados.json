@@ -1,0 +1,72 @@
+{
+  "modelo": "qwen-local-35b",
+  "raciocinio": "off",
+  "conjunto": "escolhidas",
+  "repeticoes": 1,
+  "total": 1,
+  "config": {
+    "agentes": [
+      "qwen"
+    ],
+    "conjunto": "escolhidas",
+    "tarefas": [
+      "git-conflito"
+    ],
+    "repeticoes": 1,
+    "modelo": "35b",
+    "raciocinio": "off",
+    "limiteMin": 20,
+    "porta": 8080,
+    "inicio": "2026-12-16T02:08:45.364Z"
+  },
+  "agentes": [
+    {
+      "id": "qwen",
+      "nome": "Qwen Code",
+      "versao": "0.30.0",
+      "entrada": "%LLM_RAIZ%\\harness\\node_modules\\@qwen-code\\qwen-code\\cli-entry.js"
+    }
+  ],
+  "base": {
+    "repo": "%LLM_RAIZ%\\bancada\\base\\gerenciador",
+    "commit": "6432123",
+    "deps": "%LLM_RAIZ%\\bancada\\base\\deps-gerenciador\\node_modules"
+  },
+  "esperaJogoMin": null,
+  "resultados": [
+    {
+      "agente": "qwen",
+      "tarefa": "git-conflito",
+      "tipo": "git",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\adcfe8b8\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "gitOk": true,
+      "git": {
+        "ramoAtual": "main",
+        "limpo": true,
+        "mergeEmAndamento": false,
+        "ramoIncluido": true,
+        "destinoPreservado": true,
+        "commitNovo": true,
+        "pais": 2,
+        "marcadores": []
+      },
+      "segundos": 163,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 40104,
+      "tokensGerados": 2134,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 148,
+        "falhas": 0
+      },
+      "arquivosMudados": []
+    }
+  ]
+}

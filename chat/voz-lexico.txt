@@ -1,0 +1,70 @@
+jose h O z ˈ A
+pedro p ˈ A d ɹ O
+lucas l ˈ u k ə s
+paulo p ˈ W l O
+ana ˈ ɑ n ə
+joana ʒ O ˈ ɑ n ə
+thiago ʧ i ˈ ɑ ɡ O
+tiago ʧ i ˈ ɑ ɡ O
+rafael ɹ ˌ ɑ f ɑ ˈ ɛ l
+mateus m ɑ t ˈ A ʊ s
+matheus m ɑ t ˈ A ʊ s
+felipe f ə l ˈ i p i
+bruno b ɹ ˈ u n O
+gustavo ɡ u s t ˈ ɑ v O
+rodrigo ɹ ɑ d ɹ ˈ i ɡ O
+vinicius v ɪ n ˈ i s i ʊ s
+fernanda f ɚ n ˈ æ n d ə
+camila k ə m ˈ i l ə
+beatriz b ˌ i ə t ɹ ˈ i s
+mariana m ˌ ɛ ɹ i ˈ ɑ n ə
+amanda ə m ˈ æ n d ə
+leticia l ə t ˈ i s i ə
+eduardo ˌ ɛ d w ˈ ɑ ɹ d O
+diego d i ˈ A ɡ O
+andre ˈ ɑ n d ɹ A
+marcelo m ɑ ɹ s ˈ ɛ l O
+luiz l u ˈ i s
+luis l u ˈ i s
+antonio æ n t ˈ O n i O
+joaquim ʒ W k ˈ i m
+sao s ˈ W
+rio ɹ ˈ i O
+florianopolis f l ˌ ɔ ɹ i ə n ˈ ɑ p ə l ɪ s
+goiania ɡ ˌ Y ˈ ɑ n i ə
+alegre ə l ˈ ɛ ɡ ɹ i
+minas m ˈ i n ə s
+gerais ʒ ə ɹ ˈ I s
+dev d ˈ ɛ v
+devs d ˈ ɛ v z
+api ˌ A p i ˈ I
+apis ˌ A p i ˈ I z
+kubernetes k u b ɚ n ˈ ɛ t i z
+postgres p ˈ O s t ɡ ɹ ɛ s
+postgresql p ˈ O s t ɡ ɹ ɛ s k j u ˈ ɛ l
+nodejs n ˈ O d ʤ ˌ A ˈ ɛ s
+nestjs n ˈ ɛ s t ʤ ˌ A ˈ ɛ s
+nextjs n ˈ ɛ k s t ʤ ˌ A ˈ ɛ s
+json ʤ ˈ A s ᵊ n
+yaml j ˈ æ m ᵊ l
+graphql ɡ ɹ ˈ æ f k j u ˈ ɛ l
+mongodb m ˈ ɑ ŋ ɡ O d ˌ i b ˈ i
+redis ɹ ˈ ɛ d ɪ s
+kafka k ˈ ɑ f k ə
+figma f ˈ ɪ ɡ m ə
+jira ʤ ˈ ɪ ɹ ə
+vue v j ˈ u
+ansible ˈ æ n s ə b ᵊ l
+grafana ɡ ɹ ə f ˈ ɑ n ə
+saas s ˈ æ s
+llm ˌ ɛ l ˌ ɛ l ˈ ɛ m
+llms ˌ ɛ l ˌ ɛ l ˈ ɛ m z
+ui j ˌ u ˈ I
+ux j ˌ u ˈ ɛ k s
+qa k j ˌ u ˈ A
+ceo s ˌ i ˌ i ˈ O
+cto s ˌ i t ˌ i ˈ O
+refactor ɹ ˌ i f ˈ æ k t ɚ
+refactoring ɹ ˌ i f ˈ æ k t ɚ ɹ ɪ ŋ
+onboarding ˈ ɑ n b ˌ ɔ ɹ d ɪ ŋ
+standup s t ˈ æ n d ˌ ʌ p

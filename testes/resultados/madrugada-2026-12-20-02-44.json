@@ -1,0 +1,26 @@
+{
+  "inicio": "2026-12-20T05:44:41.628Z",
+  "janela": [
+    2,
+    7
+  ],
+  "ociosoMin": 20,
+  "continuacaoDe": null,
+  "etapas": [
+    {
+      "id": "cpushare",
+      "titulo": "Cache de especialistas: parte das faltas calculada no processador (cpu-share), ida e volta",
+      "estado": "passou",
+      "inicio": "2026-12-20T05:44:41.739Z",
+      "ollamaAntes": [],
+      "codigo": 0,
+      "segundos": 1103,
+      "fim": "2026-12-20T06:03:05.192Z",
+      "ollamaDepois": [],
+      "log": "%REPO%\\testes\\resultados\\madrugada-2026-12-20-02-44-cpushare.log",
+      "obs": "cpushare-0.33-b: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 0.33 /   lê 1634 frio / 1253 incremental, gera 36.8 t/sgeração natural 39.99 t/s (8k 42.11, 24k 38.20, 2198 tokens); placa +5363 MiB, RAM privada 7264 MiB / cpushare-0-b: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe",
+      "cauda": "8 configurações; resultado em %REPO%\\plataforma\\medicoes\\2026-12-20-05-44-cpushare.json\ncpushare-0-a: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 0\n  lê 1608 frio / 1243 incremental, gera 35.5 t/sgeração natural 38.94 t/s (8k 41.10, 24k 37.03, 2189 tokens); placa +5367 MiB, RAM privada 7259 MiB\ncpushare-0.33-a: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 0.33\n  lê 1561 frio / 812 incremental, gera 26.4 t/sgeração natural 31.33 t/s (8k 28.66, 24k 34.30, 2198 tokens); placa +5375 MiB, RAM privada 7265 MiB\ncpushare-0.66-a: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 0.66\n  lê 1630 frio / 1249 incremental, gera 37.4 t/sgeração natural 41.20 t/s (8k 43.45, 24k 39.22, 2193 tokens); placa +5361 MiB, RAM privada 7265 MiB\ncpushare-1-a: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 1\n  lê 1631 frio / 1231 incremental, gera 31.4 t/sgeração natural 35.41 t/s (8k 36.74, 24k 34.23, 2201 tokens); placa +5350 MiB, RAM privada 7266 MiB\ncpushare-1-b: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 1\n  lê 1633 frio / 1249 incremental, gera 32.2 t/sgeração natural 35.42 t/s (8k 36.78, 24k 34.21, 2201 tokens); placa +5349 MiB, RAM privada 7266 MiB\ncpushare-0.66-b: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 0.66\n  lê 1634 frio / 1250 incremental, gera 37.4 t/sgeração natural 41.29 t/s (8k 43.51, 24k 39.34, 2193 tokens); placa +5363 MiB, RAM privada 7266 MiB\ncpushare-0.33-b: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 0.33\n  lê 1634 frio / 1253 incremental, gera 36.8 t/sgeração natural 39.99 t/s (8k 42.11, 24k 38.20, 2198 tokens); placa +5363 MiB, RAM privada 7264 MiB\ncpushare-0-b: -c 65536 -ngl 99 --n-cpu-moe 40 -ub 4096 -b 4096 -np 1 --moe-cache-mib 1024 --moe-cache-cpu-share 0\n  lê 1629 frio / 1248 incremental, gera 35.6 t/sgeração natural 39.29 t/s (8k 41.29, 24k 37.51, 2189 tokens); placa +5357 MiB, RAM privada 7258 MiB\n"
+    }
+  ],
+  "fim": "2026-12-20T06:03:05.196Z"
+}

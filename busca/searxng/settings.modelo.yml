@@ -1,0 +1,42 @@
+# Configuração do SearXNG local. Este arquivo é o modelo versionado: o subir.ps1 copia para
+# %LLM_RAIZ%\busca\searxng\settings.yml e troca __CHAVE__ por uma chave sorteada, que nunca
+# entra no git nem aparece na tela.
+#
+# As opções foram conferidas no settings.yml padrão e no settings_defaults.py da própria imagem
+# searxng/searxng:2026.12.16-8394d4f5b. Ao trocar de versão, confira de novo.
+
+# Parte do padrão da imagem; aqui só entra o que muda.
+use_default_settings: true
+
+general:
+  instance_name: "SearXNG local"
+
+search:
+  # 0 sem filtro, 1 moderado, 2 rigoroso.
+  safe_search: 1
+  # Sem sugestão enquanto digita: nada sai do PC antes de a busca ser pedida.
+  autocomplete: ""
+  default_lang: "pt-BR"
+  # O formato json é o que o searx.mjs usa; sem ele o /search?format=json responde 403.
+  formats:
+    - html
+    - json
+
+server:
+  secret_key: "__CHAVE__"
+  # Limitador desligado: o contêiner só é alcançado de 127.0.0.1:8888 (ver compose.yml).
+  limiter: false
+  public_instance: false
+  image_proxy: false
+
+ui:
+  default_locale: "pt-BR"
+
+# Nesta versão só vêm ligados, para busca geral, o duckduckgo e o google cse. Medido neste PC em
+# 17/12/2026: o duckduckgo respondeu com CAPTCHA em todas as buscas, e bing e brave responderam.
+# Com os três a busca não depende de um buscador só. A lista é juntada à padrão pelo nome.
+engines:
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false

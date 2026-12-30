@@ -1,0 +1,40 @@
+{
+  "inicio": "2026-12-20T07:05:19.602Z",
+  "janela": [
+    2,
+    6
+  ],
+  "ociosoMin": 20,
+  "continuacaoDe": null,
+  "etapas": [
+    {
+      "id": "ornith-ajuste",
+      "titulo": "Ornith-1.5-35B-A3B Q3_K_M: ajuste medido",
+      "estado": "passou",
+      "inicio": "2026-12-20T07:24:20.857Z",
+      "ollamaAntes": [],
+      "codigo": 0,
+      "segundos": 1238,
+      "fim": "2026-12-20T07:45:01.195Z",
+      "ollamaDepois": [],
+      "log": "%REPO%\\testes\\resultados\\madrugada-2026-12-20-04-05-ornith-ajuste.log",
+      "obs": "  ctx 64k ub 2048 ncmoe 41 cache 2560: lê 898 t/s, gera 44.6 t/s, placa +5661 MiB — passa do orçamento /   refino de ctx 64k ub 2048: 7 camadas de especialistas na placa (camada = 367 MiB) /   ctx 64k ub 2048 ncmoe 34: lê 1014 t/s, gera 43.8 t/s, placa +5265 MiB / ornith-35b: escolhido ctx 64k ub 4096 ncmoe 41 cache 1536 (lê 1202, gera 43.0 t/s, placa +5",
+      "cauda": "ornith-35b: 3 configurações do plano; orçamento da placa 5632 MiB\n  ctx 64k ub 512 ncmoe 32: lê 565 t/s, gera 44.8 t/s, placa +5491 MiB (estimado 5463)\n  ctx 64k ub 1024 ncmoe 34: lê 839 t/s, gera 43.9 t/s, placa +4943 MiB (estimado 5308)\n  ctx 64k ub 2048 ncmoe 36: lê 987 t/s, gera 42.9 t/s, placa +4537 MiB (estimado 5574)\n  ctx 64k ub 4096: a estimativa disse que não cabe; medindo\n  ctx 64k ub 4096 ncmoe 41: lê 1227 t/s, gera 41.1 t/s, placa +3775 MiB\n  refino de ctx 64k ub 4096: tudo na RAM + cache de especialistas 1536 MiB (camada = 367 MiB)\n  ctx 64k ub 4096 ncmoe 41 cache 1536: lê 1202 t/s, gera 43.0 t/s, placa +5329 MiB\n  refino de ctx 64k ub 4096: 4 camadas de especialistas na placa (camada = 367 MiB)\n  ctx 64k ub 4096 ncmoe 37: lê 1241 t/s, gera 42.4 t/s, placa +4865 MiB\n  refino de ctx 64k ub 2048: tudo na RAM + cache de especialistas 2560 MiB (camada = 367 MiB)\n  ctx 64k ub 2048 ncmoe 41 cache 2560: lê 898 t/s, gera 44.6 t/s, placa +5661 MiB — passa do orçamento\n  refino de ctx 64k ub 2048: 7 camadas de especialistas na placa (camada = 367 MiB)\n  ctx 64k ub 2048 ncmoe 34: lê 1014 t/s, gera 43.8 t/s, placa +5265 MiB\nornith-35b: escolhido ctx 64k ub 4096 ncmoe 41 cache 1536 (lê 1202, gera 43.0 t/s, placa +5329 MiB)\n"
+    },
+    {
+      "id": "ornith",
+      "titulo": "Ornith-1.5-35B-A3B Q3_K_M: portão contra o modelo atual (velocidade e prova rápida)",
+      "estado": "passou",
+      "inicio": "2026-12-20T07:47:01.403Z",
+      "ollamaAntes": [],
+      "codigo": 0,
+      "segundos": 527,
+      "fim": "2026-12-20T07:55:48.628Z",
+      "ollamaDepois": [],
+      "log": "%REPO%\\testes\\resultados\\madrugada-2026-12-20-04-05-ornith.log",
+      "obs": "candidato-ornith-35b: velocidade (-c 65536 -ngl 99 -ub 4096 -b 4096 -np 1 --n-cpu-moe 41 --moe-cache-mib 1536)... / candidato-ornith-35b: lê 1175, gera 43.1 t/s; prova rápida... / candidato-ornith-35b: ferramentas 24/24, código 8/12 / NÃO PASSOU: código 8 contra 11",
+      "cauda": "atual-b13361: velocidade (-c 65536 -ngl 99 -ub 4096 -b 4096 -np 1 --n-cpu-moe 40 --moe-cache-mib 1024)...\natual-b13361: lê 1225, gera 39.2 t/s; prova rápida...\natual-b13361: ferramentas 24/24, código 11/12\ncandidato-ornith-35b: velocidade (-c 65536 -ngl 99 -ub 4096 -b 4096 -np 1 --n-cpu-moe 41 --moe-cache-mib 1536)...\ncandidato-ornith-35b: lê 1175, gera 43.1 t/s; prova rápida...\ncandidato-ornith-35b: ferramentas 24/24, código 8/12\n\nNÃO PASSOU: código 8 contra 11\n"
+    }
+  ],
+  "fim": "2026-12-20T07:55:48.630Z"
+}

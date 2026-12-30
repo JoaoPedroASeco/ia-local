@@ -1,0 +1,81 @@
+{
+  "motor": {
+    "ligado": false,
+    "nosso": false
+  },
+  "conjunto": "imagem",
+  "resultados": [
+    {
+      "quando": "2026-12-17T04:57:38.341Z",
+      "receita": "qwen21-turbo",
+      "pedido": "retrato",
+      "ordem": 0,
+      "estado": "pronto",
+      "segundos": 42.093,
+      "esperaSegundos": 2.634,
+      "vramPicoMiB": 7485,
+      "arquivos": [
+        "t10/qwen21-turbo_00001.png"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "Close-up portrait photograph of a 70-year-old Brazilian woman at an open-air street market, natural morning light, real skin texture with wrinkles and pores, gentle smile, gray hair tied back, shot on 85mm f/1.8, shallow depth of field, blurred fruit stalls in the background, documentary photography",
+        "proporcao": "3:4"
+      }
+    },
+    {
+      "quando": "2026-12-17T04:57:56.427Z",
+      "receita": "qwen21-turbo",
+      "pedido": "maos",
+      "ordem": 1,
+      "estado": "pronto",
+      "segundos": 17.46,
+      "esperaSegundos": 0.523,
+      "vramPicoMiB": 7489,
+      "arquivos": [
+        "t11/qwen21-turbo_00001.png"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "A barista pouring latte art into a ceramic cup, both hands clearly visible and in sharp focus, cozy coffee shop, soft window light, steam rising, wooden counter, candid documentary photo, 35mm",
+        "proporcao": "3:2"
+      }
+    },
+    {
+      "quando": "2026-12-17T04:58:12.465Z",
+      "receita": "qwen21-turbo",
+      "pedido": "texto",
+      "ordem": 2,
+      "estado": "pronto",
+      "segundos": 15.307,
+      "esperaSegundos": 0.577,
+      "vramPicoMiB": 7438,
+      "arquivos": [
+        "t12/qwen21-turbo_00001.png"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "Minimalist music festival poster. Large bold white title text that reads \"NOITE LOCAL\" at the top, smaller text below that reads \"17 DEZ · 22H\". Dark blue background with glowing sound waves, clean modern typography",
+        "proporcao": "3:4"
+      }
+    },
+    {
+      "quando": "2026-12-17T04:58:34.617Z",
+      "receita": "qwen21-turbo",
+      "pedido": "portugues",
+      "ordem": 3,
+      "estado": "pronto",
+      "segundos": 21.165,
+      "esperaSegundos": 0.52,
+      "vramPicoMiB": 7442,
+      "arquivos": [
+        "t13/qwen21-turbo_00001.png"
+      ],
+      "parametros": {
+        "semente": 20261217,
+        "prompt": "Foto realista de um cachorro caramelo deitado na calçada de uma rua de paralelepípedos em Ouro Preto, fim de tarde, luz dourada, casas coloniais ao fundo",
+        "proporcao": "16:9"
+      }
+    }
+  ]
+}

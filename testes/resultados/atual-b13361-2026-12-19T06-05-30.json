@@ -1,0 +1,300 @@
+{
+  "rotulo": "atual-b13361",
+  "modelo": "qwen-35b",
+  "url": "http://127.0.0.1:8098/v1",
+  "pensar": false,
+  "inicio": "2026-12-19T06:05:30.657Z",
+  "ferramentas": [
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 1988
+    },
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 657
+    },
+    {
+      "pedido": "Leia o arquivo src/index.ts",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"src/index.ts\"})",
+      "ms": 648
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 806
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 665
+    },
+    {
+      "pedido": "Rode os testes do projeto com npm test",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"npm test\"})",
+      "ms": 661
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"Node.js latest LTS version\"})",
+      "ms": 913
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"Node.js latest LTS version\"})",
+      "ms": 726
+    },
+    {
+      "pedido": "Pesquise na web qual é a versão LTS mais recente do Node.js",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "web_search({\"query\":\"Node.js latest LTS version\"})",
+      "ms": 719
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 1169
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 1001
+    },
+    {
+      "pedido": "Crie o arquivo notas.txt com o texto 'olá mundo'",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "write_file({\"path\":\"notas.txt\",\"content\":\"olá mundo\"})",
+      "ms": 992
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 838
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 688
+    },
+    {
+      "pedido": "Faça o commit com a mensagem 'corrige login'",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "git_commit({\"message\":\"corrige login\"})",
+      "ms": 687
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 1238
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 1057
+    },
+    {
+      "pedido": "Qual é a diferença entre let e const em JavaScript? Responda em uma frase.",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "respondeu direto",
+      "ms": 1040
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 828
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 677
+    },
+    {
+      "pedido": "Mostre o status do git",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "run_command({\"command\":\"git status\"})",
+      "ms": 671
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 1,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 781
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 2,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 635
+    },
+    {
+      "pedido": "Abra o package.json e me diga quais scripts existem",
+      "rodada": 3,
+      "ok": true,
+      "detalhe": "read_file({\"path\":\"package.json\"})",
+      "ms": 629
+    }
+  ],
+  "codigo": [
+    {
+      "tarefa": "parseDuration",
+      "passou": false,
+      "acertos": 0,
+      "total": 0,
+      "erro": "Unexpected end of input",
+      "ms": 49849,
+      "tokens": 2048,
+      "codigo": "```javascript\nfunction parseDuration(s) {\n  if (typeof s !== 'string' || s.length === 0) {\n    throw new Error('Invalid duration string');\n  }\n\n  const regex = /^(\\d+)h?(\\d+)m?(\\d+)s?$/;\n  const match = s.match(regex);\n\n  if (!match) {\n    throw new Error('Invalid duration string');\n  }\n\n  const hours = match[1] ? parseInt(match[1], 10) : 0;\n  const minutes = match[2] ? parseInt(match[2], 10) : 0;\n  const seconds = match[3] ? parseInt(match[3], 10) : 0;\n\n  // Check if any part was specified more than once or in wrong order\n  // The regex already ensures order h, m, s, but we need to ensure\n  // that if a part is present, it doesn't appear again.\n  // Actually, the regex structure handles the order and max once per type.\n  // However, we need to make sure that for example \"1h1h\" is rejected.\n  // The regex /^(\\d+)h?(\\d+)m?(\\d+)s?$/ would match \"1h1\" as 1h, 1m, 0s? No.\n  // Let's trace: \"1h1h\"\n  // match[1] = \"1\", then 'h', then match[2] expects digits for minutes. '1' is digit, 'h' is not 'm' or 's' or end.\n  // So \"1h1h\" would fail to match because after 'h', it expects optional digits for m, then optional 'm', then optional digits for s, then optional 's', then end.\n  // \"1h1h\": \n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"1\"\n  // m? expects 'm' or nothing. Next char is 'h'. So m? matches nothing.\n  // (\\d+) expects digits or nothing. Next char is 'h'. So (\\d+) matches nothing? No, (\\d+) is greedy but if it matches nothing, it's fine. But then s? matches nothing. Then $ expects end. But we have 'h' left. So it fails.\n  // So \"1h1h\" is rejected.\n  \n  // What about \"1x\"?\n  // (\\d+) matches \"1\"\n  // h? matches nothing (next is 'x')\n  // (\\d+) matches nothing (next is 'x')\n  // m? matches nothing\n  // (\\d+) matches nothing\n  // s? matches nothing\n  // $ expects end, but 'x' remains. Fails. Correct.\n  \n  // What about \"m5\"?\n  // (\\d+) expects digit. First char is 'm'. Fails. Correct.\n  \n  // What about \"1h30m15s\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ matches end. Correct.\n  \n  // What about \"45m\"?\n  // (\\d+) matches \"45\"\n  // h? matches nothing\n  // (\\d+) matches nothing? Wait. If h? matches nothing, then (\\d+) starts. But the string is \"45m\".\n  // If we don't match h, then we are at \"45m\".\n  // (\\d+) matches \"45\"\n  // m? matches \"m\"\n  // (\\d+) matches nothing\n  // s? matches nothing\n  // $ matches end. Correct.\n  \n  // What about \"2h\"?\n  // (\\d+) matches \"2\"\n  // h? matches \"h\"\n  // (\\d+) matches nothing\n  // m? matches nothing\n  // (\\d+) matches nothing\n  // s? matches nothing\n  // $ matches end. Correct.\n  \n  // What about \"90s\"?\n  // (\\d+) matches \"90\"\n  // h? matches nothing\n  // (\\d+) matches nothing\n  // m? matches nothing\n  // (\\d+) matches nothing\n  // s? matches \"s\"\n  // $ matches end. Correct.\n  \n  // What about \"1h30\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches nothing\n  // (\\d+) matches nothing\n  // s? matches nothing\n  // $ expects end. But we are at end? No, after \"30\" we are at end. Correct.\n  \n  // What about \"1h30m\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches nothing\n  // s? matches nothing\n  // $ matches end. Correct.\n  \n  // What about \"1h30m15\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches nothing\n  // $ matches end. Correct.\n  \n  // What about \"1h30m15s\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ matches end. Correct.\n  \n  // What about \"1h30m15s1\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ expects end. But '1' remains. Fails. Correct.\n  \n  // What about \"1h30m15s1s\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ expects end. But '1s' remains. Fails. Correct.\n  \n  // What about \"1h30m15s1m\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ expects end. But '1m' remains. Fails. Correct.\n  \n  // What about \"1h30m15s1h\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ expects end. But '1h' remains. Fails. Correct.\n  \n  // What about \"1h30m15s1h30m15s\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ expects end. But '1h30m15s' remains. Fails. Correct.\n  \n  // What about \"1h30m15s1h30m15s1\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ expects end. But '1h30m15s1' remains. Fails. Correct.\n  \n  // What about \"1h30m15s1h30m15s1s\"?\n  // (\\d+) matches \"1\"\n  // h? matches \"h\"\n  // (\\d+) matches \"30\"\n  // m? matches \"m\"\n  // (\\d+) matches \"15\"\n  // s? matches \"s\"\n  // $ expects end. But '1h30m15s1s' remains. Fails. Correct.\n  \n"
+    },
+    {
+      "tarefa": "romanToInt",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 4676,
+      "tokens": 184,
+      "codigo": "function romanToInt(s) {\n  const romanMap = {\n    I: 1,\n    V: 5,\n    X: 10,\n    L: 50,\n    C: 100,\n    D: 500,\n    M: 1000\n  };\n\n  let total = 0;\n  let prevValue = 0;\n\n  for (let i = s.length - 1; i >= 0; i--) {\n    const currentChar = s[i];\n    const currentValue = romanMap[currentChar];\n\n    if (currentValue < prevValue) {\n      total -= currentValue;\n    } else {\n      total += currentValue;\n    }\n\n    prevValue = currentValue;\n  }\n\n  return total;\n}\n"
+    },
+    {
+      "tarefa": "LRUCache",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 5934,
+      "tokens": 237,
+      "codigo": "class LRUCache {\n  constructor(capacidade) {\n    this.capacidade = capacidade;\n    this.mapa = new Map();\n  }\n\n  get(chave) {\n    if (!this.mapa.has(chave)) {\n      return -1;\n    }\n    // Move para o final (mais recente)\n    const valor = this.mapa.get(chave);\n    this.mapa.delete(chave);\n    this.mapa.set(chave, valor);\n    return valor;\n  }\n\n  put(chave, valor) {\n    if (this.mapa.has(chave)) {\n      // Atualiza o valor e move para o final\n      this.mapa.delete(chave);\n    } else if (this.mapa.size >= this.capacidade) {\n      // Remove o item menos recente (primeiro do Map)\n      const primeiraChave = this.mapa.keys().next().value;\n      this.mapa.delete(primeiraChave);\n    }\n    this.mapa.set(chave, valor);\n  }\n}\n"
+    },
+    {
+      "tarefa": "flatten",
+      "passou": true,
+      "acertos": 3,
+      "total": 3,
+      "alvo": "function",
+      "ms": 7407,
+      "tokens": 303,
+      "codigo": "function flatten(obj) {\n  const result = {};\n\n  function recurse(current, prefix = '') {\n    // Se for null ou não for um objeto/array, é um valor terminal\n    if (current === null || current === undefined) {\n      if (prefix !== '') {\n        result[prefix] = current;\n      }\n      return;\n    }\n\n    if (Array.isArray(current)) {\n      if (current.length === 0) {\n        return; // Arrays vazios somem\n      }\n      current.forEach((item, index) => {\n        const newKey = prefix === '' ? `${index}` : `${prefix}.${index}`;\n        recurse(item, newKey);\n      });\n    } else if (typeof current === 'object') {\n      const keys = Object.keys(current);\n      if (keys.length === 0) {\n        return; // Objetos vazios somem\n      }\n      keys.forEach(key => {\n        const newKey = prefix === '' ? key : `${prefix}.${key}`;\n        recurse(current[key], newKey);\n      });\n    } else {\n      // Valores primitivos (string, number, boolean, symbol, bigint)\n      if (prefix !== '') {\n        result[prefix] = current;\n      }\n    }\n  }\n\n  recurse(obj);\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "validaCPF",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 8395,
+      "tokens": 337,
+      "codigo": "function validaCPF(cpf) {\n    if (typeof cpf !== 'string') return false;\n\n    // Remove caracteres não numéricos\n    const cleanedCPF = cpf.replace(/\\D/g, '');\n\n    // Verifica se tem 11 dígitos\n    if (cleanedCPF.length !== 11) return false;\n\n    // Verifica se é uma sequência de dígitos repetidos\n    if (/^(\\d)\\1{10}$/.test(cleanedCPF)) return false;\n\n    // Calcula o primeiro dígito verificador\n    let sum = 0;\n    for (let i = 0; i < 9; i++) {\n        sum += parseInt(cleanedCPF.charAt(i)) * (10 - i);\n    }\n    let remainder = (sum * 10) % 11;\n    if (remainder === 10) remainder = 0;\n    if (remainder !== parseInt(cleanedCPF.charAt(9))) return false;\n\n    // Calcula o segundo dígito verificador\n    sum = 0;\n    for (let i = 0; i < 10; i++) {\n        sum += parseInt(cleanedCPF.charAt(i)) * (11 - i);\n    }\n    remainder = (sum * 10) % 11;\n    if (remainder === 10) remainder = 0;\n    if (remainder !== parseInt(cleanedCPF.charAt(10))) return false;\n\n    return true;\n}\n"
+    },
+    {
+      "tarefa": "mergeIntervals",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 5611,
+      "tokens": 221,
+      "codigo": "function mergeIntervals(lista) {\n  if (lista.length === 0) return [];\n\n  // Ordenar os intervalos com base no início\n  const sorted = lista.slice().sort((a, b) => a[0] - b[0]);\n\n  const merged = [sorted[0]];\n\n  for (let i = 1; i < sorted.length; i++) {\n    const lastMerged = merged[merged.length - 1];\n    const current = sorted[i];\n\n    // Se o intervalo atual se sobrepõe ou toca o último intervalo fundido\n    if (current[0] <= lastMerged[1]) {\n      // Fundir: atualizar o fim do último intervalo fundido\n      lastMerged[1] = Math.max(lastMerged[1], current[1]);\n    } else {\n      // Caso contrário, adicionar o intervalo atual como novo intervalo fundido\n      merged.push(current);\n    }\n  }\n\n  return merged;\n}\n"
+    },
+    {
+      "tarefa": "compareSemver",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 19033,
+      "tokens": 765,
+      "codigo": "function compareSemver(a, b) {\n  // Split into main version and metadata\n  const splitA = a.split('+', 2);\n  const splitB = b.split('+', 2);\n  const mainA = splitA[0];\n  const mainB = splitB[0];\n  \n  // If main versions are identical, return 0 (metadata is ignored)\n  if (mainA === mainB) {\n    return 0;\n  }\n\n  // Parse main version parts: major.minor.patch-pre\n  const parseVersion = (v) => {\n    const parts = v.split('-');\n    const versionParts = parts[0].split('.').map(Number);\n    const preRelease = parts.length > 1 ? parts[1].split('.') : null;\n    return { versionParts, preRelease };\n  };\n\n  const parsedA = parseVersion(mainA);\n  const parsedB = parseVersion(mainB);\n\n  // Compare major, minor, patch\n  for (let i = 0; i < 3; i++) {\n    const numA = parsedA.versionParts[i] || 0;\n    const numB = parsedB.versionParts[i] || 0;\n\n    if (numA < numB) return -1;\n    if (numA > numB) return 1;\n  }\n\n  // If numeric parts are equal, compare pre-release identifiers\n  const hasPreA = parsedA.preRelease !== null;\n  const hasPreB = parsedB.preRelease !== null;\n\n  // No pre-release on both means they are equal (already checked main version equality)\n  if (!hasPreA && !hasPreB) return 0;\n\n  // A version with pre-release is lower than one without\n  if (hasPreA && !hasPreB) return -1;\n  if (!hasPreA && hasPreB) return 1;\n\n  // Both have pre-release, compare identifiers\n  const preA = parsedA.preRelease;\n  const preB = parsedB.preRelease;\n\n  for (let i = 0; i < Math.max(preA.length, preB.length); i++) {\n    const idA = preA[i];\n    const idB = preB[i];\n\n    // If one list is shorter, it is lower\n    if (idA === undefined) return -1;\n    if (idB === undefined) return 1;\n\n    // Check if identifiers are numeric\n    const isNumA = /^\\d+$/.test(idA);\n    const isNumB = /^\\d+$/.test(idB);\n\n    if (isNumA && isNumB) {\n      // Both numeric: compare as numbers\n      const numA = Number(idA);\n      const numB = Number(idB);\n      if (numA < numB) return -1;\n      if (numA > numB) return 1;\n    } else if (isNumA) {\n      // Numeric is lower than alphanumeric\n      return -1;\n    } else if (isNumB) {\n      // Alphanumeric is higher than numeric\n      return 1;\n    } else {\n      // Both alphanumeric: compare as strings\n      if (idA < idB) return -1;\n      if (idA > idB) return 1;\n    }\n  }\n\n  // All identifiers are equal\n  return 0;\n}\n"
+    },
+    {
+      "tarefa": "toposort",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 7383,
+      "tokens": 296,
+      "codigo": "function toposort(deps) {\n  const visited = new Map(); // 0: unvisited, 1: visiting, 2: visited\n  const result = [];\n\n  // Collect all nodes\n  const nodes = new Set();\n  for (const task of Object.keys(deps)) {\n    nodes.add(task);\n    for (const dep of deps[task]) {\n      nodes.add(dep);\n    }\n  }\n\n  // Initialize all nodes as unvisited\n  for (const node of nodes) {\n    visited.set(node, 0);\n  }\n\n  function dfs(node) {\n    const state = visited.get(node);\n    if (state === 1) {\n      throw new Error('Ciclo detectado no grafo');\n    }\n    if (state === 2) {\n      return;\n    }\n\n    visited.set(node, 1); // Mark as visiting\n\n    const dependencies = deps[node] || [];\n    for (const dep of dependencies) {\n      dfs(dep);\n    }\n\n    visited.set(node, 2); // Mark as visited\n    result.push(node);\n  }\n\n  for (const node of nodes) {\n    if (visited.get(node) === 0) {\n      dfs(node);\n    }\n  }\n\n  return result;\n}\n"
+    },
+    {
+      "tarefa": "parseCSVLine",
+      "passou": true,
+      "acertos": 5,
+      "total": 5,
+      "alvo": "function",
+      "ms": 6968,
+      "tokens": 283,
+      "codigo": "function parseCSVLine(linha) {\n  const campos = [];\n  let campoAtual = '';\n  let dentroAspas = false;\n  let i = 0;\n\n  while (i < linha.length) {\n    const char = linha[i];\n\n    if (dentroAspas) {\n      if (char === '\"') {\n        // Verifica se é uma aspa escapada \"\"\n        if (i + 1 < linha.length && linha[i + 1] === '\"') {\n          campoAtual += '\"';\n          i += 2;\n        } else {\n          // Fim do campo entre aspas\n          dentroAspas = false;\n          i++;\n        }\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    } else {\n      if (char === '\"') {\n        dentroAspas = true;\n        i++;\n      } else if (char === ',') {\n        campos.push(campoAtual);\n        campoAtual = '';\n        i++;\n      } else {\n        campoAtual += char;\n        i++;\n      }\n    }\n  }\n\n  // Adiciona o último campo\n  campos.push(campoAtual);\n\n  return campos;\n}\n"
+    },
+    {
+      "tarefa": "formatBRL",
+      "passou": true,
+      "acertos": 6,
+      "total": 6,
+      "alvo": "function",
+      "ms": 8080,
+      "tokens": 341,
+      "codigo": "function formatBRL(valor) {\n    // Arredonda para o centavo mais próximo para evitar erros de ponto flutuante\n    const rounded = Math.round(valor * 100) / 100;\n    \n    // Verifica se é negativo\n    const isNegative = rounded < 0;\n    const absValue = Math.abs(rounded);\n    \n    // Converte para string com 2 casas decimais fixas\n    // Usamos split para separar parte inteira e decimal manualmente\n    const parts = absValue.toFixed(2).split('.');\n    const integerPart = parts[0];\n    const decimalPart = parts[1];\n    \n    // Formata a parte inteira com pontos para milhares\n    // Inverte a string, adiciona ponto a cada 3 caracteres, inverte de volta\n    let formattedInteger = '';\n    const reversedInteger = integerPart.split('').reverse().join('');\n    \n    for (let i = 0; i < reversedInteger.length; i++) {\n        if (i > 0 && i % 3 === 0) {\n            formattedInteger += '.';\n        }\n        formattedInteger += reversedInteger[i];\n    }\n    \n    // Inverte a string formatada para a ordem correta\n    formattedInteger = formattedInteger.split('').reverse().join('');\n    \n    // Constrói a string final\n    const sign = isNegative ? '-' : '';\n    const formattedValue = `${sign}R$ ${formattedInteger},${decimalPart}`;\n    \n    return formattedValue;\n}\n"
+    },
+    {
+      "tarefa": "wordWrap",
+      "passou": true,
+      "acertos": 4,
+      "total": 4,
+      "alvo": "function",
+      "ms": 5883,
+      "tokens": 236,
+      "codigo": "function wordWrap(texto, largura) {\n  if (largura <= 0) {\n    return [];\n  }\n\n  // Split by whitespace and filter out empty strings to handle multiple spaces\n  const palavras = texto.trim().split(/\\s+/).filter(Boolean);\n  \n  if (palavras.length === 0) {\n    return [];\n  }\n\n  const linhas = [];\n  let linhaAtual = palavras[0];\n\n  for (let i = 1; i < palavras.length; i++) {\n    const proximaPalavra = palavras[i];\n    const novaLinha = linhaAtual + ' ' + proximaPalavra;\n\n    if (novaLinha.length <= largura) {\n      linhaAtual = novaLinha;\n    } else {\n      // Current line is full, push it and start a new one\n      linhas.push(linhaAtual);\n      linhaAtual = proximaPalavra;\n    }\n  }\n\n  // Push the last line\n  linhas.push(linhaAtual);\n\n  return linhas;\n}\n"
+    },
+    {
+      "tarefa": "groupAnagrams",
+      "passou": true,
+      "acertos": 2,
+      "total": 2,
+      "alvo": "function",
+      "ms": 5275,
+      "tokens": 215,
+      "codigo": "function groupAnagrams(palavras) {\n  if (!palavras || palavras.length === 0) {\n    return [];\n  }\n\n  const map = new Map();\n\n  for (const palavra of palavras) {\n    const chave = palavra.split('').sort().join('');\n    if (!map.has(chave)) {\n      map.set(chave, []);\n    }\n    map.get(chave).push(palavra);\n  }\n\n  const grupos = Array.from(map.values());\n\n  // Ordenar cada grupo alfabeticamente\n  grupos.forEach(grupo => {\n    grupo.sort();\n  });\n\n  // Ordenar os grupos pela primeira palavra de cada grupo\n  grupos.sort((a, b) => {\n    if (a[0] < b[0]) return -1;\n    if (a[0] > b[0]) return 1;\n    return 0;\n  });\n\n  return grupos;\n}\n"
+    }
+  ],
+  "fim": "2026-12-19T06:08:05.877Z"
+}

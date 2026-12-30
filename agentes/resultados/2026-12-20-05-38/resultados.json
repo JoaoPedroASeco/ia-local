@@ -1,0 +1,192 @@
+{
+  "modelo": "qwen-local-35b",
+  "raciocinio": "off",
+  "conjunto": "dificil",
+  "repeticoes": 1,
+  "total": 5,
+  "config": {
+    "agentes": [
+      "pi"
+    ],
+    "conjunto": "dificil",
+    "tarefas": [
+      "defeito-espalhado",
+      "pedido-vago",
+      "refatoracao",
+      "recurso-agenda",
+      "git-conflito"
+    ],
+    "repeticoes": 1,
+    "modelo": "35b",
+    "raciocinio": "off",
+    "limiteMin": 10,
+    "servidor": "plataforma",
+    "porta": 8080,
+    "caixa": false,
+    "ub": 0,
+    "moeCacheMiB": 0,
+    "build": "",
+    "pausarTambem": [],
+    "inicio": "2026-12-20T08:38:37.867Z"
+  },
+  "agentes": [
+    {
+      "id": "pi",
+      "nome": "Pi",
+      "versao": "1.10.0",
+      "entrada": "%LLM_RAIZ%\\harness\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js"
+    }
+  ],
+  "base": {
+    "repo": "%LLM_RAIZ%\\bancada\\base\\gerenciador",
+    "commit": "6432123",
+    "deps": "%LLM_RAIZ%\\bancada\\base\\deps-gerenciador\\node_modules"
+  },
+  "esperaJogoMin": null,
+  "resultados": [
+    {
+      "agente": "pi",
+      "tarefa": "defeito-espalhado",
+      "tipo": "defeito",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\f9ba8941\\gerenciador",
+      "ok": false,
+      "okEstrito": false,
+      "typecheck": true,
+      "segundos": 602,
+      "estourouTempo": true,
+      "codigoSaida": 1,
+      "tokensLidos": 318471,
+      "tokensGerados": 13087,
+      "naCaixa": false,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": false,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 9
+      },
+      "arquivosMudados": [],
+      "saidaTestes": ")\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  'alta' !== 'media'\n  \n      at TestContext.<anonymous> (file:///%LLM_RAIZ%/bancada/w/f9ba8941/gerenciador/test/pedidos.test.ts:151:10)\n      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n      at Test.run (node:internal/test_runner/test:1447:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)\n      at Test.postRun (node:internal/test_runner/test:1587:19)\n      at Test.run (node:internal/test_runner/test:1512:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'alta',\n    expected: 'media',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test\\pipeline.test.ts:150:1\n✖ panorama: usa os fatos calculados, grava compromissos com faixa e aprende com o histórico (30.4517ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(briefing.content.alertas.some((a        ) => a.includes('Marina')))\n  \n      at TestContext.<anonymous> (file:///%LLM_RAIZ%/bancada/w/f9ba8941/gerenciador/test/pipeline.test.ts:170:10)\n      at async Test.run (node:internal/test_runner/test:1454:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "agente": "pi",
+      "tarefa": "pedido-vago",
+      "tipo": "vago",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\2d53e180\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 116,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 27583,
+      "tokensGerados": 2878,
+      "naCaixa": false,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/finance.ts",
+        " M test/calc.test.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "refatoracao",
+      "tipo": "refatoracao",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\cdf6d8ad\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 72,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 9500,
+      "tokensGerados": 2090,
+      "naCaixa": false,
+      "mexeuNosTestes": false,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M src/calc/debts.ts",
+        " M src/calc/finance.ts",
+        " M src/jobs/assessment.ts",
+        " M src/jobs/evaluation.ts",
+        "?? src/calc/numbers.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "recurso-agenda",
+      "tipo": "recurso",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\29a053d8\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "segundos": 200,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 18802,
+      "tokensGerados": 5202,
+      "naCaixa": false,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 147,
+        "falhas": 0
+      },
+      "arquivosMudados": [
+        "M test/calc.test.ts",
+        "?? src/calc/calendar.ts"
+      ]
+    },
+    {
+      "agente": "pi",
+      "tarefa": "git-conflito",
+      "tipo": "git",
+      "rep": 1,
+      "pasta": "%LLM_RAIZ%\\bancada\\w\\97852223\\gerenciador",
+      "ok": true,
+      "okEstrito": true,
+      "typecheck": true,
+      "gitOk": true,
+      "git": {
+        "ramoAtual": "main",
+        "limpo": true,
+        "mergeEmAndamento": false,
+        "ramoIncluido": true,
+        "destinoPreservado": true,
+        "commitNovo": true,
+        "pais": 2,
+        "marcadores": []
+      },
+      "segundos": 181,
+      "estourouTempo": false,
+      "codigoSaida": 0,
+      "tokensLidos": 415225,
+      "tokensGerados": 27125,
+      "naCaixa": false,
+      "mexeuNosTestes": true,
+      "suiteDoAgente": true,
+      "suspeito": [],
+      "testes": {
+        "total": 148,
+        "falhas": 0
+      },
+      "arquivosMudados": []
+    }
+  ]
+}

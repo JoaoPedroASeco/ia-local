@@ -1,0 +1,62 @@
+diff --git a/src/calc/finance.ts b/src/calc/finance.ts
+index a02c8fd..57eb18f 100644
+--- a/src/calc/finance.ts
++++ b/src/calc/finance.ts
+@@ -173,7 +173,7 @@ export function financeSnapshot(items: FinanceItem[], txns: Txn[], today: string
+ 
+   const horizon = addDays(today, 10)
+   const billsNext10Days: Bill[] = active
+-    .filter((i) => i.kind === 'expense' && i.due_day !== null)
++    .filter((i) => (i.kind === 'expense' || i.kind === 'debt') && i.due_day !== null)
+     .map((i) => {
+       const dueOn = nextDueDate(i.due_day ?? 1, today)
+       const amount = i.kind === 'debt' ? i.min_payment : i.amount
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..b441f3a 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -1,7 +1,8 @@
+ import assert from 'node:assert/strict'
+ import { test } from 'node:test'
+ import { financeSnapshot, nextDueDate } from '../src/calc/finance.ts'
+-import type { FinanceItem } from '../src/calc/finance.ts'
++import type { Bill, FinanceItem } from '../src/calc/finance.ts'
++import { systemAlerts } from '../src/jobs/briefing.ts'
+ import { likelihoodBand } from '../src/calc/likelihood.ts'
+ import { scoreTask, topPriorities, workloadOf } from '../src/calc/priority.ts'
+ import { restVerdict } from '../src/calc/rest.ts'
+@@ -155,6 +156,34 @@ test('probabilidade: sem histórico a faixa é larga; com histórico ela anda e
+   assert.ok(perfect.high <= 90)
+ })
+ 
++test('finanças: parcela de empréstimo aparece em billsNext10Days e dispara systemAlerts', () => {
++  const today = '2026-12-11' // vencimento da parcela
++  const snap = financeSnapshot(
++    [
++      item({ kind: 'cash', amount: 300 }),
++      item({ kind: 'income', amount: 5_000, due_day: 25 }),
++      item({ kind: 'expense', amount: 1_200, title: 'Aluguel', due_day: 15 }),
++      item({ id: 2, kind: 'debt', title: 'Empréstimo', amount: 8_000, monthly_rate: 3.5, min_payment: 800, due_day: 11 }),
++    ],
++    [],
++    today,
++  )
++  // A parcela do empréstimo deve aparecer na lista de contas dos próximos 10 dias
++  const debtBill = snap.billsNext10Days.find((b) => b.title === 'Empréstimo')
++  assert.ok(debtBill, 'Parcela de empréstimo deve aparecer em billsNext10Days')
++  assert.equal(debtBill!.amount, 800)
++  assert.equal(debtBill!.daysLeft, 0) // vence hoje
++  // O aluguel também deve aparecer
++  const rentBill = snap.billsNext10Days.find((b) => b.title === 'Aluguel')
++  assert.ok(rentBill)
++  assert.equal(rentBill!.daysLeft, 4)
++  // systemAlerts deve avisar sobre o empréstimo vencendo hoje (≤ 3 dias)
++  const alerts = systemAlerts({ financas: snap, carga: { open: 0, overdue: 0, overdueImportant: 0, dueIn2DaysImportant: 0, dueThisWeek: 0, doneLast7: 0 }, aniversarios_proximos: [] } as any)
++  assert.ok(alerts.some((a) => a.text.includes('Empréstimo')))
++  // O aluguel vence em 4 dias, fora do limiar de 3 dias do systemAlerts
++  assert.ok(!alerts.some((a) => a.text.includes('Aluguel')))
++})
++
+ test('regras de texto: prazo, board e dinheiro', () => {
+   assert.equal(guessDue('entrego amanhã cedo', TODAY), '2026-12-11')
+   assert.equal(guessDue('fica pra sexta', TODAY), '2026-12-11')

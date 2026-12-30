@@ -1,0 +1,168 @@
+diff --git a/test/calc.test.ts b/test/calc.test.ts
+index 967dbe4..55ced82 100644
+--- a/test/calc.test.ts
++++ b/test/calc.test.ts
+@@ -7,6 +7,8 @@ import { scoreTask, topPriorities, workloadOf } from '../src/calc/priority.ts'
+ import { restVerdict } from '../src/calc/rest.ts'
+ import { capitalize, guessBoard, guessDue, parseAmount } from '../src/textrules.ts'
+ import { addDays, diffDays, isDay, nextAnniversary } from '../src/time.ts'
++import { upcomingEvents } from '../src/calc/calendar.ts'
++import type { TaskForScore } from '../src/calc/priority.ts'
+ 
+ const TODAY = '2026-12-10' // quinta-feira
+ 
+@@ -155,6 +157,153 @@ test('probabilidade: sem histórico a faixa é larga; com histórico ela anda e
+   assert.ok(perfect.high <= 90)
+ })
+ 
++// ── Agenda / calendar ──────────────────────────────────────────────────
++
++function fin(partial: Partial<FinanceItem> & Pick<FinanceItem, 'kind' | 'amount'>): FinanceItem {
++  return { id: 1, title: 'x', due_day: null, monthly_rate: 0, min_payment: 0, active: 1, ...partial }
++}
++
++function task(partial: Partial<TaskForScore>): TaskForScore {
++  return { id: 1, title: 'x', board: 'Geral', boardKind: 'kanban', status: 'todo', due_date: null, importance: 2, goalTitle: null, goalWeight: null, ...partial }
++}
++
++test('agenda: contas com dia na janela aparecem, inativas e fora da janela não', () => {
++  const hoje = '2026-12-10'
++  const events = upcomingEvents(
++    [
++      fin({ kind: 'expense', title: 'Internet', amount: 120, due_day: 10 }),   // hoje
++      fin({ kind: 'expense', title: 'Aluguel', amount: 1800, due_day: 15 }),  // em 5 dias
++      fin({ kind: 'income', title: 'Salário', amount: 8000, due_day: 5 }),    // income não entra
++      fin({ kind: 'expense', title: 'Lixo', amount: 50, due_day: 20 }),       // fora janela 7
++      fin({ id: 2, kind: 'debt', title: 'Emprestimo', amount: 5000, monthly_rate: 5, min_payment: 300, due_day: 10 }),
++      fin({ id: 3, kind: 'expense', title: 'Ativa fora', amount: 100, due_day: 10, active: 0 }),
++    ],
++    [],
++    [],
++    hoje,
++  )
++  // Internet (hoje, conta), Emprestimo (hoje, conta com min_payment=300), Aluguel (5 dias, conta)
++  const titles = events.map((e) => e.title)
++  assert.ok(titles.includes('Internet'))
++  assert.ok(titles.includes('Emprestimo'))
++  assert.ok(titles.includes('Aluguel'))
++  assert.ok(!titles.includes('Salário'))
++  assert.ok(!titles.includes('Lixo'))
++  assert.ok(!titles.includes('Ativa fora'))
++})
++
++test('agenda: conta usa min_payment para dívida e amount para despesa', () => {
++  const hoje = '2026-12-10'
++  const events = upcomingEvents(
++    [
++      fin({ kind: 'expense', title: 'Despesa', amount: 120, due_day: 10 }),
++      fin({ id: 2, kind: 'debt', title: 'Divida', amount: 5000, monthly_rate: 5, min_payment: 300, due_day: 10 }),
++    ],
++    [],
++    [],
++    hoje,
++  )
++  const conta = events.find((e) => e.title === 'Despesa')
++  const divida = events.find((e) => e.title === 'Divida')
++  assert.ok(conta)
++  assert.ok(divida)
++  assert.equal(conta?.amount, 120)
++  assert.equal(divida?.amount, 300)
++})
++
++test('agenda: tarefas abertas com prazo na janela; atrasadas e checklist fora', () => {
++  const hoje = '2026-12-10'
++  const events = upcomingEvents([], [
++    task({ id: 1, title: 'Atrasada', due_date: '2026-12-08' }),       // atrasada → fora
++    task({ id: 2, title: 'Hoje', due_date: hoje }),                   // hoje → dentro
++    task({ id: 3, title: 'Amanha', due_date: '2026-12-11' }),         // amanhã → dentro
++    task({ id: 4, title: 'Sem prazo', due_date: null }),              // sem prazo → fora
++    task({ id: 5, title: 'Feita', status: 'done', due_date: hoje }),  // feita → fora
++    task({ id: 6, title: 'Doing', status: 'doing', due_date: hoje }), // doing → dentro
++    task({ id: 7, title: 'Checklist', due_date: hoje, boardKind: 'checklist' }),
++  ], [], hoje)
++  const titles = events.map((e) => e.title)
++  assert.ok(titles.includes('Hoje'))
++  assert.ok(titles.includes('Amanha'))
++  assert.ok(titles.includes('Doing'))
++  assert.ok(!titles.includes('Atrasada'))
++  assert.ok(!titles.includes('Sem prazo'))
++  assert.ok(!titles.includes('Feita'))
++  assert.ok(!titles.includes('Checklist'))
++})
++
++test('agenda: aniversario com 29/02 vira 28/02 em ano nao bissexto', () => {
++  const hoje = '2026-12-10'
++  // Ana: 25/12 está na janela padrão (15 dias)
++  // Beto: 29/02 vira 28/02/2027, muito além de 7 dias — precisamos de janela maior
++  const events = upcomingEvents([], [], [
++    { name: 'Ana', monthDay: '12-25' },
++    { name: 'Beto', monthDay: '02-29' },
++  ], hoje, 120)
++  const ana = events.find((e) => e.title === 'Ana')
++  const beto = events.find((e) => e.title === 'Beto')
++  assert.ok(ana)
++  assert.ok(beto)
++  assert.equal(ana?.day, '2026-12-25')
++  assert.equal(beto?.day, '2027-02-28') // 2027 não é bissexto
++  assert.equal(ana?.daysLeft, 15)
++  assert.equal(beto?.daysLeft, 80)
++  assert.equal(ana?.kind, 'aniversario')
++  assert.equal(ana?.amount, null)
++})
++
++test('agenda: ordenação — dia, tipo (conta, tarefa, aniversario), título pt-BR', () => {
++  const hoje = '2026-12-10'
++  const events = upcomingEvents(
++    [fin({ kind: 'expense', title: 'Zebra', amount: 10, due_day: 10 })],
++    [task({ id: 1, title: 'Bola', due_date: hoje })],
++    [{ name: 'Zé', monthDay: '12-10' }],
++    hoje,
++  )
++  // Mesma ordem de tipo: conta → tarefa → aniversario
++  const e0 = events[0]!
++  const e1 = events[1]!
++  const e2 = events[2]!
++  assert.equal(e0.kind, 'conta')
++  assert.equal(e0.title, 'Zebra')
++  assert.equal(e1.kind, 'tarefa')
++  assert.equal(e1.title, 'Bola')
++  assert.equal(e2.kind, 'aniversario')
++  assert.equal(e2.title, 'Zé')
++})
++
++test('agenda: diasLeft = 0 quando o dia é hoje', () => {
++  const hoje = '2026-12-10'
++  const events = upcomingEvents(
++    [fin({ kind: 'expense', title: 'Hoje', amount: 50, due_day: 10 })],
++    [],
++    [],
++    hoje,
++  )
++  const ev = events[0]!
++  assert.equal(ev.daysLeft, 0)
++})
++
++test('agenda: janela personalizada (days = 3)', () => {
++  const hoje = '2026-12-10'
++  const events = upcomingEvents(
++    [
++      fin({ kind: 'expense', title: 'Dia 10', amount: 10, due_day: 10 }),
++      fin({ kind: 'expense', title: 'Dia 13', amount: 20, due_day: 13 }),
++      fin({ kind: 'expense', title: 'Dia 14', amount: 30, due_day: 14 }), // fora janela 3 dias
++    ],
++    [],
++    [],
++    hoje,
++    3,
++  )
++  assert.equal(events.length, 2)
++  const e0 = events[0]!
++  const e1 = events[1]!
++  assert.equal(e0.title, 'Dia 10')
++  assert.equal(e1.title, 'Dia 13')
++})
++
+ test('regras de texto: prazo, board e dinheiro', () => {
+   assert.equal(guessDue('entrego amanhã cedo', TODAY), '2026-12-11')
+   assert.equal(guessDue('fica pra sexta', TODAY), '2026-12-11')
+src/calc/calendar.ts

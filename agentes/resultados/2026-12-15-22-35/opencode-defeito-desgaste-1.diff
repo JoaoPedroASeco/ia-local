@@ -1,0 +1,13 @@
+diff --git a/src/calc/rest.ts b/src/calc/rest.ts
+index 903f20d..3059610 100644
+--- a/src/calc/rest.ts
++++ b/src/calc/rest.ts
+@@ -32,7 +32,7 @@ export function restVerdict(workload: Workload, finance: FinanceStatus, recentCh
+   if (workload.overdueImportant > 0) blockers.push(pl(workload.overdueImportant, 'tarefa importante atrasada', 'tarefas importantes atrasadas'))
+   if (workload.dueIn2DaysImportant > 0) blockers.push(`${pl(workload.dueIn2DaysImportant, 'tarefa importante vence', 'tarefas importantes vencem')} em até 2 dias`)
+   if (finance === 'aperto') blockers.push('as finanças estão no aperto')
+-  const safe = blockers.length < 2
++  const safe = blockers.length === 0
+ 
+   const lastThree = [...recentCheckins].sort((a, b) => b.day.localeCompare(a.day)).slice(0, 3)
+   const hard = lastThree.filter((c) => c.energy <= 2 || c.stress >= 4)

@@ -1,0 +1,13 @@
+diff --git a/src/time.ts b/src/time.ts
+index 2be3778..502f4f2 100644
+--- a/src/time.ts
++++ b/src/time.ts
+@@ -74,7 +74,7 @@ export function nextAnniversary(monthDay: string, today: string): string {
+   const year = Number(today.slice(0, 4))
+   for (const y of [year, year + 1]) {
+     let candidate = `${y}-${monthDay}`
+-    if (!isDay(candidate) && monthDay === '02-29') candidate = `${y}-03-01`
++    if (!isDay(candidate) && monthDay === '02-29') candidate = `${y}-02-28`
+     if (isDay(candidate) && candidate >= today) return candidate
+   }
+   return `${year + 1}-${monthDay}`

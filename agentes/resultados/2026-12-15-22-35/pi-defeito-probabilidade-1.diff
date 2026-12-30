@@ -1,0 +1,51 @@
+diff --git a/src/calc/likelihood.ts b/src/calc/likelihood.ts
+index e2dc3eb..a940b6b 100644
+--- a/src/calc/likelihood.ts
++++ b/src/calc/likelihood.ts
+@@ -15,28 +15,34 @@ export interface Band {
+   resolved: number
+ }
+ 
+-const PRIOR_KEPT = 2
+-const PRIOR_MISSED = 2
+-
+ const round5 = (n: number): number => Math.round(n / 5) * 5
+ const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n))
+ 
+ export function likelihoodBand(kept: number, resolved: number, categoryLabel: string): Band {
+   const k = Math.max(0, Math.min(kept, resolved))
+   const n = Math.max(0, resolved)
+-  const a = PRIOR_KEPT + k
+-  const b = PRIOR_MISSED + n
+-  const mean = a / (a + b)
+-  const sd = Math.sqrt((a * b) / ((a + b) ** 2 * (a + b + 1)))
+-  let low = clamp(round5((mean - sd) * 100), 10, 90)
+-  let high = clamp(round5((mean + sd) * 100), 10, 90)
++
++  // Sem histórico: faixa fixa e larga de propósito.
++  if (n === 0) {
++    return {
++      low: 30,
++      high: 70,
++      evidence: `Ainda sem histórico em ${categoryLabel}: faixa inicial, larga de propósito.`,
++      kept: 0,
++      resolved: 0,
++    }
++  }
++
++  // Com histórico: usa a frequência observada ± um desvio-padrão.
++  const p = k / n
++  const sd = Math.sqrt((p * (1 - p)) / n)
++  let low = clamp(round5((p - sd) * 100), 10, 90)
++  let high = clamp(round5((p + sd) * 100), 10, 90)
+   if (high - low < 10) {
+     low = clamp(low - 5, 10, 90)
+     high = clamp(high + 5, 10, 90)
+   }
+   const evidence =
+-    n === 0
+-      ? `Ainda sem histórico em ${categoryLabel}: faixa inicial, larga de propósito.`
+-      : `Você cumpriu ${k} de ${n} ${n === 1 ? 'compromisso' : 'compromissos'} de ${categoryLabel} já ${n === 1 ? 'resolvido' : 'resolvidos'}.`
++    `Você cumpriu ${k} de ${n} ${n === 1 ? 'compromisso' : 'compromissos'} de ${categoryLabel} já ${n === 1 ? 'resolvido' : 'resolvidos'}.`
+   return { low, high, evidence, kept: k, resolved: n }
+ }
